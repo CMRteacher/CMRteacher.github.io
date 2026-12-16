@@ -1,0 +1,456 @@
+/* ==========================================================================
+   ProfePerdIA (@profeperdIA) — Design System & Custom Styles
+   Paleta extraída fielmente del logo oficial + estética cálida, limpia y moderna
+   ========================================================================== */
+
+:root {
+  /* Colores principales extraídos del logo */
+  --brand-navy: #0f1733;
+  --brand-navy-soft: #1b254b;
+  --brand-cyan: #06b6d4;
+  --brand-cyan-bright: #22d3ee;
+  --brand-cyan-dark: #0891b2;
+  --brand-magenta: #e11d8f;
+  --brand-magenta-soft: #f472b6;
+  --brand-mint: #10b981;
+  --brand-mint-bright: #34d399;
+  --brand-gold: #f59e0b;
+
+  /* Superficies cálidas y luminosas */
+  --bg-canvas: #f8fafd;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-strong: rgba(255, 255, 255, 0.92);
+  --border-glass: rgba(255, 255, 255, 0.75);
+  --border-subtle: rgba(15, 23, 51, 0.08);
+
+  /* Tipografía */
+  --text-primary: #0f1733;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Sombras suaves */
+  --shadow-soft: 0 12px 35px -10px rgba(15, 23, 51, 0.08);
+  --shadow-hover: 0 22px 45px -12px rgba(6, 182, 212, 0.18), 0 10px 25px -10px rgba(225, 29, 143, 0.12);
+  --shadow-glow-cyan: 0 10px 30px -5px rgba(6, 182, 212, 0.35);
+  --shadow-glow-magenta: 0 10px 30px -5px rgba(225, 29, 143, 0.3);
+
+  /* Radio de bordes */
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+}
+
+/* Base y scroll fluido */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 8% 6%, rgba(34, 211, 238, 0.12) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(244, 114, 182, 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 45%, rgba(52, 211, 153, 0.06) 0px, transparent 55%),
+    radial-gradient(at 12% 88%, rgba(251, 191, 36, 0.08) 0px, transparent 45%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
+.font-body {
+  font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Selección de texto personalizada */
+::selection {
+  background: rgba(6, 182, 212, 0.22);
+  color: var(--brand-navy);
+}
+
+/* ==========================================================================
+   Glassmorphism & Cards
+   ========================================================================== */
+.glass-nav {
+  background: rgba(248, 250, 253, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(15, 23, 51, 0.06);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.glass-nav.scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 51, 0.1);
+}
+
+/* Menú desplegable de la derecha (opciones + por cursos) */
+.nav-dropdown-panel {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(15, 23, 51, 0.09);
+  box-shadow:
+    0 24px 55px -15px rgba(15, 23, 51, 0.18),
+    0 8px 24px -10px rgba(6, 182, 212, 0.14);
+  transform-origin: top right;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+
+.nav-dropdown-panel.is-closed {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nav-dropdown-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dropdown-chevron {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[aria-expanded='true'] .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.glass-card-strong {
+  background: var(--bg-surface-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-card);
+}
+
+/* Nota adhesiva estilo logo (post-it translúcido rosa/lila) */
+.sticky-note-card {
+  background: linear-gradient(135deg, rgba(252, 231, 243, 0.92) 0%, rgba(245, 208, 254, 0.85) 100%);
+  border: 1.5px solid rgba(244, 114, 182, 0.45);
+  box-shadow: 0 16px 32px -12px rgba(225, 29, 143, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+/* ==========================================================================
+   Textos con gradiente de marca
+   ========================================================================== */
+.text-gradient-brand {
+  background: linear-gradient(120deg, #0891b2 0%, #06b6d4 42%, #e11d8f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-mint {
+  background: linear-gradient(120deg, #059669 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Botones con micro-interacción
+   ========================================================================== */
+.btn-primary {
+  background: linear-gradient(135deg, #0f1733 0%, #1e2a5a 50%, #0891b2 100%);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  color: #ffffff;
+  box-shadow: 0 12px 26px -8px rgba(15, 23, 51, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-position 0.4s ease;
+}
+
+.btn-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(6, 182, 212, 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--brand-navy);
+  border: 1.5px solid rgba(15, 23, 51, 0.12);
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 51, 0.12);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: #ffffff;
+  border-color: rgba(6, 182, 212, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(6, 182, 212, 0.22);
+}
+
+/* ==========================================================================
+   Escenario 3D del Hero (Canvas + Aura + Fallback 2D)
+   ========================================================================== */
+.hero-3d-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 540px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Crucial en móviles: permite scroll vertical fluido sin quedar atrapado */
+  touch-action: pan-y;
+}
+
+.hero-3d-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  border-radius: 50%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-3d-canvas-container:active {
+  cursor: grabbing;
+}
+
+.hero-3d-canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* Aura ambiental detrás del objeto 3D */
+.hero-aura {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 140deg,
+    rgba(6, 182, 212, 0.24),
+    rgba(225, 29, 143, 0.22),
+    rgba(16, 185, 129, 0.2),
+    rgba(245, 158, 11, 0.16),
+    rgba(6, 182, 212, 0.24)
+  );
+  filter: blur(46px);
+  opacity: 0.85;
+  animation: auraPulse 9s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes auraPulse {
+  0% {
+    transform: scale(0.94) rotate(0deg);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.06) rotate(24deg);
+    opacity: 0.95;
+  }
+}
+
+/* Fallback 2D elegante si el navegador no soporta WebGL */
+.logo-fallback-2d {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 10px;
+  background: linear-gradient(135deg, #22d3ee 0%, #0f1733 48%, #e11d8f 100%);
+  box-shadow:
+    0 28px 55px -14px rgba(15, 23, 51, 0.38),
+    0 0 0 6px rgba(255, 255, 255, 0.7);
+  animation: floatFallback 5s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.logo-fallback-2d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transform: scale(1.035);
+}
+
+.logo-clean-crop {
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.logo-clean-crop > img {
+  transform: scale(1.04);
+}
+
+@keyframes floatFallback {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+/* Badges flotantes alrededor del Hero 3D */
+.floating-chip {
+  animation: gentleBob 6s ease-in-out infinite;
+}
+
+.floating-chip-delayed {
+  animation: gentleBob 6.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ==========================================================================
+   Tarjetas de Servicios con efecto 3D Tilt suave
+   ========================================================================== */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 211, 238, 0.14),
+    rgba(244, 114, 182, 0.06) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tilt-card:hover::before {
+  opacity: 1;
+}
+
+.tilt-card:hover {
+  border-color: rgba(6, 182, 212, 0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ==========================================================================
+   Filtros de Recursos & Transiciones
+   ========================================================================== */
+.filter-pill {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-pill.active {
+  background: var(--brand-navy);
+  color: #ffffff;
+  border-color: var(--brand-navy);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 51, 0.35);
+}
+
+.resource-card {
+  animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Carrusel de Testimonios
+   ========================================================================== */
+.carousel-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 51, 0.16);
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  width: 30px;
+  background: linear-gradient(90deg, #06b6d4, #e11d8f);
+}
+
+/* ==========================================================================
+   Inputs y Accesibilidad
+   ========================================================================== */
+.form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(15, 23, 51, 0.12);
+  border-radius: 0.95rem;
+  padding: 0.85rem 1.05rem;
+  font-size: 0.95rem;
+  color: var(--brand-navy);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--brand-cyan);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-aura,
+  .logo-fallback-2d,
+  .floating-chip,
+  .floating-chip-delayed {
+    animation: none !important;
+  }
+}
