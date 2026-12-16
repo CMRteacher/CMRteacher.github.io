@@ -416,6 +416,181 @@ export const CREDENTIALS = [
 ];
 
 /**
+ * Curiosidades interactivas de la figura 3D ProfePerdIA (100% enfocadas en Primaria)
+ * Temáticas: Tardígrados, Rotíferos, Talleres, Comunidad de Aprendizaje, Ciencias y Matemáticas.
+ */
+export const CURIOSITY_CATEGORIES = [
+  { id: 'todas', label: 'Todas ✨' },
+  { id: 'tardigrados', label: 'Tardígrados 🔬' },
+  { id: 'rotiferos', label: 'Rotíferos 🦠' },
+  { id: 'talleres', label: 'Talleres 🧪' },
+  { id: 'comunidad', label: 'Comunidad 🤝' },
+  { id: 'ciencias', label: 'Ciencias 🌿' },
+  { id: 'matematicas', label: 'Mates 📐' },
+];
+
+export const CURIOSIDADES_PRIMARIA = [
+  // ---- TARDÍGRADOS ----
+  {
+    category: 'tardigrados',
+    badge: '🔬 Tardígrados',
+    title: 'Los «osos de agua» viven en el musgo del cole',
+    text: '¿Sabías que los tardígrados tienen 8 patitas con diminutas garras y caminan despacito como mini osos? Viven en una simple gota de agua dentro del musgo húmedo, ¡muy cerca de nuestro patio!',
+    accent: 'mint',
+  },
+  {
+    category: 'tardigrados',
+    badge: '🔬 Tardígrados',
+    title: '¡Tienen botón de pausa como un videojuego!',
+    text: 'Cuando el musgo se seca, los tardígrados se encogen formando una bolita llamada «tún» y ponen su vida en pausa (criptobiosis). Pueden esperar años y despertar felices en cuanto vuelve a caer una gota de agua.',
+    accent: 'mint',
+  },
+  {
+    category: 'tardigrados',
+    badge: '🔬 Tardígrados',
+    title: '¡Pequeños astronautas espaciales!',
+    text: 'Los tardígrados son tan resistentes que fueron enviados al espacio exterior y sobrevivieron al frío extremo y al vacío. ¡Y eso que miden menos de un milímetro, como el puntito de la letra «i»!',
+    accent: 'cyan',
+  },
+  {
+    category: 'tardigrados',
+    badge: '🔬 Tardígrados',
+    title: 'Microscopio + paciencia = ¡sorpresa!',
+    text: 'Aunque no podamos ver un tardígrado a simple vista, basta con hidratar un trocito de musgo y mirar con calma por el microscopio en clase para descubrir todo un mundo secreto lleno de vida.',
+    accent: 'mint',
+  },
+
+  // ---- ROTÍFEROS ----
+  {
+    category: 'rotiferos',
+    badge: '🦠 Rotíferos',
+    title: 'Animales con «ruedas» giratorias en la cabeza',
+    text: 'El nombre «rotífero» significa «portador de ruedas». Tienen una coronita de pelos microscópicos llamados cilios que se mueven a toda velocidad como dos hélices para nadar y atraer su comida.',
+    accent: 'cyan',
+  },
+  {
+    category: 'rotiferos',
+    badge: '🦠 Rotíferos',
+    title: 'Vecinos invisibles de los tardígrados',
+    text: 'Cuando buscamos tardígrados en el musgo del laboratorio escolar, casi siempre nos saludan antes los rotíferos: ¡son los vecinos más movidos y rápidos de la gota de agua!',
+    accent: 'cyan',
+  },
+  {
+    category: 'rotiferos',
+    badge: '🦠 Rotíferos',
+    title: '¡Tan transparentes que se ve cómo mastican!',
+    text: 'Los rotíferos tienen el cuerpo casi transparente. Si miras atento por el microscopio, puedes ver moverse su «mástax», una especie de molinillo diminuto con el que trituran algas microscópicas.',
+    accent: 'magenta',
+  },
+  {
+    category: 'rotiferos',
+    badge: '🦠 Rotíferos',
+    title: 'Maestros del reciclaje en la naturaleza',
+    text: 'Aunque sean diminutos, los rotíferos cumplen una misión gigante en Primaria y en la naturaleza: limpian el agua comiendo restos microscópicos y sirven de alimento a otros animalitos acuáticos.',
+    accent: 'mint',
+  },
+
+  // ---- TALLERES ----
+  {
+    category: 'talleres',
+    badge: '🧪 Talleres en Primaria',
+    title: 'Equivocarse en un taller es una pista valiosa',
+    text: 'En un taller científico de Primaria, cuando un experimento no sale a la primera no pasa nada: ¡acabamos de descubrir una pista nueva para cambiar una variable y volver a probar!',
+    accent: 'magenta',
+  },
+  {
+    category: 'talleres',
+    badge: '🧪 Talleres en Primaria',
+    title: 'Aprender con las manos deja huella',
+    text: 'Cuando medimos, tocamos, construimos y probamos con nuestras propias manos en los talleres, el cerebro conecta muchos más sentidos y los aprendizajes se quedan para siempre.',
+    accent: 'gold',
+  },
+  {
+    category: 'talleres',
+    badge: '🧪 Talleres en Primaria',
+    title: 'Cada mesa es un equipo de investigación',
+    text: 'En los talleres de Primaria mezclamos ciencia, retos visuales, gamificación y creatividad: repartir papeles en el equipo hace que todas las ideas cuenten por igual.',
+    accent: 'cyan',
+  },
+
+  // ---- COMUNIDAD DE APRENDIZAJE ----
+  {
+    category: 'comunidad',
+    badge: '🤝 Comunidad de Aprendizaje',
+    title: 'Familias en el aula como uno más',
+    text: 'En una Comunidad de Aprendizaje, madres, padres y familiares entran a clase para investigar y aprender junto al alumnado. ¡Cuando el cole abre sus puertas, la ilusión se multiplica!',
+    accent: 'magenta',
+  },
+  {
+    category: 'comunidad',
+    badge: '🤝 Comunidad de Aprendizaje',
+    title: 'Grupos Interactivos: aprender ayudándonos',
+    text: 'En los Grupos Interactivos de Primaria resolvemos retos cortitos en equipos pequeños acompañados por personas adultas voluntarias. Nadie se queda atrás porque el éxito es de todo el grupo.',
+    accent: 'gold',
+  },
+  {
+    category: 'comunidad',
+    badge: '🤝 Comunidad de Aprendizaje',
+    title: 'Escuchar distintas ideas nos hace más sabios',
+    text: 'En las tertulias y diálogos igualitarios del aula todas las voces importan por la fuerza de sus argumentos. Escuchar con respeto nos ayuda a ver soluciones que solos no habríamos imaginado.',
+    accent: 'mint',
+  },
+
+  // ---- CIENCIAS EN PRIMARIA ----
+  {
+    category: 'ciencias',
+    badge: '🌿 Ciencias en Primaria',
+    title: 'Las plantas son chefs de luz solar',
+    text: 'Gracias a la fotosíntesis, las plantas fabrican su propio alimento usando agua, aire y luz del sol... ¡y de regalo liberan el oxígeno que respiramos cada día!',
+    accent: 'mint',
+  },
+  {
+    category: 'ciencias',
+    badge: '🌿 Ciencias en Primaria',
+    title: 'El agua, campeona de los tres estados',
+    text: 'El agua es una súper estrella de las ciencias en Primaria: es la única sustancia cotidiana que podemos observar fácilmente en estado sólido (hielo), líquido y gaseoso (vapor).',
+    accent: 'cyan',
+  },
+  {
+    category: 'ciencias',
+    badge: '🌿 Ciencias en Primaria',
+    title: 'El colibrí: el helicóptero de la naturaleza',
+    text: 'Un colibrí puede batir sus alas hasta 80 veces en un solo segundo y es la única ave capaz de volar hacia atrás y quedarse quieta en el aire como un pequeño dron natural.',
+    accent: 'gold',
+  },
+
+  // ---- MATEMÁTICAS EN PRIMARIA ----
+  {
+    category: 'matematicas',
+    badge: '📐 Matemáticas en Primaria',
+    title: '¡Las abejas son genios de la geometría!',
+    text: 'Las abejas construyen sus panales usando hexágonos porque es la figura que aprovecha mejor el espacio sin dejar huecos y gastando la menor cantidad de cera posible.',
+    accent: 'gold',
+  },
+  {
+    category: 'matematicas',
+    badge: '📐 Matemáticas en Primaria',
+    title: 'El increíble superpoder del número cero',
+    text: 'El número 0 parece «nada», pero sin él no podríamos distinguir un 5 de un 50 ni de un 500. ¡Inventar el cero cambió la historia de las matemáticas para siempre!',
+    accent: 'cyan',
+  },
+  {
+    category: 'matematicas',
+    badge: '📐 Matemáticas en Primaria',
+    title: 'Las matemáticas también crecen en el bosque',
+    text: 'Si cuentas las espirales de una piña o de un girasol, casi siempre aparecen números mágicos de la sucesión de Fibonacci (1, 1, 2, 3, 5, 8, 13...). ¡La naturaleza usa patrones matemáticos!',
+    accent: 'mint',
+  },
+  {
+    category: 'matematicas',
+    badge: '📐 Matemáticas en Primaria',
+    title: 'Ajedrez y cálculo mental: gimnasio para la mente',
+    text: 'Jugar al ajedrez 3D o a la Sogatira Matemática en equipo entrena la concentración, la lógica y el cálculo mental igual que correr entrena nuestras piernas. ¡Pensar jugando es súper divertido!',
+    accent: 'magenta',
+  },
+];
+
+/**
  * Voces de la comunidad educativa (Infantil, Primaria, familias y docentes)
  */
 export const TESTIMONIOS = [

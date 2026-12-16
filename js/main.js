@@ -6,6 +6,7 @@
 
 import { SITE_CONFIG } from './data.js';
 import { initLogo3DScene } from './scene3d.js';
+import { initProfeMascot3D } from './mascot3d.js';
 import {
   initNavigation,
   initGamesAndResourcesSection,
@@ -86,4 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   spinBtn?.addEventListener('click', () => controls3D?.triggerSpin());
   resetBtn?.addEventListener('click', () => controls3D?.reset());
+
+  // 4. Montar la figura 3D interactiva flotante de ProfePerdIA (Curiosidades de Primaria)
+  initProfeMascot3D();
 });
