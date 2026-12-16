@@ -864,6 +864,82 @@
       </div>
     </div>
 
+    <!-- =====================================================================
+         FIGURA 3D FLOTANTE DE PROFEPERDIA + CURIOSIDADES DE PRIMARIA
+         ===================================================================== -->
+    <aside
+      id="profe-mascot-widget"
+      class="mascot-widget"
+      aria-label="Asistente 3D interactiva de curiosidades de Primaria"
+    >
+      <!-- Bocadillo de Curiosidades -->
+      <div
+        id="mascot-bubble"
+        role="dialog"
+        aria-live="polite"
+        aria-label="Curiosidad educativa de Primaria"
+        class="mascot-bubble is-closed rounded-3xl p-5 mb-3"
+      >
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="mascot-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border bg-cyan-50 text-cyan-800 border-cyan-200">
+              🔬 Curiosidad Primaria
+            </span>
+            <span id="mascot-counter" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <button
+            id="mascot-close-btn"
+            type="button"
+            aria-label="Cerrar curiosidad"
+            class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <h3 id="mascot-title" class="text-base font-extrabold text-slate-900 leading-snug mb-1.5"></h3>
+        <p id="mascot-text" class="font-body text-sm text-slate-600 leading-relaxed mb-4"></p>
+
+        <!-- Filtros rápidos de temática de Primaria -->
+        <div id="mascot-categories" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+        <!-- Acciones: Otra curiosidad + Escuchar en voz alta -->
+        <div class="flex items-center gap-2">
+          <button
+            id="mascot-next-btn"
+            type="button"
+            class="btn-primary flex-1 py-2.5 px-4 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>Otra curiosidad ✨</span>
+          </button>
+          <button
+            id="mascot-speak-btn"
+            type="button"
+            class="btn-secondary py-2.5 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer"
+          >
+            <span>🔊 Escuchar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Etiqueta flotante de invitación -->
+      <div
+        id="mascot-prompt-chip"
+        class="pointer-events-auto mb-1 px-3 py-1 rounded-full bg-white/95 border border-cyan-200 shadow-md text-[11px] font-extrabold text-slate-800 transition-opacity duration-200"
+      >
+        ¡Pínchame! 💡 Curiosidades Primaria
+      </div>
+
+      <!-- Contenedor interactivo de la figura 3D esculpida en Three.js -->
+      <button
+        id="profe-mascot-stage"
+        type="button"
+        class="mascot-stage-btn"
+        title="Pincha en la figura 3D de ProfePerdIA para descubrir curiosidades de Primaria"
+        aria-label="Pinchar en la figura 3D de ProfePerdIA para ver una curiosidad de Primaria"
+      ></button>
+    </aside>
+
     <!-- Entrada JS Modular -->
     <script type="module" src="./js/main.js"></script>
   </body>
