@@ -1,60 +1,56 @@
 /**
  * ============================================================================
- * DATA.JS — Centro de contenidos editable de ProfePerdIA (@profeperdIA)
+ * DATA.JS — Centro de contenidos editable de ProfePerdIA (by Cris Méndez)
  * ============================================================================
- * Para añadir nuevos juegos, recursos gratuitos, servicios, cursos o testimonios
- * en el futuro, solo tienes que añadir un nuevo bloque en el array correspondiente
- * y guardar. La web se actualizará automáticamente.
+ * Etapas: Educación Infantil (5 años) hasta 6.º de Primaria + Recursos IA
+ * Proyecto educativo abierto para alumnado, familias y docentes.
+ *
+ * Para añadir nuevos juegos, recursos o vídeos del Proyecto Tardígrados,
+ * solo tienes que añadir un nuevo bloque en el array correspondiente y guardar.
  */
 
 export const SITE_CONFIG = {
   brandName: 'ProfePerdIA',
   fullTitle: 'La Profe PerdIA',
-  handle: '@profeperdIA',
+  authorName: 'Cris Méndez',
+  handle: '@profeperdia',
   motto: 'EDUCAR • INSPIRAR • EQUILIBRAR',
   tagline: 'Intentando aprender de lo que me rodea... y no perderme en el intento :)',
 
   /**
+   * Enlace principal de Instagram (al hacer clic en "ProfePerdIA" o en el botón destacado).
+   * Cambia aquí el usuario exacto si lo necesitas en el futuro.
+   */
+  instagramUrl: 'https://instagram.com/profeperdia',
+
+  /**
    * Ruta del logo oficial que carga el motor 3D de Three.js automáticamente.
-   * Acepta PNG, SVG, JPG o WebP (se recorta y bisela de forma circular en 3D).
    */
   logoPath: './assets/images/logo.png',
 
   /**
-   * Foto personal opcional para la sección "Sobre mí".
+   * Foto personal opcional para la sección "Sobre mí" (Cris Méndez).
    * Coloca tu foto real como "assets/images/profe-foto.jpg" y se mostrará automáticamente.
-   * Si el archivo aún no existe, se mostrará una tarjeta ilustrada elegante con el logo.
    */
   portraitPath: './assets/images/profe-foto.jpg',
 
   /**
-   * Contacto y redes sociales
+   * Contacto directo oficial (sin formularios complejos ni venta de clases)
    */
   contact: {
-    email: 'hola@profeperdia.com',
-    whatsappNumber: '34600000000', // Formato internacional sin '+' ni espacios
-    whatsappDefaultMessage:
-      '¡Hola ProfePerdIA! He visto tu web y tus juegos interactivos y me gustaría recibir información.',
-    location: 'C.E.I.P. Muelle del Tinto · Clases online y talleres',
-    schedule: 'Lunes a Viernes · 10:00 – 20:00 (CET)',
-  },
-
-  /**
-   * Integración de Formulario (Formspree o EmailJS)
-   */
-  formIntegration: {
-    formspreeEndpoint: '', // Ej: 'https://formspree.io/f/xxxxxxxx'
+    email: 'cmenrod573@g.educaand.es',
+    school: 'C.E.I.P. Muelle del Tinto · Educación Infantil y Primaria',
   },
 
   socials: [
     {
       name: 'Instagram',
-      handle: '@laprofeperdia',
-      url: 'https://www.instagram.com/laprofeperdia/',
+      handle: '@profeperdia',
+      url: 'https://instagram.com/profeperdia',
       color: 'hover:text-pink-600 hover:border-pink-300',
     },
     {
-      name: 'CEIP Muelle del Tinto',
+      name: 'C.E.I.P. Muelle del Tinto',
       handle: '@ceipmuelledeltinto',
       url: 'https://www.instagram.com/ceipmuelledeltinto/',
       color: 'hover:text-emerald-600 hover:border-emerald-300',
@@ -69,471 +65,402 @@ export const SITE_CONFIG = {
 };
 
 /**
- * Cursos y niveles educativos (alimenta el menú desplegable de la derecha y los filtros)
+ * Filtros oficiales de Juegos y Recursos (sincronizados con el menú desplegable derecho)
+ * Exclusivamente de Educación Infantil (5 años) a 6.º de Primaria + Recursos IA
  */
-export const COURSES_MENU = [
+export const STAGE_FILTERS = [
   {
     id: 'todos',
-    label: 'Todos los cursos',
-    shortLabel: 'Todos',
-    description: 'Ver todos los juegos, clases, talleres y formaciones',
+    label: 'Todos',
+    description: 'Ver todos los juegos interactivos y recursos de Infantil y Primaria',
     accent: 'cyan',
   },
   {
     id: 'infantil',
     label: 'Infantil (5 años)',
-    shortLabel: 'Infantil 5 años',
-    description: 'Exploradores del Cielo: 12 juegos interactivos de aves y PDI',
+    description: 'Exploradores del Cielo: 12 juegos de aves, lectoescritura y mates iniciales',
     accent: 'gold',
   },
   {
-    id: 'primaria',
-    label: 'Educación Primaria',
-    shortLabel: 'Primaria',
-    description: 'Ajedrez 3D, Sogatira Matemática Doñana, ciencia y refuerzo',
+    id: 'primaria-1-2',
+    label: '1.º - 2.º Primaria',
+    description: 'Cálculo mental, iniciación al ajedrez y ciencia manipulativa',
     accent: 'mint',
   },
   {
-    id: 'eso',
-    label: 'ESO (1.º a 4.º)',
-    shortLabel: 'ESO',
-    description: 'Ciencias, Física y Química, ajedrez y técnicas de estudio',
+    id: 'primaria-3-4',
+    label: '3.º - 4.º Primaria',
+    description: 'Sogatira Matemática Doñana, Ajedrez 3D y laboratorio escolar',
     accent: 'cyan',
   },
   {
-    id: 'bachillerato',
-    label: 'Bachillerato y Acceso',
-    shortLabel: 'Bachillerato',
-    description: 'Preparación de exámenes, mapas visuales e IA con criterio',
-    accent: 'gold',
-  },
-  {
-    id: 'docentes',
-    label: 'Docentes y Centros',
-    shortLabel: 'Docentes',
-    description: 'Gamificación, recursos digitales e IA aplicada al aula',
+    id: 'primaria-5-6',
+    label: '5.º - 6.º Primaria',
+    description: 'Club de Ajedrez 3D, retos científicos, Tardígrados y pensamiento crítico',
     accent: 'magenta',
   },
   {
-    id: 'familias',
-    label: 'Familias y Orientación',
-    shortLabel: 'Familias',
-    description: 'Juegos en casa, asesorías educativas y ciencia en familia',
-    accent: 'mint',
+    id: 'recursos-ia',
+    label: 'Recursos IA',
+    description: 'Guías prácticas, prompts creativos y gamificación con IA para docentes y familias',
+    accent: 'magenta',
   },
 ];
 
 /**
- * Juegos Interactivos ya creados por ProfePerdIA (publicados en GitHub Pages)
+ * Galería principal: Juegos Interactivos (ya publicados) + Recursos de Aula e IA
+ * Todos filtrables con las 6 pestañas oficiales.
  */
-export const GAMES = [
-  {
-    id: 'ajedrez-3d',
-    title: 'Club de Ajedrez 3D — C.E.I.P. Muelle del Tinto',
-    badge: 'Juego 3D · Multijugador',
-    emoji: '♟️',
-    accent: 'cyan',
-    courses: ['primaria', 'eso', 'docentes', 'familias'],
-    courseLabel: 'Primaria · ESO · Club Escolar',
-    description:
-      'Arena interactiva de Ajedrez en 3D y 2D con Three.js y Firebase: juega contra la máquina, reta a un compañero en duelo 2 jugadores, entra en la Academia ProfePerdIA y sube al Salón de la Fama.',
-    highlights: [
-      'Tablero 3D personalizable y modo 2D',
-      'Online desde casa, Duelo 2P y «Ponme a Prueba»',
-      'Perfil escolar con PIN y Salón de la Fama',
-    ],
-    playUrl: 'https://cmrteacher.github.io/ajedrez-3d-muelledeltinto/',
-    repoUrl: 'https://github.com/CMRteacher/ajedrez-3d-muelledeltinto',
-    featured: true,
-  },
-  {
-    id: 'sogatira-donana',
-    title: 'Sogatira Matemática 3D — Expedición Doñana',
-    badge: 'Matemáticas 3D · Huelva',
-    emoji: '🪢',
-    accent: 'mint',
-    courses: ['primaria', 'eso', 'docentes'],
-    courseLabel: 'Primaria · ESO · Pizarra Digital',
-    description:
-      'Duelo de cálculo mental y agilidad matemática en 3D ambientado en la Expedición Doñana para el C.E.I.P. Muelle del Tinto. Ideal para equipos en Pizarra Digital Interactiva (PDI) y aula activa.',
-    highlights: [
-      'Competición por equipos en tiempo real',
-      'Ambientación natural de Doñana (Huelva)',
-      'Aprendizaje gamificado del cálculo mental',
-    ],
-    playUrl: 'https://cmrteacher.github.io/sogatiramatematicaHuelva/',
-    repoUrl: 'https://github.com/CMRteacher/sogatiramatematicaHuelva',
-    featured: true,
-  },
+export const GAMES_AND_RESOURCES = [
+  // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
   {
     id: 'infantil-5-anos',
+    kind: 'juego',
     title: 'Infantil 5 Años — Exploradores del Cielo (12 Juegos)',
-    badge: 'Suite PWA · 12 Juegos',
+    badge: '🎮 Juego PWA · 12 Minijuegos',
     emoji: '🦅',
     accent: 'gold',
-    courses: ['infantil', 'familias', 'docentes'],
-    courseLabel: 'Educación Infantil (5 años) · PDI y Tablet',
+    stages: ['infantil'],
+    stageLabel: 'Infantil (5 años) · PDI, Tablet y Familias',
     description:
-      'Suite educativa interactiva con 12 juegos de aves voladoras, música orquestal y cantos reales: Super Aventura del Tucán y el Colibrí, Comecocos de laberinto, Sumas y Restas en el Cielo, Memoria Real 3D y ruleta con voz.',
+      'Suite educativa interactiva con 12 juegos sobre aves voladoras, música orquestal y cantos reales: Super Aventura del Tucán y el Colibrí, Comecocos de laberinto, Sumas y Restas en el Cielo, Memoria Real 3D y ruleta con voz.',
     highlights: [
-      '12 minijuegos de ciencia, lectoescritura y mates',
-      'Fotografías y cantos reales de 37 aves',
-      'Optimizado para Pizarra Digital, tablet y familias',
+      '12 minijuegos de ciencia, sílabas, lectura y cálculo visual',
+      '37 aves reales con fotografías y cantos auténticos',
+      'Listo para Pizarra Digital Interactiva (PDI) y casa',
     ],
     playUrl: 'https://cmrteacher.github.io/juego-infantil-5-anos/',
     repoUrl: 'https://github.com/CMRteacher/juego-infantil-5-anos',
-    featured: true,
+    tags: ['Infantil 5 años', 'Aves', 'PDI'],
+  },
+  {
+    id: 'ajedrez-3d',
+    kind: 'juego',
+    title: 'Club de Ajedrez 3D — C.E.I.P. Muelle del Tinto',
+    badge: '🎮 Juego 3D · Multijugador',
+    emoji: '♟️',
+    accent: 'cyan',
+    stages: ['primaria-3-4', 'primaria-5-6'],
+    stageLabel: '3.º - 4.º y 5.º - 6.º Primaria · Club Escolar',
+    description:
+      'Arena interactiva de Ajedrez en 3D y 2D creada con Three.js y Firebase: juega contra la máquina, reta a un compañero en duelo 2 jugadores, entra en la Academia ProfePerdIA y sube al Salón de la Fama.',
+    highlights: [
+      'Tablero 3D personalizable y vista 2D clara',
+      'Online desde casa, Duelo 2P y reto «Ponme a Prueba»',
+      'Perfil escolar con PIN y Salón de la Fama del cole',
+    ],
+    playUrl: 'https://cmrteacher.github.io/ajedrez-3d-muelledeltinto/',
+    repoUrl: 'https://github.com/CMRteacher/ajedrez-3d-muelledeltinto',
+    tags: ['Ajedrez 3D', 'Lógica', 'Primaria'],
+  },
+  {
+    id: 'sogatira-donana',
+    kind: 'juego',
+    title: 'Sogatira Matemática 3D — Expedición Doñana',
+    badge: '🎮 Matemáticas 3D · Huelva',
+    emoji: '🪢',
+    accent: 'mint',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º Primaria · Pizarra Digital',
+    description:
+      'Duelo de cálculo mental y agilidad matemática en 3D ambientado en la Expedición Doñana para el C.E.I.P. Muelle del Tinto. Perfecto para jugar por equipos en el aula y disfrutar las mates en grupo.',
+    highlights: [
+      'Competición cooperativa por equipos en tiempo real',
+      'Ambientación natural inspirada en Doñana (Huelva)',
+      'Gamificación real del cálculo mental en Primaria',
+    ],
+    playUrl: 'https://cmrteacher.github.io/sogatiramatematicaHuelva/',
+    repoUrl: 'https://github.com/CMRteacher/sogatiramatematicaHuelva',
+    tags: ['Matemáticas', 'Doñana', 'Equipos'],
   },
   {
     id: 'ajedrez-clasico',
+    kind: 'juego',
     title: 'Ajedrez C.E.I.P. Muelle del Tinto (Edición Clásica)',
-    badge: 'Ajedrez Escolar',
+    badge: '🎮 Ajedrez Escolar',
     emoji: '👑',
     accent: 'magenta',
-    courses: ['primaria', 'eso', 'familias'],
-    courseLabel: 'Primaria · ESO',
+    stages: ['primaria-1-2', 'primaria-3-4'],
+    stageLabel: '1.º - 2.º y 3.º - 4.º Primaria',
     description:
-      'Versión ágil y directa del juego de ajedrez del cole para practicar aperturas, táctica básica y partidas rápidas desde cualquier dispositivo o tablet.',
+      'Versión ágil y directa del ajedrez escolar para iniciarse en el movimiento de piezas, táctica básica y partidas rápidas desde cualquier ordenador o tablet.',
     highlights: [
-      'Carga instantánea en cualquier navegador',
-      'Ideal para iniciación y práctica diaria',
-      'Diseñado para alumnado del C.E.I.P. Muelle del Tinto',
+      'Carga instantánea y controles muy intuitivos',
+      'Ideal para iniciación al ajedrez en primer y segundo ciclo',
+      'Creado para el alumnado del C.E.I.P. Muelle del Tinto',
     ],
     playUrl: 'https://cmrteacher.github.io/ajedrezCeipMuelleDelTinto/',
     repoUrl: 'https://github.com/CMRteacher/ajedrezCeipMuelleDelTinto',
-    featured: false,
+    tags: ['Ajedrez', 'Iniciación', 'Primaria'],
   },
   {
     id: 'aves-voladoras-especial',
+    kind: 'juego',
     title: '12 Juegos Aves Voladoras — Edición Especial Infantil',
-    badge: 'Infantil 5 Años',
+    badge: '🎮 Infantil 5 Años',
     emoji: '🦜',
     accent: 'cyan',
-    courses: ['infantil', 'familias'],
-    courseLabel: 'Educación Infantil (5 años)',
+    stages: ['infantil'],
+    stageLabel: 'Infantil (5 años)',
     description:
-      'Edición especial interactiva de los 12 juegos de aves voladoras para Educación Infantil 5 años, perfecta para repasar sílabas, series, memoria y curiosidad natural jugando.',
+      'Edición especial interactiva de los 12 juegos de aves voladoras para Educación Infantil 5 años: sílabas, series, intrusos, memoria y curiosidad natural jugando sin descargas.',
     highlights: [
       '12 retos interactivos adaptados a 5 años',
-      'Diseño colorido, cercano y muy intuitivo',
-      'Listo para jugar online sin descargas',
+      'Diseño luminoso, cercano y accesible en tablet o PDI',
+      'Ideal para disfrutar también en familia desde casa',
     ],
     playUrl: 'https://cmrteacher.github.io/Juegos-Aves-Voladoras-Iv-n/',
     repoUrl: 'https://github.com/CMRteacher/Juegos-Aves-Voladoras-Iv-n',
-    featured: false,
+    tags: ['Infantil 5 años', 'Aves', 'Familias'],
+  },
+
+  // ---- RECURSOS IA Y MATERIALES ABIERTOS DE AULA ----
+  {
+    id: 'res-ia-docentes',
+    kind: 'recurso',
+    title: 'Guía Práctica de IA para Maestros y Familias Curiosas',
+    badge: '🤖 Recurso IA · Prompts',
+    emoji: '✨',
+    accent: 'magenta',
+    stages: ['recursos-ia', 'infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: 'Recursos IA · Infantil y Primaria',
+    description:
+      'Cómo utilizar la Inteligencia Artificial de forma ética, creativa y cercana para diseñar cuentos personalizados, juegos interactivos, experimentos y adaptaciones multinivel.',
+    highlights: [
+      '15 prompts probados en aulas reales de Infantil y Primaria',
+      'Ideas para crear juegos web interactivos sin saber programar',
+      'Criterios de cuidado, privacidad y mirada pedagógica',
+    ],
+    previewNote:
+      'Recurso abierto pensado para compartir entre docentes y familias. Escribe a cmenrod573@g.educaand.es o por Instagram si quieres recibir la versión completa en PDF o colaborar.',
+    tags: ['IA Educativa', 'Prompts', 'Docentes'],
+  },
+  {
+    id: 'res-ia-cuentos',
+    kind: 'recurso',
+    title: 'Laboratorio de Cuentos, Canciones y Retos con IA',
+    badge: '🤖 Recurso IA · Creatividad',
+    emoji: '🎨',
+    accent: 'cyan',
+    stages: ['recursos-ia', 'infantil', 'primaria-1-2'],
+    stageLabel: 'Recursos IA · Infantil y 1.º - 2.º Primaria',
+    description:
+      'Flujo paso a paso para convertir las preguntas infinitas del alumnado en historias ilustradas, canciones didácticas y fichas visuales inclusivas apoyadas en IA.',
+    highlights: [
+      'Plantillas de prompts para proyectos de aula (aves, animales, espacio)',
+      'Adaptación de textos a lectura fácil y apoyo visual',
+      'Actividades para implicar a las familias desde casa',
+    ],
+    previewNote:
+      'Incluye ejemplos reales utilizados en aula de Infantil 5 años y primer ciclo de Primaria.',
+    tags: ['Cuentos', 'Inclusión', 'Recursos IA'],
+  },
+  {
+    id: 'res-ciencia-experimentos',
+    kind: 'recurso',
+    title: 'Cuaderno de Pequeños Científicos: Experimentos y Lupa',
+    badge: '🔬 Ciencia en el Aula',
+    emoji: '🧪',
+    accent: 'mint',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º Primaria · Ciencia en Familia',
+    description:
+      'Fichas de observación científica, cuaderno de hipótesis y experimentos sencillos con materiales cotidianos para llevar el método científico al aula y a la mesa de casa.',
+    highlights: [
+      'Plantilla imprimible de «Diario de Observación Científica»',
+      'Retos de ciencia cotidiana para hacer con familias en clase',
+      'Enfoque manipulativo: observar, preguntar y comprobar',
+    ],
+    previewNote:
+      'Basado en nuestras sesiones de ciencia participativa y observación con lupa y microscopio.',
+    tags: ['Ciencia', 'Microscopio', 'Familias'],
+  },
+  {
+    id: 'res-ia-gamificacion',
+    kind: 'recurso',
+    title: 'Kit de Gamificación y Escape Rooms Escolares con IA',
+    badge: '🤖 Recurso IA · Gamificación',
+    emoji: '🧩',
+    accent: 'gold',
+    stages: ['recursos-ia', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: 'Recursos IA · 3.º a 6.º Primaria',
+    description:
+      'Cómo diseñar misiones cooperativas, tableros de retos y pequeños escape rooms curriculares combinando narrativa, juego de mesa y herramientas de Inteligencia Artificial.',
+    highlights: [
+      'Estructura lista para crear una misión en 20 minutos',
+      'Cartas de «Pregunta Infinita» y retos cooperativos',
+      'Evaluación divertida y aprendizaje que realmente se queda',
+    ],
+    previewNote:
+      'Material abierto para maestras, maestros y equipos docentes que quieran experimentar en el aula.',
+    tags: ['Gamificación', 'Escape Room', 'Recursos IA'],
   },
 ];
 
 /**
- * Credenciales y pilares de la sección "Sobre Mí"
+ * Proyecto Tardígrados y Ciencia en Familia — Pilares + Galería de Vídeos y Evidencias
+ */
+export const TARDIGRADOS_PILLARS = [
+  {
+    icon: 'microscope',
+    accent: 'mint',
+    eyebrow: 'Fase 1 · Investigación en el colegio',
+    title: 'La búsqueda y observación científica',
+    description:
+      'Salimos a explorar el entorno del colegio en busca de musgo y líquenes húmedos, preparamos nuestras propias muestras y miramos a través del microscopio con ojos de auténticos científicos hasta descubrir a los fascinantes «osos de agua».',
+    bullets: [
+      'Recogida respetuosa de muestras naturales y cuaderno de campo',
+      'Uso real de lupas binoculares y microscopios escolares',
+      'Formulación de hipótesis, dibujos de observación y preguntas infinitas',
+    ],
+  },
+  {
+    icon: 'users',
+    accent: 'magenta',
+    eyebrow: 'Fase 2 · Puertas abiertas',
+    title: 'Familias en el aula como uno más',
+    description:
+      'Madres y padres entran en clase sin ser meros espectadores: se sientan en las mesas de laboratorio, comparten microscopio, investigan junto a los equipos y disfrutan el asombro de aprender codo con codo con sus hijos e hijas.',
+    bullets: [
+      'Aprendizaje compartido entre alumnado, familias y maestra',
+      'Talleres cooperativos por estaciones científicas',
+      'Vínculo real entre el colegio, el cuidado y la curiosidad en casa',
+    ],
+  },
+];
+
+/**
+ * Galería de Vídeos y Evidencias del Proyecto Tardígrados
+ * ----------------------------------------------------------------------------
+ * Cómo incrustar tus vídeos reales:
+ * - Opción A (Local .mp4): guarda tu archivo en /videos/mi-video.mp4 y pon:
+ *     type: 'mp4', src: './videos/mi-video.mp4'
+ * - Opción B (YouTube): pon:
+ *     type: 'youtube', src: 'https://www.youtube.com/embed/ID_DEL_VIDEO'
+ * - Opción C (Google Drive): pon:
+ *     type: 'drive', src: 'https://drive.google.com/file/d/ID_DEL_ARCHIVO/preview'
+ * Mientras `src` esté vacío (''), se muestra una tarjeta visual limpia lista para enlazar.
+ */
+export const TARDIGRADOS_VIDEOS = [
+  {
+    id: 'vid-01',
+    step: 'Actividad 01 · Trabajo de campo',
+    title: 'A la caza del musgo: preparando nuestras muestras',
+    description:
+      'El alumnado recoge pequeños fragmentos de musgo, aprende a hidratarlos en placas de Petri y prepara el laboratorio para iniciar la búsqueda microscópica.',
+    type: 'mp4', // 'mp4' | 'youtube' | 'drive'
+    src: '', // Ej: './videos/busqueda-musgo.mp4' o URL embed de YouTube/Drive
+    placeholderHint: './videos/busqueda-musgo.mp4',
+    accent: 'mint',
+  },
+  {
+    id: 'vid-02',
+    step: 'Actividad 02 · Microscopio en vivo',
+    title: '¡Encontramos un tardígrado! Observación al microscopio',
+    description:
+      'El momento mágico de la sorpresa: enfocando las muestras y observando en pantalla cómo se mueven los pequeños osos de agua mientras anotamos todo lo que vemos.',
+    type: 'mp4',
+    src: '', // Ej: './videos/observacion-tardigrado.mp4'
+    placeholderHint: './videos/observacion-tardigrado.mp4',
+    accent: 'cyan',
+  },
+  {
+    id: 'vid-03',
+    step: 'Actividad 03 · Ciencia en familia',
+    title: 'Familias investigadoras en el aula',
+    description:
+      'Madres, padres y alumnado compartiendo estaciones científicas, microscopios y sonrisas: cuando las familias entran al aula como uno más, el aprendizaje se multiplica.',
+    type: 'mp4',
+    src: '', // Ej: './videos/familias-en-el-aula.mp4'
+    placeholderHint: './videos/familias-en-el-aula.mp4',
+    accent: 'magenta',
+  },
+];
+
+/**
+ * Trayectoria y pilares de Cris Méndez (Sección "Sobre mí")
  */
 export const CREDENTIALS = [
   {
-    icon: 'flask',
+    icon: 'map',
     accent: 'cyan',
-    title: 'Ciencia y Curiosidad',
-    subtitle: 'Aprender haciendo',
+    title: 'Trayectoria en 3 Comunidades',
+    subtitle: 'Madrid · Aragón · Andalucía',
     description:
-      'Transformamos conceptos complejos en experimentos cotidianos, preguntas infinitas y comprensiones que realmente se quedan.',
+      'Maestra de Educación Infantil y Primaria con experiencia en aulas diversas de la Comunidad de Madrid, Aragón y Andalucía, sumando miradas y aprendizajes en cada centro.',
   },
   {
-    icon: 'gamepad',
-    accent: 'magenta',
-    title: 'Gamificación Real',
-    subtitle: 'Juegos que enseñan',
+    icon: 'globe',
+    accent: 'gold',
+    title: 'Experiencia Internacional Erasmus',
+    subtitle: 'Estancia en el extranjero',
     description:
-      'Dinámicas lúdicas, juegos 3D propios y narrativa para despertar la motivación intrínseca sin perder el rigor académico.',
+      'Estancia formativa en el extranjero dentro de un proyecto Erasmus, trayendo nuevas metodologías activas, inspiración europea y apertura cultural al día a día del aula.',
+  },
+  {
+    icon: 'flask',
+    accent: 'mint',
+    title: 'Ciencia y Familias en el Aula',
+    subtitle: 'Observar y compartir',
+    description:
+      'Apasionada de la ciencia manipulativa, los proyectos vivos como el de los Tardígrados y la participación real de las familias como parte activa del aprendizaje.',
   },
   {
     icon: 'sparkles',
-    accent: 'mint',
-    title: 'IA y Tecnología con Sentido',
-    subtitle: 'Herramientas actuales',
-    description:
-      'Integración ética, creativa y accesible de la inteligencia artificial y recursos digitales al servicio de las personas.',
-  },
-  {
-    icon: 'heart',
-    accent: 'gold',
-    title: 'Acompañamiento Cercano',
-    subtitle: 'A tu ritmo',
-    description:
-      'Café, paciencia y algún plan improvisado: cada alumno tiene su forma de aprender y un espacio seguro para equivocarse y crecer.',
-  },
-];
-
-/**
- * Servicios, Clases y Cursos (etiquetados por curso/nivel para filtrado instantáneo)
- */
-export const SERVICES = [
-  {
-    id: 'clases-particulares',
-    icon: 'book',
-    accent: 'cyan',
-    tag: '1 a 1 · Online / Presencial',
-    courses: ['infantil', 'primaria', 'eso', 'bachillerato'],
-    title: 'Clases Particulares Personalizadas',
-    audience: 'Infantil, Primaria, ESO y Bachillerato',
-    description:
-      'Sesiones individuales adaptadas al ritmo, estilo de aprendizaje y objetivos de cada estudiante. Refuerzo en ciencias, matemáticas y hábitos de estudio.',
-    highlights: [
-      'Plan personalizado desde el día 1',
-      'Seguimiento cercano con la familia',
-      'Materiales visuales y juegos propios',
-    ],
-  },
-  {
-    id: 'talleres-ciencia',
-    icon: 'flask',
-    accent: 'mint',
-    tag: 'Grupos reducidos',
-    courses: ['infantil', 'primaria', 'eso', 'familias'],
-    title: 'Talleres de Ciencia y Experimentos',
-    audience: 'Infantil, Primaria, ESO y familias curiosas',
-    description:
-      'Laboratorios creativos donde la curiosidad manda: experimentación práctica, pensamiento científico y retos en equipo que despiertan vocaciones.',
-    highlights: [
-      'Experimentos seguros y sorprendentes',
-      'Preguntas abiertas y método científico',
-      'Guía descargable tras cada sesión',
-    ],
-  },
-  {
-    id: 'preparacion-examenes',
-    icon: 'target',
-    accent: 'gold',
-    tag: 'Enfoque práctico',
-    courses: ['eso', 'bachillerato'],
-    title: 'Preparación de Exámenes y Técnicas de Estudio',
-    audience: 'Estudiantes de ESO, Bachillerato y pruebas de acceso',
-    description:
-      'Aprende a estudiar sin memorizar a ciegas: organización semanal, mapas mentales, gestión de los nervios y simulacros comentados paso a paso.',
-    highlights: [
-      'Calendario realista sin agobios',
-      'Estrategias de memoria activa',
-      'Resolución guiada de exámenes reales',
-    ],
-  },
-  {
-    id: 'gamificacion-aula',
-    icon: 'gamepad',
     accent: 'magenta',
-    tag: 'Curso / Mentoría',
-    courses: ['docentes', 'infantil', 'primaria', 'eso'],
-    title: 'Gamificación y Juegos que Enseñan',
-    audience: 'Docentes, centros educativos y etapas de Infantil a ESO',
+    title: 'Gamificación e IA Creativa',
+    subtitle: 'Tecnología con cuidado',
     description:
-      'Diseña clases inolvidables combinando narrativa, retos interactivos, aplicaciones web educativas y mecánicas de juego aplicables desde el primer lunes.',
-    highlights: [
-      'Plantillas y juegos interactivos reales',
-      'Dinámicas con y sin pantallas',
-      'Evaluación divertida y transparente',
-    ],
-  },
-  {
-    id: 'ia-educativa',
-    icon: 'cpu',
-    accent: 'cyan',
-    tag: 'Innovación educativa',
-    courses: ['docentes', 'bachillerato'],
-    title: 'IA y Tecnología Aplicada al Aprendizaje',
-    audience: 'Docentes y estudiantes de Bachillerato',
-    description:
-      'Descubre cómo usar la Inteligencia Artificial como aliada para crear recursos, personalizar explicaciones y construir tus propios juegos educativos con criterio ético.',
-    highlights: [
-      'Prompts educativos paso a paso',
-      'Creación de materiales interactivos',
-      'Pensamiento crítico y uso responsable',
-    ],
-  },
-  {
-    id: 'asesoria-familias',
-    icon: 'compass',
-    accent: 'mint',
-    tag: 'Sesión diagnóstica',
-    courses: ['familias', 'infantil', 'docentes'],
-    title: 'Asesorías Educativas y Orientación',
-    audience: 'Familias y docentes',
-    description:
-      'Un espacio cálido para resolver bloqueos académicos, reenfocar rutinas en casa o diseñar un plan de acompañamiento educativo equilibrado.',
-    highlights: [
-      'Diagnóstico claro en 60 minutos',
-      'Hoja de ruta práctica por escrito',
-      'Acompañamiento empático y realista',
-    ],
+      'Creación de juegos interactivos propios y uso creativo, humano y responsable de la Inteligencia Artificial para motivar, incluir y despertar preguntas infinitas.',
   },
 ];
 
 /**
- * Categorías de filtro para la galería de Recursos Gratuitos
- */
-export const RESOURCE_CATEGORIES = [
-  { id: 'todos', label: 'Todos los recursos' },
-  { id: 'guia', label: 'Guías PDF' },
-  { id: 'video', label: 'Vídeos' },
-  { id: 'gamificacion', label: 'Gamificación' },
-  { id: 'ia', label: 'IA Educativa' },
-];
-
-/**
- * Recursos Gratuitos / Materiales
- */
-export const RESOURCES = [
-  {
-    id: 'res-01',
-    category: 'guia',
-    typeLabel: 'Guía PDF',
-    level: 'Familias · Primaria y ESO',
-    duration: '12 páginas · Descarga gratis',
-    title: 'Kit de Supervivencia para Estudiar sin Agobios',
-    description:
-      'Plantillas imprimibles de organización semanal, técnica Pomodoro adaptada y trucos visuales para repasar antes de un examen.',
-    tags: ['Técnicas de estudio', 'Organización', 'PDF'],
-    accent: 'cyan',
-    actionLabel: 'Descargar guía PDF',
-    url: '#contacto',
-    previewNote:
-      'Incluye planificador imprimible A4, checklist de repaso activo y guía de descansos conscientes.',
-  },
-  {
-    id: 'res-02',
-    category: 'gamificacion',
-    typeLabel: 'Juego / Plantilla',
-    level: 'Docentes · Infantil, Primaria y ESO',
-    duration: 'Listo para el aula',
-    title: '5 Dinámicas Express para Activar la Curiosidad en Clase',
-    description:
-      'Mini-juegos de 10 minutos sin preparación compleja para romper el hielo, repasar ciencias y fomentar preguntas brillantes.',
-    tags: ['Gamificación', 'Dinámicas', 'Aula activa'],
-    accent: 'magenta',
-    actionLabel: 'Ver dinámica',
-    url: '#contacto',
-    previewNote:
-      'Cada dinámica incluye objetivos, tiempo estimado, variantes sin pantallas y consejos de adaptación.',
-  },
-  {
-    id: 'res-03',
-    category: 'ia',
-    typeLabel: 'Artículo + Prompts',
-    level: 'Docentes y Bachillerato',
-    duration: '8 min de lectura',
-    title: 'Guía Práctica de IA para Docentes Curiosos (sin perderse en el intento)',
-    description:
-      'Cómo crear ejemplos cotidianos, rúbricas claras y actividades multinivel usando IA de forma ética, humana y creativa.',
-    tags: ['IA Educativa', 'Prompts', 'Productividad'],
-    accent: 'mint',
-    actionLabel: 'Explorar guía IA',
-    url: '#contacto',
-    previewNote:
-      '15 prompts probados en aula real, criterios de privacidad y checklist para fomentar el pensamiento crítico.',
-  },
-  {
-    id: 'res-04',
-    category: 'video',
-    typeLabel: 'Vídeo Taller',
-    level: 'Ciencias · Todos los niveles',
-    duration: '14 min · Vídeo explicativo',
-    title: 'Experimentos con Materiales de Casa que Explican Grandes Leyes',
-    description:
-      'Tres experimentos visuales muy sencillos (densidad, presión y reacciones ácido-base) explicados paso a paso con humor y rigor.',
-    tags: ['Ciencia', 'Experimentos', 'Vídeo'],
-    accent: 'gold',
-    actionLabel: 'Ver vídeo resumen',
-    url: '#contacto',
-    previewNote:
-      'Con lista de materiales cotidianos, explicación científica clara y preguntas reto para hacer en familia.',
-  },
-  {
-    id: 'res-05',
-    category: 'guia',
-    typeLabel: 'Cuaderno PDF',
-    level: 'ESO y Bachillerato',
-    duration: '18 páginas · Gratis',
-    title: 'Cuaderno de Mapas Visuales para Entender Física y Química',
-    description:
-      'Esquemas claros con códigos de color, analogías memorables y ejercicios resueltos para perderle el miedo a las fórmulas.',
-    tags: ['Física y Química', 'Visual Thinking', 'PDF'],
-    accent: 'cyan',
-    actionLabel: 'Descargar cuaderno',
-    url: '#contacto',
-    previewNote:
-      'Ideal para imprimir o usar en tablet. Cubre formulación básica, magnitudes, fuerzas y energía.',
-  },
-  {
-    id: 'res-06',
-    category: 'gamificacion',
-    typeLabel: 'Plantilla editable',
-    level: 'Docentes innovadores',
-    duration: 'Plantilla interactiva',
-    title: 'Tablero de Misiones Científicas: Aprender Jugando',
-    description:
-      'Sistema de insignias, retos cooperativos y cartas de sorpresa para convertir cualquier unidad didáctica en una aventura.',
-    tags: ['Misiones', 'Aprendizaje real', 'Plantilla'],
-    accent: 'magenta',
-    actionLabel: 'Solicitar plantilla',
-    url: '#contacto',
-    previewNote:
-      'Compatible con aula presencial y digital. Incluye cartas de "Pregunta Infinita" y "Plan Improvisado".',
-  },
-];
-
-/**
- * Testimonios de Alumnos, Familias y Docentes
+ * Voces de la comunidad educativa (Infantil, Primaria, familias y docentes)
  */
 export const TESTIMONIOS = [
   {
     id: 't1',
-    author: 'Laura Morales',
-    initials: 'LM',
-    role: 'Madre de alumno de 3.º ESO',
-    course: 'Clases Particulares de Ciencias',
-    rating: 5,
-    quote:
-      'Mi hijo pasó de odiar Física y Química a explicarnos los experimentos en la cena. ProfePerdIA tiene una paciencia infinita y una manera muy cercana de hacer fácil lo que parecía imposible.',
-    accent: 'cyan',
-  },
-  {
-    id: 't2',
-    author: 'Mateo Sánchez',
-    initials: 'MS',
-    role: 'Estudiante de 1.º Bachillerato',
-    course: 'Preparación de Exámenes y Técnicas de Estudio',
-    rating: 5,
-    quote:
-      'Antes estudiaba horas sin enterarme de nada. Con sus esquemas visuales y sus retos de repaso subí tres puntos en un trimestre y, sobre todo, dejé de ponerme nervioso en los exámenes.',
-    accent: 'magenta',
-  },
-  {
-    id: 't3',
     author: 'Elena Rodríguez',
     initials: 'ER',
     role: 'Maestra de Educación Infantil',
-    course: 'Suite de Juegos Infantil 5 Años y Gamificación',
+    course: 'Infantil (5 años) · Exploradores del Cielo',
     rating: 5,
     quote:
-      'Los juegos de aves en la Pizarra Digital y las formaciones de La Profe PerdIA son un soplo de aire fresco. Nada de teoría aburrida: sales con ideas brillantes y juegos listos para el lunes.',
-    accent: 'mint',
-  },
-  {
-    id: 't4',
-    author: 'Carlos y Ana G.',
-    initials: 'CA',
-    role: 'Familia de alumna de 6.º Primaria',
-    course: 'Club de Ajedrez 3D y Taller de Ciencia',
-    rating: 5,
-    quote:
-      'Sofía cuenta los días para jugar al Ajedrez 3D y participar en los talleres. Verla preguntar, probar, equivocarse sin miedo y sonreír mientras aprende no tiene precio.',
+      'Los 12 juegos de aves en la Pizarra Digital tienen a toda la clase fascinada. Escuchar los cantos reales y jugar a las sílabas y sumas en el cielo hace que aprendan sin darse ni cuenta.',
     accent: 'gold',
   },
   {
-    id: 't5',
-    author: 'Javier Ruiz',
-    initials: 'JR',
-    role: 'Profesor de Secundaria',
-    course: 'Asesoría de Recursos Interactivos e IA',
+    id: 't2',
+    author: 'Carlos y Ana G.',
+    initials: 'CA',
+    role: 'Familia de Primaria',
+    course: 'Proyecto Tardígrados y Ciencia en Familia',
     rating: 5,
     quote:
-      'Tenía miedo de que la IA complicara mis clases y ProfePerdIA me enseñó a usarla con equilibrio y creatividad. Ahorro tiempo preparando materiales y mis alumnos participan el doble.',
+      'Entrar al aula a buscar tardígrados con el microscopio junto a nuestros hijos fue inolvidable. Cris consigue que el colegio sea un lugar lleno de cuidado, ilusión y ciencia de verdad.',
+    accent: 'mint',
+  },
+  {
+    id: 't3',
+    author: 'Laura Morales',
+    initials: 'LM',
+    role: 'Madre de alumno de 5.º de Primaria',
+    course: 'Club de Ajedrez 3D y Sogatira Matemática',
+    rating: 5,
+    quote:
+      'En casa no para de retarnos al Ajedrez 3D y a la Sogatira Matemática de Doñana. Es increíble ver cómo la gamificación bien pensada despierta tantas ganas de pensar y compartir.',
     accent: 'cyan',
+  },
+  {
+    id: 't4',
+    author: 'Javier Ruiz',
+    initials: 'JR',
+    role: 'Maestro de Educación Primaria',
+    course: 'Recursos IA y Gamificación en el Aula',
+    rating: 5,
+    quote:
+      'El enfoque de ProfePerdIA con la Inteligencia Artificial es justo lo que hacía falta en los colegios: práctico, creativo y siempre poniendo en el centro el cuidado y a las personas.',
+    accent: 'magenta',
   },
 ];

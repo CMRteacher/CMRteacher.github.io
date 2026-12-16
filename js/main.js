@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * MAIN.JS — Orquestador principal de la SPA de ProfePerdIA (@profeperdIA)
+ * MAIN.JS — Orquestador principal de la SPA de ProfePerdIA (by Cris Méndez)
  * ============================================================================
  */
 
@@ -8,17 +8,15 @@ import { SITE_CONFIG } from './data.js';
 import { initLogo3DScene } from './scene3d.js';
 import {
   initNavigation,
+  initGamesAndResourcesSection,
+  renderTardigradosSection,
   renderAboutSection,
-  initGamesSection,
-  renderServicesSection,
-  initResourcesSection,
   initTestimonialsCarousel,
   initContactSection,
 } from './ui.js';
 
 /**
- * Configura animaciones fluidas de entrada y scroll con GSAP + ScrollTrigger
- * (con degradación elegante si el usuario prefiere movimiento reducido)
+ * Animaciones fluidas de entrada y scroll con GSAP + ScrollTrigger
  */
 function initScrollAnimations() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,7 +29,6 @@ function initScrollAnimations() {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  // Entrada del Hero
   gsap.from('[data-hero-animate]', {
     y: 26,
     opacity: 0,
@@ -41,13 +38,12 @@ function initScrollAnimations() {
     clearProps: 'transform,opacity',
   });
 
-  // Revelado suave de secciones al hacer scroll
   if (ScrollTrigger) {
     document.querySelectorAll('[data-reveal]').forEach((el) => {
       gsap.from(el, {
-        y: 32,
+        y: 30,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.72,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -60,24 +56,19 @@ function initScrollAnimations() {
   }
 }
 
-/**
- * Arranque de la aplicación
- */
 document.addEventListener('DOMContentLoaded', async () => {
   // 1. Inicializar secciones interactivas y UI
   initNavigation();
+  initGamesAndResourcesSection();
+  renderTardigradosSection();
   renderAboutSection();
-  initGamesSection();
-  renderServicesSection();
-  initResourcesSection();
   initTestimonialsCarousel();
   initContactSection();
 
-  // Año actual en el footer
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // 2. Inicializar animaciones GSAP
+  // 2. Animaciones GSAP
   initScrollAnimations();
 
   // 3. Montar el escenario 3D interactivo con el logo oficial de ProfePerdIA
@@ -90,7 +81,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     logoUrl: SITE_CONFIG.logoPath,
   });
 
-  // Conectar micro-controles accesibles del objeto 3D ("Girar 360°" y "Centrar")
   const spinBtn = document.getElementById('logo-3d-spin-btn');
   const resetBtn = document.getElementById('logo-3d-reset-btn');
 
