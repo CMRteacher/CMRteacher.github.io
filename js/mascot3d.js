@@ -548,7 +548,8 @@ export function initProfeMascot3D() {
   const anim = {
     hopY: 0,
     hopVel: 0,
-    spinBoost: 0,
+    wiggleAmp: 0,
+    wigglePhase: 0,
     pointerX: 0,
     pointerY: 0,
     nextBlink: 2.8,
@@ -557,8 +558,9 @@ export function initProfeMascot3D() {
   };
 
   triggerMascotCelebration = () => {
-    anim.hopVel = 3.2;
-    anim.spinBoost = Math.PI * 2;
+    anim.hopVel = 3.1;
+    anim.wiggleAmp = 0.34;
+    anim.wigglePhase = 0;
     spawnMascotSparks();
   };
 
@@ -630,15 +632,17 @@ export function initProfeMascot3D() {
     const floatY = prefersReduced ? 0 : Math.sin(t * 2.2) * 0.08;
     mascotRoot.position.y = floatY + anim.hopY;
 
-    // 2. Giro suave + vuelta feliz al pinchar
-    if (anim.spinBoost > 0.01) {
-      const step = anim.spinBoost * Math.min(1, dt * 7.5);
-      mascotRoot.rotation.y += step;
-      anim.spinBoost -= step;
-    } else {
-      const targetRotY = anim.pointerX * 0.36 + (prefersReduced ? 0 : Math.sin(t * 1.1) * 0.08);
-      mascotRoot.rotation.y += (targetRotY - (mascotRoot.rotation.y % (Math.PI * 2))) * 0.1;
+    // 2. Siempre mirando al frente con saludo alegre al pinchar (sin dar la espalda)
+    let wiggleRot = 0;
+    if (anim.wiggleAmp > 0.005) {
+      anim.wigglePhase += dt * 18;
+      anim.wiggleAmp *= Math.exp(-4.2 * dt);
+      wiggleRot = Math.sin(anim.wigglePhase) * anim.wiggleAmp;
     }
+
+    const idleRotY = prefersReduced ? 0 : Math.sin(t * 1.1) * 0.08;
+    const targetRotY = anim.pointerX * 0.34 + idleRotY + wiggleRot;
+    mascotRoot.rotation.y += (targetRotY - mascotRoot.rotation.y) * 0.16;
 
     // Inclinación simpática de la cabeza hacia el cursor
     headGroup.rotation.x += (anim.pointerY * 0.18 - headGroup.rotation.x) * 0.12;
