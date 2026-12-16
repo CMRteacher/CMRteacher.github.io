@@ -4,25 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO Optimizado para ProfePerdIA -->
-    <title>ProfePerdIA (@profeperdIA) | Clases, Ciencia, Gamificación e IA Educativa</title>
+    <!-- SEO Optimizado para ProfePerdIA (by Cris Méndez) · Infantil y Primaria -->
+    <title>ProfePerdIA (by Cris Méndez) | Juegos, Ciencia, Tardígrados y Recursos IA</title>
     <meta
       name="description"
-      content="La Profe PerdIA (@profeperdIA): profesora y educadora. Clases particulares por cursos, talleres de ciencia, gamificación, recursos gratuitos e IA educativa. Educar, inspirar y equilibrar."
+      content="ProfePerdIA by Cris Méndez: maestra de Educación Infantil (5 años) y Primaria (1.º a 6.º). Juegos interactivos, Proyecto Tardígrados y ciencia en familia, gamificación y recursos de IA educativa."
     />
     <meta
       name="keywords"
-      content="ProfePerdIA, La Profe PerdIA, profeperdIA, profesora, clases particulares, ciencia educativa, gamificación, IA en el aula, recursos educativos gratuitos, Primaria, ESO, Bachillerato, docentes"
+      content="ProfePerdIA, Cris Méndez, Educación Infantil 5 años, Educación Primaria, juegos educativos, Proyecto Tardígrados, ciencia en familia, gamificación, recursos IA, CEIP Muelle del Tinto"
     />
-    <meta name="author" content="ProfePerdIA" />
+    <meta name="author" content="Cris Méndez — ProfePerdIA" />
     <meta name="theme-color" content="#0f1733" />
 
     <!-- Open Graph / Redes Sociales -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ProfePerdIA (@profeperdIA) — Aprender con claridad, cercanía y propósito" />
+    <meta property="og:title" content="ProfePerdIA (by Cris Méndez) — Ciencia, Juegos, Tardígrados e IA en Infantil y Primaria" />
     <meta
       property="og:description"
-      content="Clases particulares por cursos, talleres de ciencia, gamificación, recursos gratuitos e innovación educativa con cercanía real."
+      content="Acompañando a estudiantes, familias y docentes desde el cuidado, la ciencia, la curiosidad, la gamificación y la Inteligencia Artificial."
     />
     <meta property="og:image" content="./assets/images/logo.png" />
 
@@ -74,28 +74,41 @@
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-    <!-- Datos estructurados JSON-LD para SEO -->
+    <!-- Datos estructurados JSON-LD -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "ProfePerdIA",
-        "alternateName": "La Profe PerdIA",
-        "description": "Proyecto educativo especializado en ciencia, curiosidad, gamificación, acompañamiento escolar por cursos e inteligencia artificial educativa.",
-        "sameAs": ["https://instagram.com/profeperdIA"]
+        "@type": "Person",
+        "name": "Cris Méndez",
+        "alternateName": "ProfePerdIA",
+        "jobTitle": "Maestra de Educación Infantil y Primaria",
+        "email": "mailto:cmenrod573@g.educaand.es",
+        "description": "Maestra de Educación Infantil y Primaria apasionada por la ciencia en el aula, el Proyecto Tardígrados, la participación de las familias, la gamificación y la IA educativa.",
+        "sameAs": [
+          "https://instagram.com/profeperdia",
+          "https://github.com/CMRteacher"
+        ]
       }
     </script>
   </head>
 
   <body class="text-slate-900 antialiased">
     <!-- =====================================================================
-         STICKY NAVBAR CON MENÚ DESPLEGABLE (OPCIONES Y POR CURSOS) A LA DERECHA
+         STICKY NAVBAR: PROFEPERDIA -> INSTAGRAM + MENÚ DESPLEGABLE POR CURSOS
          ===================================================================== -->
     <header id="site-header" class="glass-nav fixed top-0 inset-x-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="h-20 flex items-center justify-between gap-4">
-          <!-- Marca (izquierda) -->
-          <a href="#inicio" class="flex items-center gap-3 group shrink-0" aria-label="Inicio - ProfePerdIA">
+        <div class="h-20 flex items-center justify-between gap-3">
+          <!-- Marca (clic lleva directamente a Instagram) -->
+          <a
+            href="https://instagram.com/profeperdia"
+            data-instagram-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 group shrink-0"
+            title="Abrir perfil de Instagram de ProfePerdIA"
+            aria-label="ProfePerdIA by Cris Méndez — Ir a Instagram"
+          >
             <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-slate-900 to-pink-500 shadow-md group-hover:scale-105 transition-transform">
               <div class="w-full h-full logo-clean-crop">
                 <img
@@ -106,36 +119,40 @@
               </div>
             </div>
             <div class="leading-tight">
-              <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+              <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-cyan-700 transition-colors">
                 ProfePerd<span class="text-pink-600">IA</span>
               </span>
-              <span class="block text-xs font-semibold text-cyan-700">@profeperdIA</span>
+              <span class="block text-[11px] sm:text-xs font-semibold text-slate-500">
+                by Cris Méndez · <span class="text-pink-600">@profeperdia ↗</span>
+              </span>
             </div>
           </a>
 
           <!-- Accesos rápidos en escritorio -->
-          <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600" aria-label="Navegación principal">
+          <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Navegación principal">
             <a href="#inicio" class="hover:text-cyan-700 transition-colors">Inicio</a>
-            <a href="#juegos" class="hover:text-pink-600 transition-colors font-bold text-slate-800">🎮 Juegos</a>
+            <a href="#juegos-recursos" class="font-bold text-slate-900 hover:text-cyan-700 transition-colors">🎮 Juegos y Recursos</a>
+            <a href="#proyecto-tardigrados" class="hover:text-emerald-700 transition-colors">🔬 Tardígrados</a>
             <a href="#sobre-mi" class="hover:text-cyan-700 transition-colors">Sobre mí</a>
-            <a href="#servicios" class="hover:text-cyan-700 transition-colors">Clases y Cursos</a>
-            <a href="#recursos" class="hover:text-cyan-700 transition-colors">Recursos</a>
-            <a href="#testimonios" class="hover:text-cyan-700 transition-colors">Testimonios</a>
+            <a href="#contacto" class="hover:text-cyan-700 transition-colors">Contacto</a>
           </nav>
 
-          <!-- Zona derecha: CTA + Menú desplegable de Opciones y Por Cursos -->
+          <!-- Zona derecha: Botón destacado Instagram + Menú desplegable por etapas -->
           <div class="flex items-center gap-2.5 sm:gap-3">
             <a
-              href="#contacto"
-              class="btn-primary hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold"
+              href="https://instagram.com/profeperdia"
+              data-instagram-link
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-pink-600 via-fuchsia-600 to-cyan-600 text-white text-sm font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all"
             >
-              <span>Reservar clase</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162Zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4Zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44Z" />
               </svg>
+              <span>Instagram</span>
             </a>
 
-            <!-- Menú Desplegable a la derecha (Opciones + Por Cursos) -->
+            <!-- Menú Desplegable a la derecha (Opciones + Por Etapas de Infantil a 6.º Primaria + IA) -->
             <div id="right-dropdown-wrapper" class="relative">
               <button
                 id="right-dropdown-btn"
@@ -143,7 +160,7 @@
                 aria-haspopup="true"
                 aria-expanded="false"
                 aria-controls="right-dropdown-panel"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 hover:bg-white border border-slate-200/90 hover:border-cyan-400 text-slate-800 text-sm font-bold shadow-sm transition-all cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 hover:border-cyan-400 text-slate-800 text-sm font-bold shadow-sm transition-all cursor-pointer"
               >
                 <svg class="w-4 h-4 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -158,11 +175,11 @@
               <div
                 id="right-dropdown-panel"
                 role="menu"
-                aria-label="Menú de navegación y filtro por cursos"
+                aria-label="Menú de secciones y filtro por etapas de Infantil y Primaria"
                 class="nav-dropdown-panel is-closed absolute right-0 mt-3 w-[min(92vw,560px)] rounded-3xl p-5 sm:p-6 z-50 max-h-[82vh] overflow-y-auto"
               >
                 <div class="grid sm:grid-cols-12 gap-5 sm:gap-6">
-                  <!-- Columna 1: Opciones / Secciones -->
+                  <!-- Columna 1: Secciones -->
                   <div class="sm:col-span-5 sm:border-r sm:border-slate-200/80 sm:pr-5">
                     <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-3">
                       Secciones de la web
@@ -175,51 +192,57 @@
                         </a>
                       </li>
                       <li>
-                        <a href="#juegos" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-cyan-800 bg-cyan-50/70 hover:bg-cyan-100/80 transition-colors">
-                          <span>🎮 Juegos Interactivos</span>
-                          <span class="text-xs text-cyan-600">5</span>
+                        <a href="#juegos-recursos" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-cyan-800 bg-cyan-50/70 hover:bg-cyan-100/80 transition-colors">
+                          <span>🎮 Juegos y Recursos</span>
+                          <span class="text-xs text-cyan-600">→</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#proyecto-tardigrados" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-emerald-800 bg-emerald-50/70 hover:bg-emerald-100/80 transition-colors">
+                          <span>🔬 Proyecto Tardígrados</span>
+                          <span class="text-xs text-emerald-600">→</span>
                         </a>
                       </li>
                       <li>
                         <a href="#sobre-mi" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cyan-50/80 hover:text-cyan-800 transition-colors">
-                          <span>Sobre ProfePerdIA</span>
-                          <span class="text-xs text-slate-400">↗</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#servicios" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cyan-50/80 hover:text-cyan-800 transition-colors">
-                          <span>Clases y Talleres</span>
-                          <span class="text-xs text-slate-400">↗</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#recursos" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cyan-50/80 hover:text-cyan-800 transition-colors">
-                          <span>Recursos Gratuitos</span>
+                          <span>Sobre Cris Méndez</span>
                           <span class="text-xs text-slate-400">↗</span>
                         </a>
                       </li>
                       <li>
                         <a href="#testimonios" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-cyan-50/80 hover:text-cyan-800 transition-colors">
-                          <span>Testimonios</span>
+                          <span>Voces del Aula</span>
                           <span class="text-xs text-slate-400">↗</span>
                         </a>
                       </li>
                       <li>
-                        <a href="#contacto" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-pink-700 bg-pink-50/70 hover:bg-pink-100/80 transition-colors mt-1">
-                          <span>Contacto y Reserva</span>
-                          <span class="text-xs">→</span>
+                        <a href="#contacto" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pink-50/80 hover:text-pink-700 transition-colors">
+                          <span>Contacto y Colaboración</span>
+                          <span class="text-xs text-slate-400">↗</span>
+                        </a>
+                      </li>
+                      <li class="pt-2 mt-2 border-t border-slate-200/70">
+                        <a
+                          href="https://instagram.com/profeperdia"
+                          data-instagram-link
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-pink-700 bg-pink-50/80 hover:bg-pink-100 transition-colors"
+                        >
+                          <span>Instagram @profeperdia</span>
+                          <span class="text-xs">↗</span>
                         </a>
                       </li>
                     </ul>
                   </div>
 
-                  <!-- Columna 2: Acceso directo Por Cursos (renderizado desde data.js) -->
+                  <!-- Columna 2: Por Cursos / Etapas (Infantil 5 años a 6.º Primaria + Recursos IA) -->
                   <div class="sm:col-span-7">
                     <div class="flex items-center justify-between mb-3">
                       <p class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-700">
-                        Explorar por cursos
+                        Filtrar por etapa y ciclo
                       </p>
-                      <span class="text-[11px] font-semibold text-slate-400">Filtra al instante</span>
+                      <span class="text-[11px] font-semibold text-slate-400">Infantil – 6.º Primaria</span>
                     </div>
                     <div id="dropdown-courses-list" class="space-y-1.5"></div>
                   </div>
@@ -233,80 +256,96 @@
 
     <main>
       <!-- ===================================================================
-           1. HERO SECTION — Propuesta de valor + Logo 3D Interactivo
+           1. HERO SECTION — Esencia ProfePerdIA (by Cris Méndez) + Logo 3D
            =================================================================== -->
-      <section id="inicio" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
+      <section id="inicio" class="relative pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <!-- Columna Izquierda: Texto y CTAs -->
+            <!-- Columna Izquierda: Presentación y CTAs -->
             <div class="lg:col-span-6 text-center lg:text-left">
               <div
                 data-hero-animate
-                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-cyan-200/80 shadow-sm mb-6"
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-cyan-200/80 shadow-sm mb-6"
               >
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span class="text-xs sm:text-sm font-bold tracking-wide text-slate-700">
-                  EDUCAR • INSPIRAR • EQUILIBRAR
+                  EDUCAR • INSPIRAR • EQUILIBRAR · Infantil y Primaria
                 </span>
               </div>
 
               <h1
                 data-hero-animate
-                class="text-4xl sm:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6"
+                class="text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6"
               >
-                Aprender con
-                <span class="text-gradient-brand">claridad, cercanía</span>
-                y propósito
+                Aprender desde el
+                <span class="text-gradient-brand">cuidado, la ciencia</span>
+                y la curiosidad
               </h1>
 
               <p
                 data-hero-animate
                 class="font-body text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8"
               >
-                Soy <strong class="text-slate-900 font-bold">La Profe PerdIA</strong>
-                (<span class="font-semibold text-cyan-700">@profeperdIA</span>): acompaño a
-                estudiantes, familias y docentes combinando <strong>ciencia, curiosidad, gamificación e IA</strong>
-                para crear aprendizajes que realmente se quedan.
+                <strong class="text-slate-900 font-bold">ProfePerdIA</strong>
+                <span class="text-slate-500 font-semibold">(by Cris Méndez)</span> acompaña a
+                <strong>estudiantes, familias y docentes</strong> de Educación Infantil (5 años) a
+                6.º de Primaria desde el <strong>cuidado, la ciencia, la curiosidad, la gamificación y la Inteligencia Artificial</strong>.
               </p>
 
-              <!-- Botones CTA principales -->
+              <!-- Botones CTA principales solicitados -->
               <div
                 data-hero-animate
-                class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-10"
+                class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-5"
               >
                 <a
-                  href="#contacto"
+                  href="#juegos-recursos"
                   class="btn-primary w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-2.5"
                 >
-                  <span>Reservar clase / Contacto</span>
+                  <span>🎮 Explorar Juegos y Recursos</span>
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                   </svg>
                 </a>
                 <a
-                  href="#juegos"
+                  href="#proyecto-tardigrados"
                   class="btn-secondary w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-2"
                 >
-                  <span>🎮 Ver juegos y recursos</span>
+                  <span>🔬 Proyecto Tardígrados</span>
                 </a>
               </div>
 
-              <!-- Chips de confianza / esencia del aula -->
+              <!-- Acceso destacado a Instagram en portada -->
+              <div data-hero-animate class="flex justify-center lg:justify-start mb-9">
+                <a
+                  href="https://instagram.com/profeperdia"
+                  data-instagram-link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-pink-50/90 hover:bg-pink-100 border border-pink-200/90 text-pink-700 text-sm font-bold transition-all"
+                >
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162Zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4Zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44Z" />
+                  </svg>
+                  <span>Sigue el día a día del aula en Instagram (@profeperdia) ↗</span>
+                </a>
+              </div>
+
+              <!-- Pilares visuales rápidos -->
               <div
                 data-hero-animate
                 class="grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-slate-200/80"
               >
                 <div class="text-center lg:text-left">
-                  <p class="text-xl sm:text-2xl font-extrabold text-slate-900">100%</p>
-                  <p class="text-xs font-semibold text-slate-500">Adaptado a tu ritmo</p>
+                  <p class="text-lg sm:text-xl font-extrabold text-slate-900">5 años – 6.º</p>
+                  <p class="text-xs font-semibold text-slate-500">Infantil y Primaria</p>
                 </div>
                 <div class="text-center lg:text-left">
-                  <p class="text-xl sm:text-2xl font-extrabold text-cyan-600">Ciencia + IA</p>
-                  <p class="text-xs font-semibold text-slate-500">Gamificación real</p>
+                  <p class="text-lg sm:text-xl font-extrabold text-cyan-600">Ciencia + IA</p>
+                  <p class="text-xs font-semibold text-slate-500">Gamificación abierta</p>
                 </div>
                 <div class="text-center lg:text-left">
-                  <p class="text-xl sm:text-2xl font-extrabold text-pink-600">Por cursos</p>
-                  <p class="text-xs font-semibold text-slate-500">Online y talleres</p>
+                  <p class="text-lg sm:text-xl font-extrabold text-pink-600">En familia</p>
+                  <p class="text-xs font-semibold text-slate-500">Aulas abiertas</p>
                 </div>
               </div>
             </div>
@@ -314,10 +353,8 @@
             <!-- Columna Derecha: Escenario 3D Interactivo del Logo -->
             <div class="lg:col-span-6 relative flex flex-col items-center">
               <div class="hero-3d-wrapper">
-                <!-- Aura suave con los colores del logo -->
                 <div class="hero-aura" aria-hidden="true"></div>
 
-                <!-- Micro-etiqueta flotante superior izquierda -->
                 <div
                   class="floating-chip hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-card-strong absolute top-4 left-0 z-20 pointer-events-none"
                 >
@@ -325,7 +362,6 @@
                   <span class="text-xs font-bold text-slate-800">Ideas brillantes &amp; ciencia</span>
                 </div>
 
-                <!-- Micro-etiqueta flotante inferior derecha -->
                 <div
                   class="floating-chip-delayed hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-card-strong absolute bottom-10 right-0 z-20 pointer-events-none"
                 >
@@ -335,7 +371,6 @@
                   </span>
                 </div>
 
-                <!-- Contenedor WebGL / Three.js (con fallback 2D automático) -->
                 <div
                   id="logo-3d-stage"
                   class="hero-3d-canvas-container z-10"
@@ -344,7 +379,6 @@
                 ></div>
               </div>
 
-              <!-- Controles sutiles de ayuda interactiva bajo el objeto 3D -->
               <div class="mt-2 flex flex-wrap items-center justify-center gap-2.5 z-20">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-slate-200/80 text-xs font-semibold text-slate-600 shadow-sm">
                   <svg class="w-3.5 h-3.5 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -375,62 +409,141 @@
       </section>
 
       <!-- ===================================================================
-           2. JUEGOS INTERACTIVOS YA CREADOS — ¡Juega Online!
+           2. GALERÍA PROTAGONISTA: JUEGOS INTERACTIVOS Y RECURSOS IA
+              (6 filtros exactos: Todos, Infantil 5 años, 1.º-2.º, 3.º-4.º, 5.º-6.º, Recursos IA)
            =================================================================== -->
-      <section id="juegos" class="py-20 sm:py-28 relative">
+      <section id="juegos-recursos" class="py-16 sm:py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal class="max-w-3xl mx-auto text-center mb-10">
-            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200/80 px-3.5 py-1.5 rounded-full mb-4">
-              🎮 Arcade Educativo · C.E.I.P. Muelle del Tinto
-            </span>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-              Juegos que enseñan,
-              <span class="text-gradient-brand">listos para jugar</span>
-            </h2>
-            <p class="font-body text-lg text-slate-600">
-              Explora todos los juegos interactivos ya creados por ProfePerdIA para Pizarra Digital,
-              tablet y ordenador. Filtra por etapa y pulsa <strong>Jugar ahora</strong>.
-            </p>
+          <div data-reveal class="glass-card-strong p-6 sm:p-10 mb-10 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-pink-300/20 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200/80 px-3.5 py-1.5 rounded-full mb-4">
+                  🎮 Arcade Educativo y Biblioteca Abierta
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+                  Juegos y Recursos para
+                  <span class="text-gradient-brand">Infantil y Primaria</span>
+                </h2>
+                <p class="font-body text-base sm:text-lg text-slate-600">
+                  Juegos interactivos listos para Pizarra Digital, tablet y casa junto a recursos
+                  abiertos de ciencia, gamificación e Inteligencia Artificial.
+                </p>
+              </div>
+
+              <!-- Buscador rápido + contador -->
+              <div class="w-full lg:w-80 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+                  <span>Buscar juego o recurso</span>
+                  <span id="catalog-count" class="text-cyan-700"></span>
+                </div>
+                <div class="relative">
+                  <label for="catalog-search" class="sr-only">Buscar juego o recurso educativo</label>
+                  <svg
+                    class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 5.5 5.5a7.5 7.5 0 0 0 11.15 11.15Z" />
+                  </svg>
+                  <input
+                    id="catalog-search"
+                    type="search"
+                    placeholder="Ajedrez, aves, Doñana, IA..."
+                    class="form-input pl-11"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Las 6 pestañas oficiales de filtro -->
+            <div
+              id="stage-filters"
+              class="relative z-10 flex flex-wrap items-center gap-2.5"
+              role="tablist"
+              aria-label="Filtrar juegos y recursos por etapa educativa"
+            ></div>
           </div>
 
-          <!-- Filtro rápido por etapa para los juegos -->
-          <div
-            id="games-course-filters"
-            class="flex flex-wrap items-center justify-center gap-2.5 mb-10"
-            role="tablist"
-            aria-label="Filtrar juegos por etapa educativa"
-          ></div>
+          <!-- Grid principal de Juegos + Recursos -->
+          <div id="games-resources-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
 
-          <!-- Grid de juegos (renderizado dinámicamente desde js/data.js) -->
-          <div id="games-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
-
-          <div id="games-empty" class="hidden glass-card p-10 text-center mt-6">
-            <p class="text-lg font-bold text-slate-800 mb-1">Todavía no hay juegos específicos para esta etapa</p>
+          <!-- Estado vacío -->
+          <div id="catalog-empty" class="hidden glass-card p-10 text-center mt-6">
+            <p class="text-lg font-bold text-slate-800 mb-1">No encontramos juegos o recursos con esa búsqueda</p>
             <p class="font-body text-sm text-slate-500">
-              Pulsa “Todos” para ver los 5 juegos interactivos ya disponibles.
+              Prueba con otra palabra clave o selecciona la pestaña “Todos”.
             </p>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           3. SOBRE MÍ — La Profe PerdIA
+           3. NUEVA SECCIÓN DESTACADA: PROYECTO TARDÍGRADOS Y CIENCIA EN FAMILIA
+           =================================================================== -->
+      <section id="proyecto-tardigrados" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-reveal class="max-w-3xl mx-auto text-center mb-14">
+            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full mb-4">
+              🔬 Ciencia Viva en el Colegio · Puertas Abiertas
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+              Proyecto <span class="text-gradient-mint">Tardígrados</span> y Ciencia en Familia
+            </h2>
+            <p class="font-body text-lg text-slate-600 leading-relaxed">
+              Una aventura científica real donde el aula se convierte en laboratorio: buscamos musgo,
+              enfocamos microscopios y abrimos las puertas para que las familias investiguen junto a
+              nosotros como uno más.
+            </p>
+          </div>
+
+          <!-- Dos bloques protagonistas: Búsqueda científica + Familias en el aula -->
+          <div id="tardigrados-pillars" data-reveal class="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-14"></div>
+
+          <!-- Galería de Vídeos y Evidencias (/videos/*.mp4, YouTube o Google Drive) -->
+          <div data-reveal class="glass-card-strong p-6 sm:p-9">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-700">
+                  Galería audiovisual del aula
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                  Vídeos y evidencias de nuestras investigaciones
+                </h3>
+                <p class="font-body text-sm sm:text-base text-slate-600 mt-1">
+                  Momentos de búsqueda, observación microscópica y ciencia compartida con familias.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">
+                Compatible con YouTube, Drive y <code class="text-cyan-700">/videos/*.mp4</code>
+              </span>
+            </div>
+
+            <div id="tardigrados-videos" class="grid md:grid-cols-3 gap-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. SOBRE MÍ — CRIS MÉNDEZ (PROFEPERDIA)
            =================================================================== -->
       <section id="sobre-mi" class="py-20 sm:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            <!-- Espacio para foto de ProfePerdIA + Nota adhesiva estilo logo -->
+            <!-- Foto / Emblema + Nota adhesiva -->
             <div data-reveal class="lg:col-span-5 relative">
               <div class="glass-card-strong p-4 sm:p-5 relative overflow-hidden">
-                <!-- Imagen real (si se añade assets/images/profe-foto.jpg se muestra automáticamente) -->
                 <img
                   id="profe-portrait-img"
                   src=""
-                  alt="Fotografía de La Profe PerdIA"
+                  alt="Fotografía de Cris Méndez — ProfePerdIA"
                   class="hidden w-full aspect-[4/5] object-cover rounded-2xl"
                 />
 
-                <!-- Tarjeta retrato elegante por defecto con el emblema oficial -->
                 <div
                   id="profe-portrait-fallback"
                   class="w-full aspect-[4/5] rounded-2xl bg-gradient-to-br from-[#0f1733] via-[#172554] to-[#1e1b4b] p-7 flex flex-col items-center justify-between text-center relative overflow-hidden"
@@ -439,14 +552,14 @@
                   <div class="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-cyan-400/25 blur-2xl"></div>
 
                   <span class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-cyan-200">
-                    La Profe PerdIA · Educadora
+                    Cris Méndez · Maestra de Infantil y Primaria
                   </span>
 
                   <div class="relative z-10 w-52 h-52 sm:w-60 sm:h-60 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-emerald-300 to-pink-500 shadow-2xl">
                     <div class="w-full h-full logo-clean-crop">
                       <img
                         src="./assets/images/logo.png"
-                        alt="Ilustración oficial de La Profe PerdIA"
+                        alt="Ilustración oficial de ProfePerdIA"
                         class="w-full h-full object-cover"
                       />
                     </div>
@@ -463,7 +576,7 @@
                 </div>
               </div>
 
-              <!-- Nota adhesiva flotante inspirada en el post-it del logo -->
+              <!-- Nota adhesiva inspirada en el logo -->
               <aside class="sticky-note-card rounded-2xl p-5 max-w-[260px] -mt-10 ml-auto mr-3 sm:-mr-5 relative z-20 rotate-1">
                 <p class="font-handwritten text-xl font-bold text-slate-900 mb-2">
                   Mis herramientas favoritas:
@@ -477,33 +590,43 @@
               </aside>
             </div>
 
-            <!-- Historia, metodología y tarjetas de credenciales -->
+            <!-- Biografía de Cris Méndez y trayectoria -->
             <div data-reveal class="lg:col-span-7">
               <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200/80 px-3.5 py-1.5 rounded-full mb-4">
-                Sobre mí · La Profe PerdIA
+                Sobre mí · Cris Méndez (ProfePerdIA)
               </span>
 
-              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight mb-5">
-                Enseñar no es llenar una libreta, es
-                <span class="text-gradient-brand">encender la curiosidad</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight mb-4">
+                Maestra de Infantil y Primaria, con
+                <span class="text-gradient-brand">maleta docente y mirada científica</span>
               </h2>
+
+              <!-- Etiquetas de recorrido geográfico y Erasmus -->
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shadow-xs">📍 Comunidad de Madrid</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shadow-xs">📍 Aragón</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shadow-xs">📍 Andalucía</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-amber-800">🌍 Proyecto Erasmus Internacional</span>
+              </div>
 
               <div class="font-body text-base sm:text-lg text-slate-600 space-y-4 leading-relaxed mb-8">
                 <p>
-                  ¡Hola! Soy <strong class="text-slate-900">ProfePerdIA</strong>, profesora apasionada por la
-                  educación activa, la ciencia cotidiana y el potencial humano de la tecnología. Creo
-                  firmemente en un aula —presencial o digital— donde haya espacio para
-                  <strong>ideas brillantes, experimentos, preguntas infinitas y juegos que enseñan</strong>.
+                  ¡Hola! Soy <strong class="text-slate-900">Cris Méndez</strong>, la maestra detrás de
+                  <strong class="text-slate-900">ProfePerdIA</strong>. Mi camino en la
+                  <strong>Educación Infantil y Primaria</strong> me ha llevado por aulas muy diversas de
+                  la <strong>Comunidad de Madrid, Aragón y Andalucía</strong>, además de vivir una
+                  enriquecedora <strong>estancia en el extranjero dentro de un proyecto Erasmus</strong>.
                 </p>
                 <p>
-                  Mi metodología se adapta al ritmo real de cada estudiante: primero escucho, detecto
-                  dónde surge el bloqueo y convertimos la teoría en algo visual, cercano y práctico.
-                  Porque cuando entiendes el <em>porqué</em> y pierdes el miedo a equivocarte, los
-                  resultados llegan solos.
+                  Cada colegio, cada grupo y cada familia me han reafirmado en lo que más me apasiona:
+                  llevar la <strong>ciencia viva al aula</strong>, aprender jugando mediante la
+                  <strong>gamificación</strong>, abrir la clase a la <strong>participación real de las familias</strong>
+                  y aprovechar la <strong>Inteligencia Artificial de forma creativa y cuidada</strong>
+                  para crear recursos accesibles y emocionantes.
                 </p>
               </div>
 
-              <!-- Tarjetas visuales de credenciales y enfoque (renderizadas desde data.js) -->
+              <!-- Tarjetas visuales de trayectoria y pilares (renderizadas desde data.js) -->
               <div id="credentials-grid" class="grid sm:grid-cols-2 gap-4"></div>
             </div>
           </div>
@@ -511,112 +634,19 @@
       </section>
 
       <!-- ===================================================================
-           3. SERVICIOS / CLASES / CURSOS (Con filtro interactivo por cursos)
+           5. VOCES DEL AULA — FAMILIAS Y DOCENTES
            =================================================================== -->
-      <section id="servicios" class="py-20 sm:py-28 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal class="max-w-3xl mx-auto text-center mb-10">
-            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-pink-700 bg-pink-50 border border-pink-200/80 px-3.5 py-1.5 rounded-full mb-4">
-              Clases · Talleres · Cursos
-            </span>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-              Modalidades diseñadas para
-              <span class="text-gradient-brand">aprender de verdad</span>
-            </h2>
-            <p class="font-body text-lg text-slate-600">
-              Filtra por etapa o curso —desde aquí o desde el menú desplegable superior derecho— para
-              encontrar el acompañamiento ideal.
-            </p>
-          </div>
-
-          <!-- Selector rápido por cursos sincronizado con el menú desplegable de la derecha -->
-          <div
-            id="course-filters"
-            class="flex flex-wrap items-center justify-center gap-2.5 mb-10"
-            role="tablist"
-            aria-label="Filtrar clases y talleres por curso"
-          ></div>
-
-          <!-- Grid de tarjetas con efecto hover 3D (renderizado desde data.js) -->
-          <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           4. RECURSOS GRATUITOS / MATERIALES (Filtrable y escalable)
-           =================================================================== -->
-      <section id="recursos" class="py-20 sm:py-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div class="max-w-2xl">
-              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full mb-4">
-                Biblioteca Abierta · En crecimiento continuo
-              </span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
-                Recursos gratuitos y materiales para el aula y casa
-              </h2>
-              <p class="font-body text-base sm:text-lg text-slate-600">
-                Guías PDF, vídeos de experimentos, dinámicas de gamificación y prompts de IA listos
-                para usar y compartir.
-              </p>
-            </div>
-
-            <!-- Buscador rápido -->
-            <div class="w-full lg:w-80 relative">
-              <label for="resource-search" class="sr-only">Buscar recurso educativo</label>
-              <svg
-                class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 5.5 5.5a7.5 7.5 0 0 0 11.15 11.15Z" />
-              </svg>
-              <input
-                id="resource-search"
-                type="search"
-                placeholder="Buscar guías, ciencia, IA..."
-                class="form-input pl-11"
-              />
-            </div>
-          </div>
-
-          <!-- Filtros por categoría -->
-          <div
-            id="resource-filters"
-            class="flex flex-wrap items-center gap-2.5 mb-8"
-            role="tablist"
-            aria-label="Filtrar recursos por categoría"
-          ></div>
-
-          <!-- Grid de recursos -->
-          <div id="resources-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-          <!-- Estado vacío si no hay resultados -->
-          <div id="resources-empty" class="hidden glass-card p-10 text-center mt-6">
-            <p class="text-lg font-bold text-slate-800 mb-1">No encontramos recursos con esa búsqueda</p>
-            <p class="font-body text-sm text-slate-500">
-              Prueba con otra palabra clave o selecciona “Todos los recursos”.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           5. TESTIMONIOS DE ALUMNOS Y FAMILIAS
-           =================================================================== -->
-      <section id="testimonios" class="py-20 sm:py-28">
+      <section id="testimonios" class="py-20 sm:py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div data-reveal class="text-center max-w-2xl mx-auto mb-12">
             <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200/80 px-3.5 py-1.5 rounded-full mb-4">
-              Experiencias Reales
+              Comunidad Educativa
             </span>
             <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
-              Lo que dicen alumnos, familias y docentes
+              Lo que compartimos entre familias y docentes
             </h2>
             <p class="font-body text-base sm:text-lg text-slate-600">
-              Cada pequeño avance compartido es el verdadero motor de este proyecto educativo.
+              Pequeñas grandes experiencias desde Educación Infantil hasta 6.º de Primaria.
             </p>
           </div>
 
@@ -625,12 +655,11 @@
               <div id="testimonials-track" class="carousel-track"></div>
             </div>
 
-            <!-- Controles del carrusel -->
             <div class="flex items-center justify-center gap-5 mt-8">
               <button
                 id="testimonials-prev"
                 type="button"
-                aria-label="Testimonio anterior"
+                aria-label="Experiencia anterior"
                 class="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-cyan-400 hover:text-cyan-700 flex items-center justify-center shadow-sm transition-all cursor-pointer"
               >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -643,7 +672,7 @@
               <button
                 id="testimonials-next"
                 type="button"
-                aria-label="Siguiente testimonio"
+                aria-label="Siguiente experiencia"
                 class="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-cyan-400 hover:text-cyan-700 flex items-center justify-center shadow-sm transition-all cursor-pointer"
               >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -656,151 +685,78 @@
       </section>
 
       <!-- ===================================================================
-           6. CONTACTO Y RESERVA
+           6. CONTACTO DIRECTO Y COLABORACIÓN (Correo + Copiar + Instagram)
            =================================================================== -->
       <section id="contacto" class="py-20 sm:py-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal class="glass-card-strong p-6 sm:p-10 lg:p-14 relative overflow-hidden">
-            <!-- Destellos decorativos sutiles -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-reveal class="glass-card-strong p-7 sm:p-12 lg:p-14 relative overflow-hidden text-center">
             <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-pink-300/20 blur-3xl pointer-events-none"></div>
 
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 relative z-10">
-              <!-- Columna Izquierda: Info directa + WhatsApp + Redes -->
-              <div class="lg:col-span-5 flex flex-col justify-between">
-                <div>
-                  <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200/80 px-3.5 py-1.5 rounded-full mb-4">
-                    Hablemos · Primera consulta
-                  </span>
-                  <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
-                    ¿Empezamos a aprender juntos?
-                  </h2>
-                  <p class="font-body text-base text-slate-600 leading-relaxed mb-7">
-                    Cuéntame qué necesitas (clases particulares por curso, talleres, preparación de
-                    exámenes o formación docente) y te responderé personalmente con propuestas
-                    adaptadas a tu horario.
-                  </p>
+            <div class="relative z-10 max-w-2xl mx-auto">
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200/80 px-3.5 py-1.5 rounded-full mb-4">
+                Colaborar · Compartir · Conectar
+              </span>
 
-                  <!-- Botón directo a WhatsApp -->
-                  <a
-                    id="whatsapp-cta"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5 mb-7"
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+                ¿Hablamos de ciencia, juegos o proyectos de aula?
+              </h2>
+
+              <p class="font-body text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                Este espacio nace para compartir ideas, colaborar entre docentes y acompañar a las
+                familias. Si quieres intercambiar recursos, preguntar sobre el Proyecto Tardígrados
+                o proponer una colaboración educativa, escríbeme directamente.
+              </p>
+
+              <!-- Caja destacada del correo oficial con copiar en un clic + mailto -->
+              <div class="bg-white/90 border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-sm mb-7">
+                <p class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-2">
+                  Correo oficial docente
+                </p>
+                <a
+                  href="mailto:cmenrod573@g.educaand.es"
+                  class="block text-xl sm:text-2xl font-extrabold text-slate-900 hover:text-cyan-700 break-all transition-colors mb-5"
+                >
+                  cmenrod573@g.educaand.es
+                </a>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    data-copy-email
+                    class="btn-primary w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.03 2C6.5 2 2 6.49 2 12.01c0 1.98.58 3.91 1.67 5.56L2.5 22l4.57-1.15a10 10 0 0 0 4.96 1.31h.01c5.52 0 10.01-4.49 10.01-10.01A9.97 9.97 0 0 0 12.03 2Zm5.85 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43Z" />
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
                     </svg>
-                    <span>Escribir por WhatsApp ahora</span>
+                    <span>Copiar correo</span>
+                  </button>
+
+                  <a
+                    href="mailto:cmenrod573@g.educaand.es"
+                    class="btn-secondary w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2"
+                  >
+                    <span>Abrir aplicación de correo ↗</span>
                   </a>
 
-                  <!-- Datos de contacto -->
-                  <div class="space-y-3 text-sm text-slate-600 mb-7">
-                    <p class="flex items-center gap-2.5">
-                      <span class="w-8 h-8 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center font-bold">@</span>
-                      <a id="contact-email-link" href="mailto:hola@profeperdia.com" class="font-semibold text-slate-800 hover:text-cyan-700">
-                        hola@profeperdia.com
-                      </a>
-                    </p>
-                    <p class="flex items-center gap-2.5">
-                      <span class="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center">🕒</span>
-                      <span>Lunes a Viernes · 10:00 – 20:00 (CET)</span>
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Redes sociales -->
-                <div>
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
-                    Sígueme en redes
-                  </p>
-                  <div id="social-links" class="flex flex-wrap gap-2.5"></div>
+                  <a
+                    href="https://instagram.com/profeperdia"
+                    data-instagram-link
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:from-pink-500 hover:to-fuchsia-500 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md transition-all hover:-translate-y-0.5"
+                  >
+                    <span>Instagram @profeperdia ↗</span>
+                  </a>
                 </div>
               </div>
 
-              <!-- Columna Derecha: Formulario de Reserva / Contacto -->
-              <div class="lg:col-span-7">
-                <form id="contact-form" class="bg-white/75 border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm" novalidate>
-                  <div class="grid sm:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Nombre completo *
-                      </label>
-                      <input
-                        id="contact-name"
-                        name="nombre"
-                        type="text"
-                        required
-                        placeholder="Ej. María López"
-                        class="form-input"
-                      />
-                    </div>
-
-                    <div>
-                      <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Correo electrónico *
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        required
-                        placeholder="maria@ejemplo.com"
-                        class="form-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="grid sm:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label for="contact-service" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        ¿Qué te interesa?
-                      </label>
-                      <select id="contact-service" name="servicio" class="form-input cursor-pointer"></select>
-                    </div>
-
-                    <div>
-                      <label for="contact-level" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Curso / Perfil
-                      </label>
-                      <input
-                        id="contact-level"
-                        name="perfil"
-                        type="text"
-                        placeholder="Ej. 2.º ESO, Primaria, Docente..."
-                        class="form-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="mb-5">
-                    <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                      Cuéntame un poco sobre tu objetivo *
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="mensaje"
-                      rows="4"
-                      required
-                      placeholder="¿En qué materia o reto puedo ayudarte? ¿Qué disponibilidad horaria prefieres?"
-                      class="form-input resize-y"
-                    ></textarea>
-                  </div>
-
-                  <button
-                    id="contact-submit-btn"
-                    type="submit"
-                    class="btn-primary w-full py-4 px-6 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>Enviar mensaje y solicitar disponibilidad</span>
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-                    </svg>
-                  </button>
-
-                  <div id="form-status" role="status" aria-live="polite"></div>
-                </form>
+              <!-- Otros enlaces de comunidad -->
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+                  También puedes encontrarme en
+                </p>
+                <div id="social-links" class="flex flex-wrap items-center justify-center gap-2.5"></div>
               </div>
             </div>
           </div>
@@ -809,12 +765,19 @@
     </main>
 
     <!-- =====================================================================
-         FOOTER
+         FOOTER CON CORREO OFICIAL, COPIAR EN UN CLIC E INSTAGRAM
          ===================================================================== -->
     <footer class="bg-[#0f1733] text-slate-300 mt-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
-          <div class="flex items-center gap-3.5">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-8 pb-8 border-b border-white/10">
+          <!-- Marca -->
+          <a
+            href="https://instagram.com/profeperdia"
+            data-instagram-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3.5 group"
+          >
             <div class="w-12 h-12 logo-clean-crop ring-2 ring-cyan-400/70">
               <img
                 src="./assets/images/logo.png"
@@ -823,43 +786,70 @@
               />
             </div>
             <div>
-              <p class="text-white font-extrabold text-lg">
+              <p class="text-white font-extrabold text-lg group-hover:text-cyan-300 transition-colors">
                 ProfePerd<span class="text-pink-400">IA</span>
+                <span class="text-sm font-semibold text-slate-400">by Cris Méndez</span>
               </p>
               <p class="text-xs font-semibold tracking-widest text-emerald-300">
                 EDUCAR • INSPIRAR • EQUILIBRAR
               </p>
             </div>
+          </a>
+
+          <!-- Correo oficial + botón copiar + Instagram -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="mailto:cmenrod573@g.educaand.es"
+              class="text-sm font-bold text-cyan-300 hover:text-white transition-colors"
+            >
+              cmenrod573@g.educaand.es
+            </a>
+            <button
+              type="button"
+              data-copy-email
+              class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer"
+            >
+              Copiar correo
+            </button>
+            <a
+              href="https://instagram.com/profeperdia"
+              data-instagram-link
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-1.5 rounded-full bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/30 text-xs font-bold text-pink-200 transition-colors"
+            >
+              Instagram ↗
+            </a>
           </div>
 
-          <nav class="flex flex-wrap justify-center gap-6 text-sm font-semibold" aria-label="Navegación de pie de página">
+          <!-- Enlaces rápidos -->
+          <nav class="flex flex-wrap justify-center gap-5 text-sm font-semibold" aria-label="Navegación de pie de página">
             <a href="#inicio" class="hover:text-cyan-300 transition-colors">Inicio</a>
-            <a href="#juegos" class="hover:text-cyan-300 transition-colors">Juegos</a>
+            <a href="#juegos-recursos" class="hover:text-cyan-300 transition-colors">Juegos y Recursos</a>
+            <a href="#proyecto-tardigrados" class="hover:text-cyan-300 transition-colors">Tardígrados</a>
             <a href="#sobre-mi" class="hover:text-cyan-300 transition-colors">Sobre mí</a>
-            <a href="#servicios" class="hover:text-cyan-300 transition-colors">Clases y Cursos</a>
-            <a href="#recursos" class="hover:text-cyan-300 transition-colors">Recursos</a>
             <a href="#contacto" class="hover:text-cyan-300 transition-colors">Contacto</a>
           </nav>
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© <span id="footer-year"></span> ProfePerdIA (@profeperdIA). Todos los derechos reservados.</p>
+          <p>© <span id="footer-year"></span> ProfePerdIA (by Cris Méndez). Educación Infantil y Primaria.</p>
           <p class="font-handwritten text-base text-cyan-300">
-            Hecho con ciencia, curiosidad y una taza de café ☕
+            Hecho con cuidado, ciencia, curiosidad y una taza de café ☕
           </p>
         </div>
       </div>
     </footer>
 
     <!-- =====================================================================
-         MODAL DE VISTA PREVIA DE RECURSOS GRATUITOS
+         MODAL DE VISTA PREVIA DE RECURSOS ABIERTOS
          ===================================================================== -->
     <div
       id="resource-modal"
       class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Detalle del recurso gratuito"
+      aria-label="Detalle del recurso educativo"
     >
       <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100">
         <button
