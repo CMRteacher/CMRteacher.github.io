@@ -442,6 +442,86 @@ body {
   box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);
 }
 
+/* ==========================================================================
+   Figura 3D Interactiva Flotante (ProfePerdIA Curiosidades de Primaria)
+   ========================================================================== */
+.mascot-widget {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .mascot-widget {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+.mascot-bubble {
+  pointer-events: auto;
+  width: min(92vw, 370px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(6, 182, 212, 0.28);
+  box-shadow:
+    0 24px 55px -14px rgba(15, 23, 51, 0.22),
+    0 8px 24px -8px rgba(225, 29, 143, 0.14);
+  transform-origin: bottom right;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+}
+
+.mascot-bubble.is-closed {
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mascot-bubble.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mascot-stage-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 55%, rgba(34, 211, 238, 0.22), rgba(244, 114, 182, 0.14) 55%, transparent 74%);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 51, 0.22));
+}
+
+@media (min-width: 640px) {
+  .mascot-stage-btn {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+.mascot-stage-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.mascot-stage-btn canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* Respetar preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
