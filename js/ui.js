@@ -15,6 +15,7 @@ import {
   CREDENTIALS,
   TESTIMONIOS,
 } from './data.js';
+import { initPresentationStudio } from './presentations.js';
 
 /**
  * Iconos SVG nítidos y ligeros
@@ -174,6 +175,7 @@ export function initGamesAndResourcesSection() {
 
   if (!filtersContainer || !grid) return;
 
+  const { openPresentation } = initPresentationStudio();
   let activeStage = 'todos';
   let searchQuery = '';
 
@@ -334,13 +336,34 @@ export function initGamesAndResourcesSection() {
               <button
                 type="button"
                 data-open-resource="${item.id}"
-                class="w-full py-3 px-4 rounded-xl bg-slate-900/5 hover:bg-slate-900 hover:text-white text-slate-800 font-bold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                class="btn-primary w-full py-3 px-4 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Ver recurso y detalles</span>
+                <span>✨ Abrir presentación guiada (6 diapos)</span>
                 ${ICONS.arrowRight}
               </button>
             </div>
           `;
+
+        const coverBanner = item.coverImage
+          ? `
+            <button
+              type="button"
+              data-open-resource="${item.id}"
+              class="block w-full aspect-[16/9] rounded-2xl overflow-hidden mb-4 border border-slate-200/70 group/img relative cursor-pointer text-left"
+              aria-label="Abrir presentación visual de ${item.title}"
+            >
+              <img
+                src="${item.coverImage}"
+                alt="${item.title}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+              />
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold">
+                6 diapositivas · Tipo Canva ✨
+              </span>
+            </button>
+          `
+          : '';
 
         return `
           <article
@@ -351,6 +374,7 @@ export function initGamesAndResourcesSection() {
             data-tilt-card
           >
             <div>
+              ${coverBanner}
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${colors.iconBg} transition-transform duration-300 group-hover:scale-110">
                   <span aria-hidden="true">${item.emoji}</span>
@@ -404,6 +428,7 @@ export function initGamesAndResourcesSection() {
     grid.querySelectorAll('[data-open-resource]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-open-resource');
+        if (openPresentation(id)) return;
         const found = GAMES_AND_RESOURCES.find((r) => r.id === id);
         if (found) openResourceModal(found);
       });

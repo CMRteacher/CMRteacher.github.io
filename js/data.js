@@ -198,6 +198,7 @@ export const GAMES_AND_RESOURCES = [
   {
     id: 'res-ia-docentes',
     kind: 'recurso',
+    coverImage: './assets/images/recurso-ia-docentes.jpg',
     title: 'Guía Práctica de IA para Maestros y Familias Curiosas',
     badge: '🤖 Recurso IA · Prompts',
     emoji: '✨',
@@ -218,6 +219,7 @@ export const GAMES_AND_RESOURCES = [
   {
     id: 'res-ia-cuentos',
     kind: 'recurso',
+    coverImage: './assets/images/recurso-laboratorio-cuentos.jpg',
     title: 'Laboratorio de Cuentos, Canciones y Retos con IA',
     badge: '🤖 Recurso IA · Creatividad',
     emoji: '🎨',
@@ -238,6 +240,7 @@ export const GAMES_AND_RESOURCES = [
   {
     id: 'res-ciencia-experimentos',
     kind: 'recurso',
+    coverImage: './assets/images/recurso-pequenos-cientificos.jpg',
     title: 'Cuaderno de Pequeños Científicos: Experimentos y Lupa',
     badge: '🔬 Ciencia en el Aula',
     emoji: '🧪',
@@ -258,6 +261,7 @@ export const GAMES_AND_RESOURCES = [
   {
     id: 'res-ia-gamificacion',
     kind: 'recurso',
+    coverImage: './assets/images/recurso-gamificacion-escape.jpg',
     title: 'Kit de Gamificación y Escape Rooms Escolares con IA',
     badge: '🤖 Recurso IA · Gamificación',
     emoji: '🧩',
