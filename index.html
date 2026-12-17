@@ -19,12 +19,14 @@
 
     <!-- Open Graph / Redes Sociales -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://profeperdia.es/" />
     <meta property="og:title" content="ProfePerdIA (by Cris Méndez) — Ciencia, Juegos, Tardígrados e IA en Infantil y Primaria" />
     <meta
       property="og:description"
       content="Acompañando a estudiantes, familias y docentes desde el cuidado, la ciencia, la curiosidad, la gamificación y la Inteligencia Artificial."
     />
-    <meta property="og:image" content="./assets/images/logo.png" />
+    <meta property="og:image" content="https://profeperdia.es/assets/images/logo.png" />
+    <link rel="canonical" href="https://profeperdia.es/" />
 
     <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
 
@@ -855,9 +857,18 @@
         id="presentation-shell"
         class="bg-[#f8fafd] rounded-3xl w-full max-w-6xl max-h-[94vh] flex flex-col shadow-2xl border border-white/60 overflow-hidden"
       >
-        <!-- Barra superior tipo estudio Canva / NotebookLM -->
+        <!-- Barra superior tipo estudio Canva / NotebookLM con logo oficial -->
         <div class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div class="min-w-0 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-slate-900 to-pink-500 shadow-sm shrink-0">
+              <div class="w-full h-full logo-clean-crop">
+                <img
+                  src="./assets/images/logo.png"
+                  alt="Logo oficial de ProfePerdIA"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
             <span id="pres-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border bg-cyan-50 text-cyan-800 border-cyan-200 shrink-0">
               Presentación
             </span>
@@ -908,6 +919,17 @@
         <div class="flex-1 min-h-0 grid lg:grid-cols-12 overflow-hidden">
           <!-- Índice lateral (visible en escritorio) -->
           <aside class="hidden lg:flex lg:col-span-3 flex-col bg-white/80 border-r border-slate-200/80 p-4 overflow-y-auto">
+            <div class="flex items-center gap-2.5 px-2 pb-3 mb-3 border-b border-slate-200/70">
+              <div class="w-8 h-8 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 to-pink-500 shrink-0">
+                <div class="w-full h-full logo-clean-crop">
+                  <img src="./assets/images/logo.png" alt="ProfePerdIA" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="min-w-0 leading-tight">
+                <p class="text-xs font-extrabold text-slate-900 truncate">ProfePerd<span class="text-pink-600">IA</span></p>
+                <p class="text-[10px] font-semibold text-cyan-700 truncate">profeperdia.es</p>
+              </div>
+            </div>
             <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 px-2 mb-3">
               Guion interactivo
             </p>
