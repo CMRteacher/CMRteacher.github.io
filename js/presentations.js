@@ -733,12 +733,20 @@ function renderSlideBody(deck, slide) {
           </div>
         </div>
         <div class="lg:col-span-6 order-1 lg:order-2">
-          <div class="rounded-3xl overflow-hidden shadow-xl ring-1 ${theme.ring} bg-slate-100 aspect-video">
+          <div class="rounded-3xl overflow-hidden shadow-xl ring-1 ${theme.ring} bg-slate-100 aspect-video relative">
             <img
               src="${deck.coverImage}"
               alt="${escapeHTML(deck.title)}"
               class="w-full h-full object-cover"
             />
+            <div class="absolute bottom-3 right-3 flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-white/80">
+              <div class="w-8 h-8 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-slate-900 to-pink-500 shrink-0">
+                <div class="w-full h-full logo-clean-crop">
+                  <img src="${SITE_CONFIG.logoPath}" alt="Logo ProfePerdIA" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <span class="text-xs font-extrabold text-slate-900">ProfePerd<span class="text-pink-600">IA</span></span>
+            </div>
           </div>
         </div>
       </div>
@@ -998,6 +1006,8 @@ function printPresentationGuide(deck) {
     )
     .join('');
 
+  const absoluteLogoUrl = new URL(SITE_CONFIG.logoPath, window.location.href).href;
+
   win.document.write(`<!DOCTYPE html>
     <html lang="es">
     <head>
@@ -1008,13 +1018,20 @@ function printPresentationGuide(deck) {
         body { font-family: system-ui, -apple-system, sans-serif; color: #0f1733; background: #fff; padding: 24px; }
         .slide-sheet { border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; margin-bottom: 22px; page-break-inside: avoid; }
         .slide-meta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0891b2; margin-bottom: 12px; }
+        .logo-clean-crop { overflow: hidden; border-radius: 9999px; }
+        .logo-clean-crop > img { transform: scale(1.04); }
         button { display: none !important; }
       </style>
     </head>
     <body>
-      <header style="margin-bottom:20px; border-bottom:2px solid #0f1733; padding-bottom:12px;">
-        <h1 style="font-size:24px; font-weight:800;">${escapeHTML(deck.title)}</h1>
-        <p style="font-size:13px; color:#475569;">ProfePerdIA (by Cris Méndez) · ${SITE_CONFIG.contact.email} · @profeperdia</p>
+      <header style="margin-bottom:20px; border-bottom:2px solid #0f1733; padding-bottom:14px; display:flex; align-items:center; gap:14px;">
+        <div style="width:56px; height:56px; border-radius:9999px; overflow:hidden; flex-shrink:0; border:2px solid #06b6d4;">
+          <img src="${absoluteLogoUrl}" alt="Logo ProfePerdIA" style="width:100%; height:100%; object-fit:cover; transform:scale(1.04);" />
+        </div>
+        <div>
+          <h1 style="font-size:22px; font-weight:800; margin:0;">${escapeHTML(deck.title)}</h1>
+          <p style="font-size:13px; color:#475569; margin:4px 0 0;">ProfePerdIA (by Cris Méndez) · profeperdia.es · ${SITE_CONFIG.contact.email} · @profeperdia</p>
+        </div>
       </header>
       ${slidesHTML}
       <script>setTimeout(() => window.print(), 650);</script>
@@ -1107,8 +1124,26 @@ export function initPresentationStudio() {
       });
     }
 
-    // Lienzo de diapositiva estilo Canva
-    slideStage.innerHTML = `<div class="pres-slide-enter">${renderSlideBody(currentDeck, slide)}</div>`;
+    // Lienzo de diapositiva estilo Canva + sello discreto del logo ProfePerdIA al pie
+    slideStage.innerHTML = `
+      <div class="pres-slide-enter">
+        ${renderSlideBody(currentDeck, slide)}
+        <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-slate-900 to-pink-500 shrink-0">
+              <div class="w-full h-full logo-clean-crop">
+                <img src="${SITE_CONFIG.logoPath}" alt="Logo ProfePerdIA" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-slate-700">
+              ProfePerd<span class="text-pink-600">IA</span>
+              <span class="font-semibold text-slate-400">· by Cris Méndez</span>
+            </span>
+          </div>
+          <span class="text-[11px] font-bold text-cyan-700">profeperdia.es · @profeperdia</span>
+        </div>
+      </div>
+    `;
     slideStage.scrollTop = 0;
 
     // Botones "Copiar prompt" dentro de la diapositiva
