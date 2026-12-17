@@ -522,6 +522,22 @@ body {
   height: 100% !important;
 }
 
+/* Transición fluida del Estudio de Presentaciones (Canva + NotebookLM) */
+.pres-slide-enter {
+  animation: presSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes presSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Respetar preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
