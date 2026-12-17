@@ -842,6 +842,109 @@
     </footer>
 
     <!-- =====================================================================
+         ESTUDIO DE PRESENTACIONES INTERACTIVAS (TIPO CANVA + NOTEBOOKLM)
+         ===================================================================== -->
+    <div
+      id="presentation-modal"
+      class="hidden fixed inset-0 z-[70] items-center justify-center p-2 sm:p-4 lg:p-6 bg-slate-950/75 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Presentación interactiva del recurso educativo"
+    >
+      <div
+        id="presentation-shell"
+        class="bg-[#f8fafd] rounded-3xl w-full max-w-6xl max-h-[94vh] flex flex-col shadow-2xl border border-white/60 overflow-hidden"
+      >
+        <!-- Barra superior tipo estudio Canva / NotebookLM -->
+        <div class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div class="min-w-0 flex items-center gap-3">
+            <span id="pres-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border bg-cyan-50 text-cyan-800 border-cyan-200 shrink-0">
+              Presentación
+            </span>
+            <h2 id="pres-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate"></h2>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="pres-counter" class="hidden sm:inline-block text-xs font-bold text-slate-500 mr-1"></span>
+            <button
+              id="pres-narrate-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-bold transition-colors cursor-pointer"
+            >
+              <span>🔊 Narrar guía</span>
+            </button>
+            <button
+              id="pres-print-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+            >
+              🖨️ PDF
+            </button>
+            <button
+              id="pres-fullscreen-btn"
+              type="button"
+              title="Pantalla completa (ideal para Pizarra Digital)"
+              class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+            >
+              ⛶ PDI
+            </button>
+            <button
+              id="pres-close-btn"
+              type="button"
+              aria-label="Cerrar presentación"
+              class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 font-bold flex items-center justify-center transition-colors cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso superior -->
+        <div class="h-1 bg-slate-200/80 w-full shrink-0">
+          <div id="pres-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-pink-500 transition-all duration-300" style="width: 16%"></div>
+        </div>
+
+        <!-- Cuerpo: Índice lateral NotebookLM + Lienzo Canva -->
+        <div class="flex-1 min-h-0 grid lg:grid-cols-12 overflow-hidden">
+          <!-- Índice lateral (visible en escritorio) -->
+          <aside class="hidden lg:flex lg:col-span-3 flex-col bg-white/80 border-r border-slate-200/80 p-4 overflow-y-auto">
+            <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 px-2 mb-3">
+              Guion interactivo
+            </p>
+            <nav id="pres-outline" class="space-y-1.5" aria-label="Índice de diapositivas"></nav>
+            <div class="mt-auto pt-4 border-t border-slate-200/70 text-[11px] text-slate-500 font-body px-2">
+              Usa las flechas <strong>← / →</strong> del teclado o desliza en tablet para avanzar.
+            </div>
+          </aside>
+
+          <!-- Lienzo principal de la diapositiva -->
+          <div id="pres-slide-stage" class="lg:col-span-9 p-5 sm:p-8 lg:p-10 overflow-y-auto"></div>
+        </div>
+
+        <!-- Barra inferior de navegación -->
+        <div class="bg-white border-t border-slate-200/80 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 shrink-0">
+          <button
+            id="pres-prev-btn"
+            type="button"
+            class="btn-secondary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            ← Anterior
+          </button>
+
+          <div id="pres-dots" class="flex items-center gap-2"></div>
+
+          <button
+            id="pres-next-btn"
+            type="button"
+            class="btn-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            <span>Siguiente →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
          MODAL DE VISTA PREVIA DE RECURSOS ABIERTOS
          ===================================================================== -->
     <div
