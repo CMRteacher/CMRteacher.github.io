@@ -140,8 +140,8 @@ export const GAMES_AND_RESOURCES = [
     badge: '🎮 Juego 3D · Multijugador',
     emoji: '♟️',
     accent: 'cyan',
-    stages: ['primaria-3-4', 'primaria-5-6'],
-    stageLabel: '3.º - 4.º y 5.º - 6.º Primaria · Club Escolar',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º Primaria · Club Escolar',
     description:
       'Arena interactiva de Ajedrez en 3D y 2D creada con Three.js y Firebase: juega contra la máquina, reta a un compañero en duelo 2 jugadores, entra en la Academia ProfePerdIA y sube al Salón de la Fama.',
     highlights: [
@@ -172,26 +172,6 @@ export const GAMES_AND_RESOURCES = [
     playUrl: 'https://cmrteacher.github.io/sogatiramatematicaHuelva/',
     repoUrl: 'https://github.com/CMRteacher/sogatiramatematicaHuelva',
     tags: ['Matemáticas', 'Doñana', 'Equipos'],
-  },
-  {
-    id: 'ajedrez-clasico',
-    kind: 'juego',
-    title: 'Ajedrez C.E.I.P. Muelle del Tinto (Edición Clásica)',
-    badge: '🎮 Ajedrez Escolar',
-    emoji: '👑',
-    accent: 'magenta',
-    stages: ['primaria-1-2', 'primaria-3-4'],
-    stageLabel: '1.º - 2.º y 3.º - 4.º Primaria',
-    description:
-      'Versión ágil y directa del ajedrez escolar para iniciarse en el movimiento de piezas, táctica básica y partidas rápidas desde cualquier ordenador o tablet.',
-    highlights: [
-      'Carga instantánea y controles muy intuitivos',
-      'Ideal para iniciación al ajedrez en primer y segundo ciclo',
-      'Creado para el alumnado del C.E.I.P. Muelle del Tinto',
-    ],
-    playUrl: 'https://cmrteacher.github.io/ajedrezCeipMuelleDelTinto/',
-    repoUrl: 'https://github.com/CMRteacher/ajedrezCeipMuelleDelTinto',
-    tags: ['Ajedrez', 'Iniciación', 'Primaria'],
   },
   {
     id: 'aves-voladoras-especial',

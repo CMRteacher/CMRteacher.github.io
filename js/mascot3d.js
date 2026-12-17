@@ -165,74 +165,122 @@ function buildProfeMascotMesh() {
   head.scale.set(1.02, 0.98, 0.96);
   headGroup.add(head);
 
-  // Ojos grandes y expresivos (con grupo separado para parpadeo natural)
+  // Ojos grandes y expresivos (despejados y bien visibles tras las gafas)
   const eyesGroup = new THREE.Group();
   headGroup.add(eyesGroup);
 
   [-1, 1].forEach((side) => {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.108, 20, 20), eyeMat);
-    eye.position.set(side * 0.21, 0.02, 0.48);
-    eye.scale.set(0.95, 1.12, 0.65);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.098, 20, 20), eyeMat);
+    eye.position.set(side * 0.21, 0.03, 0.49);
+    eye.scale.set(0.95, 1.1, 0.62);
     eyesGroup.add(eye);
 
     // Brillo principal del ojo
-    const glint = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 12), whiteGlossMat);
-    glint.position.set(side * 0.21 + 0.032, 0.065, 0.545);
+    const glint = new THREE.Mesh(new THREE.SphereGeometry(0.033, 12, 12), whiteGlossMat);
+    glint.position.set(side * 0.21 + 0.03, 0.072, 0.548);
     eyesGroup.add(glint);
 
     // Segundo mini brillo
-    const glint2 = new THREE.Mesh(new THREE.SphereGeometry(0.017, 10, 10), whiteGlossMat);
-    glint2.position.set(side * 0.21 - 0.03, -0.015, 0.542);
+    const glint2 = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), whiteGlossMat);
+    glint2.position.set(side * 0.21 - 0.028, -0.005, 0.545);
     eyesGroup.add(glint2);
 
-    // Ceja simpática
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.12, 6, 10), hairMat);
-    brow.position.set(side * 0.21, 0.19, 0.47);
-    brow.rotation.z = Math.PI / 2 - side * 0.16;
+    // Ceja simpática bien visible arriba de las gafas
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.11, 6, 10), hairMat);
+    brow.position.set(side * 0.21, 0.22, 0.475);
+    brow.rotation.z = Math.PI / 2 - side * 0.14;
     headGroup.add(brow);
 
     // Colorete suave
-    const blush = new THREE.Mesh(new THREE.SphereGeometry(0.078, 16, 16), blushMat);
-    blush.position.set(side * 0.33, -0.09, 0.42);
-    blush.scale.set(1.15, 0.65, 0.45);
+    const blush = new THREE.Mesh(new THREE.SphereGeometry(0.074, 16, 16), blushMat);
+    blush.position.set(side * 0.34, -0.1, 0.43);
+    blush.scale.set(1.15, 0.62, 0.42);
     headGroup.add(blush);
   });
 
+  // Gafas modernas redondeadas (montura fina oscura con cristal translúcido)
+  const glassesGroup = new THREE.Group();
+  headGroup.add(glassesGroup);
+
+  const frameMat = new THREE.MeshPhysicalMaterial({
+    color: 0x1e293b,
+    roughness: 0.22,
+    metalness: 0.45,
+    clearcoat: 0.9,
+  });
+  const lensMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe0f7ff,
+    roughness: 0.05,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.22,
+    clearcoat: 1.0,
+  });
+
+  [-1, 1].forEach((side) => {
+    // Aro de cada lente (delante de los ojos y brillos)
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.148, 0.02, 14, 36), frameMat);
+    rim.position.set(side * 0.215, 0.035, 0.595);
+    glassesGroup.add(rim);
+
+    // Cristal sutil translúcido
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.136, 28), lensMat);
+    lens.position.set(side * 0.215, 0.035, 0.593);
+    glassesGroup.add(lens);
+
+    // Patilla hacia la oreja
+    const temple = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.024, 0.48), frameMat);
+    temple.position.set(side * 0.375, 0.05, 0.365);
+    temple.rotation.y = side * 0.14;
+    glassesGroup.add(temple);
+  });
+
+  // Puente central de las gafas
+  const bridge = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.017, 10, 20, Math.PI), frameMat);
+  bridge.position.set(0, 0.045, 0.595);
+  glassesGroup.add(bridge);
+
   // Sonrisa alegre
   const smile = new THREE.Mesh(
-    new THREE.TorusGeometry(0.12, 0.022, 12, 24, Math.PI * 0.82),
+    new THREE.TorusGeometry(0.115, 0.022, 12, 24, Math.PI * 0.82),
     new THREE.MeshStandardMaterial({ color: 0xb8405e, roughness: 0.4 })
   );
-  smile.position.set(0, -0.11, 0.495);
+  smile.position.set(0, -0.14, 0.495);
   smile.rotation.z = Math.PI * 1.09;
   headGroup.add(smile);
 
-  // Melena castaña esculpida en capas
-  const hairCrown = new THREE.Mesh(new THREE.SphereGeometry(0.61, 32, 32), hairMat);
-  hairCrown.position.set(0, 0.08, -0.08);
-  hairCrown.scale.set(1.05, 1.02, 1.03);
+  // Melena castaña esculpida en capas (desplazada hacia atrás para despejar frente y ojos)
+  const hairCrown = new THREE.Mesh(new THREE.SphereGeometry(0.57, 32, 32), hairMat);
+  hairCrown.position.set(0, 0.13, -0.17);
+  hairCrown.scale.set(1.06, 1.0, 0.96);
   headGroup.add(hairCrown);
 
-  // Flequillo lateral característico
-  const bangLeft = new THREE.Mesh(new THREE.SphereGeometry(0.28, 22, 22), hairHighlightMat);
-  bangLeft.position.set(-0.28, 0.36, 0.34);
-  bangLeft.scale.set(1.2, 0.72, 0.75);
-  bangLeft.rotation.z = 0.38;
+  // Coronilla superior limpia (termina en y = +0.33, muy por encima de las cejas en +0.22)
+  const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), hairMat);
+  hairTop.position.set(0, 0.49, 0.05);
+  hairTop.scale.set(1.32, 0.42, 0.88);
+  headGroup.add(hairTop);
+
+  // Flequillo lateral alto y abierto (sin tapar frente, cejas ni gafas)
+  const bangLeft = new THREE.Mesh(new THREE.SphereGeometry(0.24, 22, 22), hairHighlightMat);
+  bangLeft.position.set(-0.34, 0.43, 0.16);
+  bangLeft.scale.set(1.1, 0.48, 0.65);
+  bangLeft.rotation.z = 0.52;
   headGroup.add(bangLeft);
 
-  const bangRight = new THREE.Mesh(new THREE.SphereGeometry(0.32, 22, 22), hairMat);
-  bangRight.position.set(0.22, 0.4, 0.33);
-  bangRight.scale.set(1.28, 0.72, 0.78);
-  bangRight.rotation.z = -0.32;
+  const bangRight = new THREE.Mesh(new THREE.SphereGeometry(0.26, 22, 22), hairMat);
+  bangRight.position.set(0.31, 0.44, 0.15);
+  bangRight.scale.set(1.15, 0.48, 0.65);
+  bangRight.rotation.z = -0.48;
   headGroup.add(bangRight);
 
-  // Mechones largos laterales y traseros cayendo sobre los hombros
+  // Mechones largos laterales y traseros enmarcando el rostro por detrás
   const locks = [
-    [-0.5, -0.18, -0.02, 0.18, 0.68, 0.16],
-    [0.5, -0.18, -0.02, 0.18, 0.68, -0.16],
-    [-0.42, -0.45, -0.22, 0.21, 0.72, 0.08],
-    [0.42, -0.45, -0.22, 0.21, 0.72, -0.08],
-    [0, -0.42, -0.44, 0.34, 0.68, 0],
+    [-0.52, -0.16, -0.14, 0.17, 0.68, 0.14],
+    [0.52, -0.16, -0.14, 0.17, 0.68, -0.14],
+    [-0.42, -0.45, -0.28, 0.21, 0.72, 0.08],
+    [0.42, -0.45, -0.28, 0.21, 0.72, -0.08],
+    [0, -0.42, -0.46, 0.34, 0.68, 0],
   ];
   locks.forEach(([x, y, z, r, len, rz], i) => {
     const lock = new THREE.Mesh(
@@ -506,9 +554,13 @@ export function initProfeMascot3D() {
   // Iluminación cálida + acentos cian y magenta del logo
   scene.add(new THREE.HemisphereLight(0xffffff, 0xcffafe, 1.15));
 
-  const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
-  keyLight.position.set(3, 4, 5);
+  const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.5);
+  keyLight.position.set(2.5, 3.8, 5.5);
   scene.add(keyLight);
+
+  const faceFillLight = new THREE.DirectionalLight(0xfff5eb, 0.65);
+  faceFillLight.position.set(0, 0.6, 5.0);
+  scene.add(faceFillLight);
 
   const cyanLight = new THREE.PointLight(0x22d3ee, 1.8, 10);
   cyanLight.position.set(-2.6, 1.2, 2.5);
