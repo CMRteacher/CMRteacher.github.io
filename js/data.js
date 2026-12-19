@@ -366,20 +366,20 @@ export const TARDIGRADOS_VIDEOS = [
  */
 export const CREDENTIALS = [
   {
-    icon: 'map',
+    icon: 'globe',
     accent: 'cyan',
-    title: 'Trayectoria en 3 Comunidades',
-    subtitle: 'Madrid · Aragón · Andalucía',
+    title: 'Inglés, Primaria y Ed. Intercultural',
+    subtitle: 'Formación · UHU',
     description:
-      'Maestra de Educación Infantil y Primaria con experiencia en aulas diversas de la Comunidad de Madrid, Aragón y Andalucía, sumando miradas y aprendizajes en cada centro.',
+      'Maestra de Lengua Extranjera (Inglés), con Grado en Educación Primaria y Máster en Educación Intercultural por la Universidad de Huelva (UHU).',
   },
   {
-    icon: 'globe',
+    icon: 'map',
     accent: 'gold',
-    title: 'Experiencia Internacional Erasmus',
-    subtitle: 'Estancia en el extranjero',
+    title: 'Madrid · Zaragoza · Huelva + Erasmus',
+    subtitle: 'Trayectoria docente',
     description:
-      'Estancia formativa en el extranjero dentro de un proyecto Erasmus, trayendo nuevas metodologías activas, inspiración europea y apertura cultural al día a día del aula.',
+      'Plaza obtenida por Lengua Extranjera en la Comunidad de Madrid, experiencia docente en Zaragoza, regreso a Huelva y estancia internacional en un proyecto Erasmus.',
   },
   {
     icon: 'flask',
@@ -395,7 +395,7 @@ export const CREDENTIALS = [
     title: 'Gamificación e IA Creativa',
     subtitle: 'Tecnología con cuidado',
     description:
-      'Creación de juegos interactivos propios y uso creativo, humano y responsable de la Inteligencia Artificial para motivar, incluir y despertar preguntas infinitas.',
+      'Creación de juegos interactivos propios (de Infantil 5 años a 6.º de Primaria) y uso creativo, humano y responsable de la Inteligencia Artificial.',
   },
 ];
 
