@@ -130,7 +130,6 @@ export const GAMES_AND_RESOURCES = [
       'Listo para Pizarra Digital Interactiva (PDI) y casa',
     ],
     playUrl: 'https://cmrteacher.github.io/juego-infantil-5-anos/',
-    repoUrl: 'https://github.com/CMRteacher/juego-infantil-5-anos',
     tags: ['Infantil 5 años', 'Aves', 'PDI'],
   },
   {
@@ -150,7 +149,6 @@ export const GAMES_AND_RESOURCES = [
       'Perfil escolar con PIN y Salón de la Fama del cole',
     ],
     playUrl: 'https://cmrteacher.github.io/ajedrez-3d-muelledeltinto/',
-    repoUrl: 'https://github.com/CMRteacher/ajedrez-3d-muelledeltinto',
     tags: ['Ajedrez 3D', 'Lógica', 'Primaria'],
   },
   {
@@ -170,7 +168,6 @@ export const GAMES_AND_RESOURCES = [
       'Gamificación real del cálculo mental en Primaria',
     ],
     playUrl: 'https://cmrteacher.github.io/sogatiramatematicaHuelva/',
-    repoUrl: 'https://github.com/CMRteacher/sogatiramatematicaHuelva',
     tags: ['Matemáticas', 'Doñana', 'Equipos'],
   },
   {
@@ -190,7 +187,6 @@ export const GAMES_AND_RESOURCES = [
       'Ideal para disfrutar también en familia desde casa',
     ],
     playUrl: 'https://cmrteacher.github.io/Juegos-Aves-Voladoras-Iv-n/',
-    repoUrl: 'https://github.com/CMRteacher/Juegos-Aves-Voladoras-Iv-n',
     tags: ['Infantil 5 años', 'Aves', 'Familias'],
   },
 
