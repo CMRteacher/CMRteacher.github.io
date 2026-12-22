@@ -114,6 +114,25 @@ export const STAGE_FILTERS = [
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
   {
+    id: 'tinto-letras-primaria',
+    kind: 'juego',
+    title: 'Tinto Letras: ¡Misión Primaria!',
+    badge: '✨ NUEVO · Lengua 1.º–6.º',
+    emoji: '🔤',
+    accent: 'magenta',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º Primaria · Lengua Castellana + DUA/NEAE',
+    description:
+      'Juego educativo inclusivo de Lengua Castellana (LOMLOE) del C.E.I.P. Muelle del Tinto con 1.662 retos únicos, 4 escenarios de Huelva, 3 modos (Travesía Solitaria 3D, Soga de las Letras en PDI y Sala Online) y modo Inclusión NEAE.',
+    highlights: [
+      '1.662 retos de Gramática, Ortografía RAE, Vocabulario y Lectura',
+      'Avatares 3D, Soga de las Letras en PDI, Sala Online y PerdIA-Bot',
+      'Modo Inclusión DUA (5 perfiles NEAE) y Cuaderno Docente LOMLOE',
+    ],
+    playUrl: 'https://cmrteacher.github.io/tinto-letras-primaria/',
+    tags: ['Lengua', 'Inclusión DUA', 'Primaria'],
+  },
+  {
     id: 'infantil-5-anos',
     kind: 'juego',
     title: 'Infantil 5 Años — Exploradores del Cielo (12 Juegos)',
@@ -130,6 +149,7 @@ export const GAMES_AND_RESOURCES = [
       'Listo para Pizarra Digital Interactiva (PDI) y casa',
     ],
     playUrl: 'https://cmrteacher.github.io/juego-infantil-5-anos/',
+    repoUrl: 'https://github.com/CMRteacher/juego-infantil-5-anos',
     tags: ['Infantil 5 años', 'Aves', 'PDI'],
   },
   {
@@ -149,6 +169,7 @@ export const GAMES_AND_RESOURCES = [
       'Perfil escolar con PIN y Salón de la Fama del cole',
     ],
     playUrl: 'https://cmrteacher.github.io/ajedrez-3d-muelledeltinto/',
+    repoUrl: 'https://github.com/CMRteacher/ajedrez-3d-muelledeltinto',
     tags: ['Ajedrez 3D', 'Lógica', 'Primaria'],
   },
   {
@@ -168,6 +189,7 @@ export const GAMES_AND_RESOURCES = [
       'Gamificación real del cálculo mental en Primaria',
     ],
     playUrl: 'https://cmrteacher.github.io/sogatiramatematicaHuelva/',
+    repoUrl: 'https://github.com/CMRteacher/sogatiramatematicaHuelva',
     tags: ['Matemáticas', 'Doñana', 'Equipos'],
   },
   {
@@ -187,6 +209,7 @@ export const GAMES_AND_RESOURCES = [
       'Ideal para disfrutar también en familia desde casa',
     ],
     playUrl: 'https://cmrteacher.github.io/Juegos-Aves-Voladoras-Iv-n/',
+    repoUrl: 'https://github.com/CMRteacher/Juegos-Aves-Voladoras-Iv-n',
     tags: ['Infantil 5 años', 'Aves', 'Familias'],
   },
 

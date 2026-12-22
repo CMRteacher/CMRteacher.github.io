@@ -309,25 +309,16 @@ export function initGamesAndResourcesSection() {
 
         const footerActions = isGame
           ? `
-            <div class="flex items-center gap-2.5 pt-4 border-t border-slate-200/70">
+            <div class="pt-4 border-t border-slate-200/70">
               <a
                 href="${item.playUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-primary flex-1 py-3 px-4 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2"
+                class="btn-play-game w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2.5"
               >
-                <span>🎮 Jugar ahora</span>
-                ${ICONS.arrowRight}
-              </a>
-              <a
-                href="${item.repoUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Ver código en GitHub"
-                aria-label="Ver repositorio en GitHub de ${item.title}"
-                class="btn-secondary py-3 px-3.5 rounded-xl font-semibold text-xs inline-flex items-center justify-center"
-              >
-                GitHub
+                <span class="play-icon-spin text-lg leading-none" aria-hidden="true">🎮</span>
+                <span>Jugar ahora</span>
+                <span class="play-arrow-nudge inline-flex">${ICONS.arrowRight}</span>
               </a>
             </div>
           `
