@@ -686,6 +686,134 @@
               </button>
             </div>
           </div>
+
+          <!-- Bloque de Envío de Opiniones de Familias (con moderación previa obligatoria) -->
+          <div data-reveal class="max-w-3xl mx-auto mt-12">
+            <div class="glass-card-strong p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-2">
+                    🛡️ Moderado por Cris Méndez
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    ¿Eres familia o docente? Comparte tu opinión
+                  </h3>
+                  <p class="font-body text-sm text-slate-600 mt-1">
+                    Todas las opiniones pasan primero por revisión manual antes de publicarse para cuidar este espacio.
+                  </p>
+                </div>
+
+                <button
+                  id="toggle-opinion-form-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="opinion-form-panel"
+                  class="btn-primary px-5 py-3 rounded-2xl text-sm font-bold shrink-0 cursor-pointer"
+                >
+                  ✍️ Escribir mi opinión
+                </button>
+              </div>
+
+              <!-- Formulario desplegable de opinión -->
+              <form id="opinion-form-panel" class="hidden mt-6 pt-6 border-t border-slate-200/80 space-y-4" novalidate>
+                <!-- Campo anti-spam oculto (honeypot) -->
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="opinion-author" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Tu nombre o familia *
+                    </label>
+                    <input
+                      id="opinion-author"
+                      name="nombre"
+                      type="text"
+                      required
+                      maxlength="60"
+                      placeholder="Ej. Familia de 3.º de Primaria"
+                      class="form-input"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="opinion-role" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Perfil / Etapa *
+                    </label>
+                    <select id="opinion-role" name="perfil" required class="form-input cursor-pointer">
+                      <option value="Familia de Educación Infantil (5 años)">Familia de Educación Infantil (5 años)</option>
+                      <option value="Familia de 1.º - 2.º de Primaria">Familia de 1.º - 2.º de Primaria</option>
+                      <option value="Familia de 3.º - 4.º de Primaria">Familia de 3.º - 4.º de Primaria</option>
+                      <option value="Familia de 5.º - 6.º de Primaria">Familia de 5.º - 6.º de Primaria</option>
+                      <option value="Docente / Compañero/a">Docente / Compañero/a</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 items-center">
+                  <div>
+                    <label for="opinion-topic" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      ¿Sobre qué quieres opinar?
+                    </label>
+                    <input
+                      id="opinion-topic"
+                      name="tema"
+                      type="text"
+                      maxlength="70"
+                      placeholder="Ej. Proyecto Tardígrados, Tinto Letras, el aula..."
+                      class="form-input"
+                    />
+                  </div>
+
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Tu valoración *
+                    </span>
+                    <div id="opinion-stars" class="flex items-center gap-1.5" role="radiogroup" aria-label="Valoración de 1 a 5 estrellas">
+                      <button type="button" data-star="1" aria-label="1 estrella" class="text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer">★</button>
+                      <button type="button" data-star="2" aria-label="2 estrellas" class="text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer">★</button>
+                      <button type="button" data-star="3" aria-label="3 estrellas" class="text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer">★</button>
+                      <button type="button" data-star="4" aria-label="4 estrellas" class="text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer">★</button>
+                      <button type="button" data-star="5" aria-label="5 estrellas" class="text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer">★</button>
+                      <span id="opinion-rating-label" class="text-xs font-bold text-slate-500 ml-2">5 / 5</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="opinion-text" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Tu opinión *
+                    </label>
+                    <span id="opinion-char-count" class="text-[11px] font-semibold text-slate-400">0 / 400</span>
+                  </div>
+                  <textarea
+                    id="opinion-text"
+                    name="opinion"
+                    rows="3"
+                    required
+                    maxlength="400"
+                    placeholder="Cuéntanos tu experiencia con ProfePerdIA, los proyectos de aula o los juegos..."
+                    class="form-input resize-y"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                  <p class="text-xs text-slate-500 font-body">
+                    🔒 No se publicará automáticamente: llegará a <strong>cmenrod573@g.educaand.es</strong> para que Cris la valide primero.
+                  </p>
+                  <button
+                    id="opinion-submit-btn"
+                    type="submit"
+                    class="btn-primary px-6 py-3 rounded-2xl text-sm font-bold shrink-0 cursor-pointer"
+                  >
+                    Enviar para validación →
+                  </button>
+                </div>
+
+                <div id="opinion-status" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
         </div>
       </section>
 
