@@ -712,6 +712,131 @@ export function initTestimonialsCarousel() {
   container?.addEventListener('mouseenter', stopAutoplay);
   container?.addEventListener('mouseleave', startAutoplay);
   startAutoplay();
+
+  // ---- Formulario de opiniones de familias con moderación previa obligatoria ----
+  const toggleBtn = document.getElementById('toggle-opinion-form-btn');
+  const form = document.getElementById('opinion-form-panel');
+  const starsWrap = document.getElementById('opinion-stars');
+  const ratingLabel = document.getElementById('opinion-rating-label');
+  const textArea = document.getElementById('opinion-text');
+  const charCount = document.getElementById('opinion-char-count');
+  const submitBtn = document.getElementById('opinion-submit-btn');
+  const statusBox = document.getElementById('opinion-status');
+
+  if (!form || !toggleBtn) return;
+
+  let selectedRating = 5;
+
+  toggleBtn.addEventListener('click', () => {
+    const willOpen = form.classList.contains('hidden');
+    form.classList.toggle('hidden', !willOpen);
+    toggleBtn.setAttribute('aria-expanded', String(willOpen));
+    toggleBtn.textContent = willOpen ? 'Ocultar formulario' : '✍️ Escribir mi opinión';
+    if (willOpen) {
+      document.getElementById('opinion-author')?.focus();
+    }
+  });
+
+  // Selector interactivo de estrellas (1 a 5)
+  const paintStars = (val) => {
+    selectedRating = val;
+    starsWrap?.querySelectorAll('[data-star]').forEach((btn) => {
+      const n = Number(btn.getAttribute('data-star'));
+      btn.classList.toggle('text-amber-400', n <= val);
+      btn.classList.toggle('text-slate-300', n > val);
+    });
+    if (ratingLabel) ratingLabel.textContent = `${val} / 5`;
+  };
+
+  starsWrap?.querySelectorAll('[data-star]').forEach((btn) => {
+    btn.addEventListener('click', () => paintStars(Number(btn.getAttribute('data-star'))));
+  });
+
+  textArea?.addEventListener('input', () => {
+    if (charCount) charCount.textContent = `${textArea.value.length} / 400`;
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!statusBox || !submitBtn) return;
+
+    const fd = new FormData(form);
+    // Honeypot anti-bots
+    if (String(fd.get('_honey') || '').trim() !== '') return;
+
+    const author = String(fd.get('nombre') || '').trim();
+    const role = String(fd.get('perfil') || '').trim();
+    const topic = String(fd.get('tema') || 'Experiencia con ProfePerdIA').trim();
+    const opinion = String(fd.get('opinion') || '').trim();
+
+    if (!author || opinion.length < 10) {
+      statusBox.className = 'p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold';
+      statusBox.textContent = 'Por favor, escribe tu nombre o familia y una opinión de al menos 10 caracteres.';
+      return;
+    }
+
+    const initials = author
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+
+    const snippetForDataJs = `{
+  id: 't-${Date.now().toString().slice(-4)}',
+  author: ${JSON.stringify(author)},
+  initials: ${JSON.stringify(initials || 'FM')},
+  role: ${JSON.stringify(role)},
+  course: ${JSON.stringify(topic)},
+  rating: ${selectedRating},
+  quote: ${JSON.stringify(opinion)},
+  accent: 'cyan',
+},`;
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando para revisión...';
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.contact.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `🛡️ Nueva opinión pendiente de validar — ${author} (${selectedRating}/5 ⭐)`,
+          _captcha: 'false',
+          Nombre_o_Familia: author,
+          Perfil_Etapa: role,
+          Tema: topic,
+          Valoracion: `${selectedRating} de 5 estrellas`,
+          Opinion: opinion,
+          Si_la_apruebas_pega_esto_en_js_data_js: snippetForDataJs,
+        }),
+      });
+
+      if (!response.ok) throw new Error('Error de red');
+
+      statusBox.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold';
+      statusBox.innerHTML =
+        '¡Muchas gracias! 💛 Tu opinión ha sido enviada a <strong>Cris Méndez</strong>. Una vez revisada y validada, aparecerá publicada en esta sección.';
+      form.reset();
+      paintStars(5);
+      if (charCount) charCount.textContent = '0 / 400';
+    } catch {
+      const mailtoBody = encodeURIComponent(
+        `Nueva opinión para validar en ProfePerdIA:\n\nNombre/Familia: ${author}\nPerfil: ${role}\nTema: ${topic}\nValoración: ${selectedRating}/5 estrellas\nOpinión:\n"${opinion}"`
+      );
+      statusBox.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium';
+      statusBox.innerHTML = `No se pudo enviar automáticamente desde esta red. <a href="mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
+        'Opinión para validar — ProfePerdIA'
+      )}&body=${mailtoBody}" class="underline font-bold text-cyan-800">Pulsa aquí para enviarla por correo directamente a Cris</a>.`;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
 }
 
 /**
