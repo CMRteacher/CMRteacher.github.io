@@ -107,6 +107,25 @@ export const STAGE_FILTERS = [
  */
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
+  {
+    id: 'starlight-kart-dx',
+    kind: 'juego',
+    title: 'STARLIGHT KART DX — Switch Edition',
+    badge: '✨ NUEVO · SdA Profesiones & Universo',
+    emoji: '🏎️',
+    accent: 'cyan',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º Primaria · Mates, Lengua y Ciencias',
+    description:
+      'Juego de carreras 3D estilo Nintendo Switch con 1 o 2 jugadores en pantalla dividida, 5 circuitos (Ciudad de las Profesiones, Galaxia del Universo, Senda Arcoíris DX...) y 100 preguntas multidisciplinares sin repetición para las SdA del 2.º y 3.º trimestre.',
+    highlights: [
+      '1 Jugador o 2 Jugadores en pantalla dividida + mandos Bluetooth',
+      '5 circuitos temáticos con derrapes turbo, cajas de objetos y música arcade',
+      '100 preguntas de Mates, Lengua y Ciencias (Profesiones y Universo) + Panel Profe',
+    ],
+    playUrl: 'https://profeperdia.es/starlight-kart-dx/',
+    tags: ['Profesiones', 'Universo', 'Multijugador'],
+  },
 {
   id: 'donanadoku-sudokus',
   kind: 'juego',
