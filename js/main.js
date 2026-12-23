@@ -14,6 +14,7 @@ import {
   renderAboutSection,
   initTestimonialsCarousel,
   initContactSection,
+  initVisitCounter,
 } from './ui.js';
 
 /**
@@ -65,6 +66,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderAboutSection();
   initTestimonialsCarousel();
   initContactSection();
+  initVisitCounter();
 
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

@@ -947,3 +947,37 @@ export function initContactSection() {
     });
   });
 }
+
+/**
+ * 7. Contador global de visitas en el pie de página (con respaldo local si una red bloquea la API)
+ */
+export async function initVisitCounter() {
+  const valueEl = document.getElementById('visit-counter-value');
+  if (!valueEl) return;
+
+  const sessionKey = 'profeperdia_visit_counted';
+  const localKey = 'profeperdia_local_visits';
+  const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
+
+  const endpoint = alreadyCounted
+    ? 'https://api.counterapi.dev/v1/profeperdia-es/visitas/'
+    : 'https://api.counterapi.dev/v1/profeperdia-es/visitas/up';
+
+  try {
+    const res = await fetch(endpoint, { method: 'GET' });
+    if (!res.ok) throw new Error('Counter API unavailable');
+    const data = await res.json();
+    const count = Number(data?.count);
+    if (!Number.isFinite(count)) throw new Error('Invalid count');
+
+    sessionStorage.setItem(sessionKey, '1');
+    localStorage.setItem(localKey, String(count));
+    valueEl.textContent = count.toLocaleString('es-ES');
+  } catch {
+    const prev = Number(localStorage.getItem(localKey) || '0');
+    const next = alreadyCounted ? Math.max(1, prev) : prev + 1;
+    sessionStorage.setItem(sessionKey, '1');
+    localStorage.setItem(localKey, String(next));
+    valueEl.textContent = next.toLocaleString('es-ES');
+  }
+}
