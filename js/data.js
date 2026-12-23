@@ -107,6 +107,25 @@ export const STAGE_FILTERS = [
  */
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
+{
+  id: 'donanadoku-sudokus',
+  kind: 'juego',
+  title: 'DoñanaDoku & Sudokus — ProfePerdIA',
+  badge: '✨ NUEVO · Lógica 5 años–6.º',
+  emoji: '🐾',
+  accent: 'mint',
+  stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+  stageLabel: 'Infantil (5 años) a 6.º Primaria · Lógica Matemática',
+  description:
+    'Juego educativo interactivo ambientado en Doñana y Huelva con dos modos: LinceDoku (regiones de colores, 4×4 a 10×10) y Sudoku Clásico (iconos de Huelva para 5 años hasta 9×9), 500 niveles únicos por curso, Modo Online, Reto Diario y Registro de Aula LOMLOE.',
+  highlights: [
+    '500 niveles únicos por curso (4.500 tableros) + Reto Diario',
+    'Modo Online con código de sala, Duelo Local y música Fibonacci',
+    'Registro de Aula imprimible/enviable y criterios LOMLOE por CCAA',
+  ],
+  playUrl: 'https://profeperdia.es/donanadoku-sudokus/',
+  tags: ['Lógica', 'Doñana', 'Infantil y Primaria'],
+},
   {
     id: 'tinto-letras-primaria',
     kind: 'juego',
