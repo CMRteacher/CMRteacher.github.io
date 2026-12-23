@@ -1026,8 +1026,22 @@
             Hecho con cuidado, ciencia, curiosidad y una taza de café ☕
           </p>
         </div>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cyan-400/30 text-cyan-200">
+            🌍 Visitas globales: <strong id="global-visits-count" class="text-white">...</strong>
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-pink-400/30 text-pink-200">
+            🎮 Partidas jugadas: <strong id="global-plays-count" class="text-white">...</strong>
+          </span>
+        </div>
       </div>
     </footer>
+    <script>
+      (function () {
+        fetch('https://api.counterapi.dev/v1/profeperdia/visitas/up').then(function(r){return r.json();}).then(function(d){var e=document.getElementById('global-visits-count');if(e&&typeof d.count==='number')e.textContent=d.count.toLocaleString('es-ES');}).catch(function(){});
+        fetch('https://api.counterapi.dev/v1/profeperdia/partidas').then(function(r){return r.json();}).then(function(d){var e=document.getElementById('global-plays-count');if(e&&typeof d.count==='number')e.textContent=d.count.toLocaleString('es-ES');}).catch(function(){var e=document.getElementById('global-plays-count');if(e)e.textContent='0';});
+      })();
+    </script>
 
     <!-- =====================================================================
          ESTUDIO DE PRESENTACIONES INTERACTIVAS (TIPO CANVA + NOTEBOOKLM)
