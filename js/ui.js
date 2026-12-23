@@ -11,6 +11,7 @@ import {
   STAGE_FILTERS,
   GAMES_AND_RESOURCES,
   TARDIGRADOS_PILLARS,
+  TARDIGRADOS_PHOTOS,
   TARDIGRADOS_VIDEOS,
   CREDENTIALS,
   TESTIMONIOS,
@@ -464,7 +465,10 @@ export function initGamesAndResourcesSection() {
  */
 export function renderTardigradosSection() {
   const pillarsGrid = document.getElementById('tardigrados-pillars');
+  const photosGrid = document.getElementById('tardigrados-photos');
   const videosGrid = document.getElementById('tardigrados-videos');
+  const photoModal = document.getElementById('resource-modal');
+  const photoModalBody = document.getElementById('resource-modal-body');
 
   if (pillarsGrid) {
     pillarsGrid.innerHTML = TARDIGRADOS_PILLARS.map((pillar) => {
@@ -504,6 +508,56 @@ export function renderTardigradosSection() {
         </article>
       `;
     }).join('');
+  }
+
+  if (photosGrid) {
+    photosGrid.innerHTML = TARDIGRADOS_PHOTOS.map(
+      (ph) => `
+      <figure class="glass-card overflow-hidden group flex flex-col justify-between hover:-translate-y-1">
+        <button
+          type="button"
+          data-open-photo="${ph.id}"
+          class="block w-full aspect-[4/3] overflow-hidden bg-slate-100 relative cursor-pointer text-left"
+          aria-label="Ampliar foto: ${ph.title}"
+        >
+          <img
+            src="${ph.src}"
+            alt="${ph.title}"
+            loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 backdrop-blur-md text-white text-[11px] font-bold">
+            ${ph.tag}
+          </span>
+        </button>
+        <figcaption class="p-4">
+          <h4 class="text-sm font-extrabold text-slate-900 leading-snug mb-1">${ph.title}</h4>
+          <p class="font-body text-xs text-slate-600 leading-relaxed">${ph.caption}</p>
+        </figcaption>
+      </figure>
+    `
+    ).join('');
+
+    photosGrid.querySelectorAll('[data-open-photo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-open-photo');
+        const found = TARDIGRADOS_PHOTOS.find((p) => p.id === id);
+        if (!found || !photoModal || !photoModalBody) return;
+        photoModalBody.innerHTML = `
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-3">
+            🔬 ${found.tag}
+          </span>
+          <div class="rounded-2xl overflow-hidden bg-slate-100 mb-4 border border-slate-200/80">
+            <img src="${found.src}" alt="${found.title}" class="w-full max-h-[60vh] object-contain mx-auto" />
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">${found.title}</h3>
+          <p class="font-body text-sm text-slate-600">${found.caption}</p>
+        `;
+        photoModal.classList.remove('hidden');
+        photoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
   }
 
   if (videosGrid) {

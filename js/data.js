@@ -108,44 +108,6 @@ export const STAGE_FILTERS = [
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
   {
-    id: 'starlight-kart-dx',
-    kind: 'juego',
-    title: 'STARLIGHT KART 5D — ProfePerdIA AR',
-    badge: '✨ NUEVO · 5D AR + SdA Profesiones & Universo',
-    emoji: '🏎️',
-    accent: 'cyan',
-    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: '1.º a 6.º Primaria · Mates, Lengua y Ciencias',
-    description:
-      'Juego de carreras arcade 3D/5D con Realidad Aumentada, avatar jugable de La Profe PerdIA, 1 o 2 jugadores en pantalla dividida, 5 circuitos (Ciudad de las Profesiones, Galaxia del Universo, Senda Arcoíris DX...) y 100 preguntas multidisciplinares sin repetición.',
-    highlights: [
-      '1 Jugador o 2 Jugadores en pantalla dividida + mandos Bluetooth',
-      '5 circuitos temáticos con derrapes turbo, cajas de objetos y música arcade',
-      '100 preguntas de Mates, Lengua y Ciencias (Profesiones y Universo) + Panel Profe',
-    ],
-    playUrl: 'https://profeperdia.es/starlight-kart-dx/',
-    tags: ['Profesiones', 'Universo', 'Multijugador'],
-  },
-{
-  id: 'donanadoku-sudokus',
-  kind: 'juego',
-  title: 'DoñanaDoku & Sudokus — ProfePerdIA',
-  badge: '✨ NUEVO · Lógica 5 años–6.º',
-  emoji: '🐾',
-  accent: 'mint',
-  stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-  stageLabel: 'Infantil (5 años) a 6.º Primaria · Lógica Matemática',
-  description:
-    'Juego educativo interactivo ambientado en Doñana y Huelva con dos modos: LinceDoku (regiones de colores, 4×4 a 10×10) y Sudoku Clásico (iconos de Huelva para 5 años hasta 9×9), 500 niveles únicos por curso, Modo Online, Reto Diario y Registro de Aula LOMLOE.',
-  highlights: [
-    '500 niveles únicos por curso (4.500 tableros) + Reto Diario',
-    'Modo Online con código de sala, Duelo Local y música Fibonacci',
-    'Registro de Aula imprimible/enviable y criterios LOMLOE por CCAA',
-  ],
-  playUrl: 'https://profeperdia.es/donanadoku-sudokus/',
-  tags: ['Lógica', 'Doñana', 'Infantil y Primaria'],
-},
-  {
     id: 'tinto-letras-primaria',
     kind: 'juego',
     title: 'Tinto Letras: ¡Misión Primaria!',
@@ -357,6 +319,54 @@ export const TARDIGRADOS_PILLARS = [
       'Talleres cooperativos por estaciones científicas',
       'Vínculo real entre el colegio, el cuidado y la curiosidad en casa',
     ],
+  },
+];
+
+/**
+ * Galería Fotográfica Real del Proyecto Tardígrados (100 % sin caras — privacidad cuidada)
+ */
+export const TARDIGRADOS_PHOTOS = [
+  {
+    id: 'photo-01',
+    src: './assets/images/tardigrados/tardigrados-01-microscopio-tablet.jpg',
+    tag: 'Microscopio + Tablet',
+    title: 'Enfocando la muestra de musgo en directo',
+    caption: 'Ajustando el microscopio Optika junto a la pantalla para localizar microorganismos y tardígrados.',
+  },
+  {
+    id: 'photo-02',
+    src: './assets/images/tardigrados/tardigrados-02-pantalla-muestra.jpg',
+    tag: 'Observación digital',
+    title: 'Explorando la gota de agua en pantalla grande',
+    caption: 'Observación ampliada en tiempo real con el software del microscopio digital en el aula.',
+  },
+  {
+    id: 'photo-03',
+    src: './assets/images/tardigrados/tardigrados-03-analisis-equipo.jpg',
+    tag: 'Trabajo en equipo',
+    title: 'Señalando cada hallazgo en la muestra',
+    caption: 'Analizando juntos restos de musgo, algas y pequeños organismos microscópicos.',
+  },
+  {
+    id: 'photo-04',
+    src: './assets/images/tardigrados/tardigrados-04-primer-plano.jpg',
+    tag: 'Primer plano',
+    title: '¡Un mundo invisible ante nuestros ojos!',
+    caption: 'Detalle cercano de la proyección del microscopio digital durante la sesión de laboratorio.',
+  },
+  {
+    id: 'photo-05',
+    src: './assets/images/tardigrados/tardigrados-05-mesa-musgo.jpg',
+    tag: 'Estación de laboratorio',
+    title: 'Musgo, pipetas y microscopio portátil LCD',
+    caption: 'Preparación manipulativa de muestras con cuentagotas, portaobjetos y musgo hidratado.',
+  },
+  {
+    id: 'photo-06',
+    src: './assets/images/tardigrados/tardigrados-06-laboratorio-cole.jpg',
+    tag: 'Ciencia en el cole',
+    title: 'El aula convertida en laboratorio científico',
+    caption: 'Mesas preparadas con microscopios y material real para investigar en familia y en equipo.',
   },
 ];
 
