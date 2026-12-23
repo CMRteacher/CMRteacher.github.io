@@ -391,7 +391,7 @@ export const TARDIGRADOS_VIDEOS = [
       'El alumnado recoge pequeños fragmentos de musgo, aprende a hidratarlos en placas de Petri y prepara el laboratorio para iniciar la búsqueda microscópica.',
     type: 'mp4', // 'mp4' | 'youtube' | 'drive'
     src: '', // Ej: './videos/busqueda-musgo.mp4' o URL embed de YouTube/Drive
-    placeholderHint: './videos/busqueda-musgo.mp4',
+    illustration: './assets/images/tardigrados/tardigrados-dibujo-01-musgo.jpg',
     accent: 'mint',
   },
   {
@@ -401,8 +401,8 @@ export const TARDIGRADOS_VIDEOS = [
     description:
       'El momento mágico de la sorpresa: enfocando las muestras y observando en pantalla cómo se mueven los pequeños osos de agua mientras anotamos todo lo que vemos.',
     type: 'mp4',
-    src: '', // Ej: './videos/observacion-tardigrado.mp4'
-    placeholderHint: './videos/observacion-tardigrado.mp4',
+    src: '',
+    illustration: './assets/images/tardigrados/tardigrados-dibujo-02-microscopio.jpg',
     accent: 'cyan',
   },
   {
@@ -412,9 +412,51 @@ export const TARDIGRADOS_VIDEOS = [
     description:
       'Madres, padres y alumnado compartiendo estaciones científicas, microscopios y sonrisas: cuando las familias entran al aula como uno más, el aprendizaje se multiplica.',
     type: 'mp4',
-    src: '', // Ej: './videos/familias-en-el-aula.mp4'
-    placeholderHint: './videos/familias-en-el-aula.mp4',
+    src: '',
+    illustration: './assets/images/tardigrados/tardigrados-dibujo-03-familias.jpg',
     accent: 'magenta',
+  },
+];
+
+/**
+ * Materiales PDF reales usados en los talleres de laboratorio del Proyecto Tardígrados
+ */
+export const TARDIGRADOS_PDFS = [
+  {
+    id: 'pdf-01',
+    badge: '📓 Cuaderno de Campo · 4.º Primaria',
+    title: 'Cuaderno de Caza Microscópica: Tardígrados y Protozoos',
+    description:
+      'Cuaderno práctico de laboratorio para registrar muestras, dibujos al microscopio y hallazgos de tardígrados y protozoos en clase.',
+    file: './assets/docs/Cuaderno_de_Caza_Microscopica_Tardigrados_y_Protozoos_-_4_Primaria.pdf',
+    accent: 'mint',
+  },
+  {
+    id: 'pdf-02',
+    badge: '📓 Cuaderno + Clasificación · 4.º Primaria',
+    title: 'Cuaderno de Caza Microscópica y Clasificación',
+    description:
+      'Guía de observación y clasificación científica para identificar microorganismos acuáticos encontrados en el musgo hidratado.',
+    file: './assets/docs/Cuaderno_de_Caza_Microscopica_y_Clasificacion_-_4_Primaria.pdf',
+    accent: 'cyan',
+  },
+  {
+    id: 'pdf-03',
+    badge: '🎞️ Presentación Visual · 4.º Primaria',
+    title: 'Presentación Visual: Plancton, Protozoos y Tardígrados',
+    description:
+      'Presentación de apoyo para la Pizarra Digital (PDI) antes de iniciar la observación con lupas y microscopios en el taller.',
+    file: './assets/docs/Presentacion_Visual_Plancton_Protozoos_y_Tardigrados_-_4_Primaria.pdf',
+    accent: 'magenta',
+  },
+  {
+    id: 'pdf-04',
+    badge: '🎞️ Presentación Visual · 4.º Primaria',
+    title: 'Presentación Visual: Tardígrados y Protozoos',
+    description:
+      'Material visual explicativo sobre las características, curiosidades y resistencia extrema de los osos de agua y protozoos.',
+    file: './assets/docs/Presentacion_Visual_Tardigrados_y_Protozoos_-_4_Primaria.pdf',
+    accent: 'gold',
   },
 ];
 

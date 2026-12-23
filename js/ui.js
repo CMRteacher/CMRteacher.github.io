@@ -13,6 +13,7 @@ import {
   TARDIGRADOS_PILLARS,
   TARDIGRADOS_PHOTOS,
   TARDIGRADOS_VIDEOS,
+  TARDIGRADOS_PDFS,
   CREDENTIALS,
   TESTIMONIOS,
 } from './data.js';
@@ -467,6 +468,7 @@ export function renderTardigradosSection() {
   const pillarsGrid = document.getElementById('tardigrados-pillars');
   const photosGrid = document.getElementById('tardigrados-photos');
   const videosGrid = document.getElementById('tardigrados-videos');
+  const pdfsGrid = document.getElementById('tardigrados-pdfs');
   const photoModal = document.getElementById('resource-modal');
   const photoModalBody = document.getElementById('resource-modal-body');
 
@@ -590,19 +592,23 @@ export function renderTardigradosSection() {
             class="w-full aspect-video rounded-2xl border-0 bg-slate-950"
           ></iframe>
         `;
+      } else if (vid.illustration) {
+        mediaMarkup = `
+          <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/70">
+            <img
+              src="${vid.illustration}"
+              alt="${vid.title}"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+          </div>
+        `;
       } else {
         mediaMarkup = `
           <div class="w-full aspect-video rounded-2xl bg-gradient-to-br ${colors.videoGrad} p-5 flex flex-col items-center justify-center text-center relative overflow-hidden">
-            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_20%,#22d3ee,transparent_55%),radial-gradient(circle_at_80%_80%,#f472b6,transparent_55%)]"></div>
-            <div class="relative z-10 w-14 h-14 rounded-full bg-white/15 border border-white/30 backdrop-blur-md text-white flex items-center justify-center mb-3 shadow-lg">
+            <div class="relative z-10 w-14 h-14 rounded-full bg-white/15 border border-white/30 text-white flex items-center justify-center mb-3">
               ${ICONS.play}
             </div>
-            <p class="relative z-10 text-xs font-bold uppercase tracking-wider text-cyan-200">
-              Espacio preparado para vídeo
-            </p>
-            <p class="relative z-10 text-[11px] text-slate-300 mt-1 max-w-[230px]">
-              Añade un enlace de YouTube/Drive o sube <code class="text-emerald-300">${vid.placeholderHint}</code>
-            </p>
           </div>
         `;
       }
@@ -620,6 +626,44 @@ export function renderTardigradosSection() {
             <p class="font-body text-sm text-slate-600 leading-relaxed">
               ${vid.description}
             </p>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  if (pdfsGrid) {
+    pdfsGrid.innerHTML = TARDIGRADOS_PDFS.map((pdf) => {
+      const colors = ACCENT_MAP[pdf.accent] || ACCENT_MAP.mint;
+      return `
+        <article class="glass-card p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${colors.badge} mb-3">
+              ${pdf.badge}
+            </span>
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2">
+              ${pdf.title}
+            </h4>
+            <p class="font-body text-sm text-slate-600 leading-relaxed mb-5">
+              ${pdf.description}
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 pt-3.5 border-t border-slate-200/70">
+            <a
+              href="${pdf.file}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary flex-1 py-2.5 px-4 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5"
+            >
+              <span>👁️ Ver PDF</span>
+            </a>
+            <a
+              href="${pdf.file}"
+              download
+              class="btn-secondary py-2.5 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1"
+            >
+              <span>⬇️ Descargar</span>
+            </a>
           </div>
         </article>
       `;
