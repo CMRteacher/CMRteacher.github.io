@@ -569,8 +569,10 @@ export function renderTardigradosSection() {
         mediaMarkup = `
           <video
             controls
+            muted
             preload="metadata"
             playsinline
+            onvolumechange="this.muted=true;this.volume=0;"
             class="w-full aspect-video rounded-2xl bg-slate-950 object-cover"
           >
             <source src="${vid.src}" type="video/mp4" />
