@@ -106,45 +106,45 @@ export const STAGE_FILTERS = [
  * Todos filtrables con las 6 pestañas oficiales.
  */
 export const GAMES_AND_RESOURCES = [
-  // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
+  // ---- JUEGOS INTERACTIVOS YA PUBLICADOS ----
+  {
+    id: 'donanadoku-sudokus',
+    kind: 'juego',
+    title: 'DoñanaDoku & Sudokus',
+    badge: '✨ NUEVO · Lógica y Doñana',
+    emoji: '🧩',
+    accent: 'mint',
+    stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: 'Infantil (5 años) a 6.º Primaria · Lógica Matemática',
+    description:
+      'App educativa interactiva de lógica matemática e identidad de Huelva y Doñana con dos modos (LinceDoku y Sudoku Clásico), 500 retos por curso desde 4×4 en Infantil hasta 8×8 en 6.º de Primaria y duelos locales u online.',
+    highlights: [
+      'LinceDoku y Sudoku Clásico con 500 retos adaptados por curso',
+      'Reto Diario, Duelo Local y Reto Online en Aula Virtual',
+      'Mascotas Lince Doñana y ProfePerdIA + modo PDI y App PWA',
+    ],
+    playUrl: 'https://profeperdia.es/donanadoku-sudokus/',
+    tags: ['Sudoku', 'Lógica', 'Doñana'],
+  },
   {
     id: 'starlight-kart-dx',
     kind: 'juego',
-    title: 'STARLIGHT KART — ProfePerdIA AR',
-    badge: '✨ NUEVO · AR + SdA Profesiones & Universo',
+    title: 'STARLIGHT KART 5D — Profesiones y Universo',
+    badge: '✨ NUEVO · Carreras 3D/5D AR',
     emoji: '🏎️',
     accent: 'cyan',
-    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: '1.º a 6.º Primaria · Mates, Lengua y Ciencias',
+    stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: 'Infantil y Primaria · SdA Profesiones y El Universo',
     description:
-      'Juego de carreras arcade 3D/5D con Realidad Aumentada, avatar jugable de La Profe PerdIA, 1 o 2 jugadores en pantalla dividida, 5 circuitos (Ciudad de las Profesiones, Galaxia del Universo, Senda Arcoíris DX...) y 100 preguntas multidisciplinares sin repetición.',
+      'Juego educativo de carreras en 3D/5D con Realidad Aumentada, 5 circuitos temáticos (Ciudad de las Profesiones y Galaxia del Universo), 10 pilotos incluida ProfePerdIA Holograma y modo 1 o 2 jugadores en pantalla dividida.',
     highlights: [
-      '1 Jugador o 2 Jugadores en pantalla dividida + mandos Bluetooth',
-      '5 circuitos temáticos con derrapes turbo, cajas de objetos y música arcade',
-      '100 preguntas de Mates, Lengua y Ciencias (Profesiones y Universo) + Panel Profe',
+      'Modos curriculares: Profesiones (2.º Trim), El Universo (3.º Trim) y Mixto',
+      '1 o 2 jugadores en pantalla dividida con teclado o mando',
+      'Realidad Aumentada AR 3D, 10 pilotos y Panel Profe integrado',
     ],
     playUrl: 'https://profeperdia.es/starlight-kart-dx/',
-    tags: ['Profesiones', 'Universo', 'Multijugador'],
+    tags: ['Carreras 3D', 'Profesiones', 'Universo'],
   },
-{
-  id: 'donanadoku-sudokus',
-  kind: 'juego',
-  title: 'DoñanaDoku & Sudokus — ProfePerdIA',
-  badge: '✨ NUEVO · Lógica 5 años–6.º',
-  emoji: '🐾',
-  accent: 'mint',
-  stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-  stageLabel: 'Infantil (5 años) a 6.º Primaria · Lógica Matemática',
-  description:
-    'Juego educativo interactivo ambientado en Doñana y Huelva con dos modos: LinceDoku (regiones de colores, 4×4 a 10×10) y Sudoku Clásico (iconos de Huelva para 5 años hasta 9×9), 500 niveles únicos por curso, Modo Online, Reto Diario y Registro de Aula LOMLOE.',
-  highlights: [
-    '500 niveles únicos por curso (4.500 tableros) + Reto Diario',
-    'Modo Online con código de sala, Duelo Local y música Fibonacci',
-    'Registro de Aula imprimible/enviable y criterios LOMLOE por CCAA',
-  ],
-  playUrl: 'https://profeperdia.es/donanadoku-sudokus/',
-  tags: ['Lógica', 'Doñana', 'Infantil y Primaria'],
-},
   {
     id: 'tinto-letras-primaria',
     kind: 'juego',
@@ -361,6 +361,54 @@ export const TARDIGRADOS_PILLARS = [
 ];
 
 /**
+ * Galería Fotográfica Real del Proyecto Tardígrados (100 % sin caras — privacidad cuidada)
+ */
+export const TARDIGRADOS_PHOTOS = [
+  {
+    id: 'photo-01',
+    src: './assets/images/tardigrados/tardigrados-01-microscopio-tablet.jpg',
+    tag: 'Microscopio + Tablet',
+    title: 'Enfocando la muestra de musgo en directo',
+    caption: 'Ajustando el microscopio Optika junto a la pantalla para localizar microorganismos y tardígrados.',
+  },
+  {
+    id: 'photo-02',
+    src: './assets/images/tardigrados/tardigrados-02-pantalla-muestra.jpg',
+    tag: 'Observación digital',
+    title: 'Explorando la gota de agua en pantalla grande',
+    caption: 'Observación ampliada en tiempo real con el software del microscopio digital en el aula.',
+  },
+  {
+    id: 'photo-03',
+    src: './assets/images/tardigrados/tardigrados-03-analisis-equipo.jpg',
+    tag: 'Trabajo en equipo',
+    title: 'Señalando cada hallazgo en la muestra',
+    caption: 'Analizando juntos restos de musgo, algas y pequeños organismos microscópicos.',
+  },
+  {
+    id: 'photo-04',
+    src: './assets/images/tardigrados/tardigrados-04-primer-plano.jpg',
+    tag: 'Primer plano',
+    title: '¡Un mundo invisible ante nuestros ojos!',
+    caption: 'Detalle cercano de la proyección del microscopio digital durante la sesión de laboratorio.',
+  },
+  {
+    id: 'photo-05',
+    src: './assets/images/tardigrados/tardigrados-05-mesa-musgo.jpg',
+    tag: 'Estación de laboratorio',
+    title: 'Musgo, pipetas y microscopio portátil LCD',
+    caption: 'Preparación manipulativa de muestras con cuentagotas, portaobjetos y musgo hidratado.',
+  },
+  {
+    id: 'photo-06',
+    src: './assets/images/tardigrados/tardigrados-06-laboratorio-cole.jpg',
+    tag: 'Ciencia en el cole',
+    title: 'El aula convertida en laboratorio científico',
+    caption: 'Mesas preparadas con microscopios y material real para investigar en familia y en equipo.',
+  },
+];
+
+/**
  * Galería de Vídeos y Evidencias del Proyecto Tardígrados
  * ----------------------------------------------------------------------------
  * Cómo incrustar tus vídeos reales:
@@ -381,7 +429,7 @@ export const TARDIGRADOS_VIDEOS = [
       'El alumnado recoge pequeños fragmentos de musgo, aprende a hidratarlos en placas de Petri y prepara el laboratorio para iniciar la búsqueda microscópica.',
     type: 'mp4', // 'mp4' | 'youtube' | 'drive'
     src: '', // Ej: './videos/busqueda-musgo.mp4' o URL embed de YouTube/Drive
-    placeholderHint: './videos/busqueda-musgo.mp4',
+    illustration: './assets/images/tardigrados/tardigrados-dibujo-01-musgo.jpg',
     accent: 'mint',
   },
   {
@@ -391,8 +439,8 @@ export const TARDIGRADOS_VIDEOS = [
     description:
       'El momento mágico de la sorpresa: enfocando las muestras y observando en pantalla cómo se mueven los pequeños osos de agua mientras anotamos todo lo que vemos.',
     type: 'mp4',
-    src: '', // Ej: './videos/observacion-tardigrado.mp4'
-    placeholderHint: './videos/observacion-tardigrado.mp4',
+    src: '',
+    illustration: './assets/images/tardigrados/tardigrados-dibujo-02-microscopio.jpg',
     accent: 'cyan',
   },
   {
@@ -402,9 +450,51 @@ export const TARDIGRADOS_VIDEOS = [
     description:
       'Madres, padres y alumnado compartiendo estaciones científicas, microscopios y sonrisas: cuando las familias entran al aula como uno más, el aprendizaje se multiplica.',
     type: 'mp4',
-    src: '', // Ej: './videos/familias-en-el-aula.mp4'
-    placeholderHint: './videos/familias-en-el-aula.mp4',
+    src: '',
+    illustration: './assets/images/tardigrados/tardigrados-dibujo-03-familias.jpg',
     accent: 'magenta',
+  },
+];
+
+/**
+ * Materiales PDF reales usados en los talleres de laboratorio del Proyecto Tardígrados
+ */
+export const TARDIGRADOS_PDFS = [
+  {
+    id: 'pdf-01',
+    badge: '📓 Cuaderno de Campo · 4.º Primaria',
+    title: 'Cuaderno de Caza Microscópica: Tardígrados y Protozoos',
+    description:
+      'Cuaderno práctico de laboratorio para registrar muestras, dibujos al microscopio y hallazgos de tardígrados y protozoos en clase.',
+    file: './assets/docs/Cuaderno_de_Caza_Microscopica_Tardigrados_y_Protozoos_-_4_Primaria.pdf',
+    accent: 'mint',
+  },
+  {
+    id: 'pdf-02',
+    badge: '📓 Cuaderno + Clasificación · 4.º Primaria',
+    title: 'Cuaderno de Caza Microscópica y Clasificación',
+    description:
+      'Guía de observación y clasificación científica para identificar microorganismos acuáticos encontrados en el musgo hidratado.',
+    file: './assets/docs/Cuaderno_de_Caza_Microscopica_y_Clasificacion_-_4_Primaria.pdf',
+    accent: 'cyan',
+  },
+  {
+    id: 'pdf-03',
+    badge: '🎞️ Presentación Visual · 4.º Primaria',
+    title: 'Presentación Visual: Plancton, Protozoos y Tardígrados',
+    description:
+      'Presentación de apoyo para la Pizarra Digital (PDI) antes de iniciar la observación con lupas y microscopios en el taller.',
+    file: './assets/docs/Presentacion_Visual_Plancton_Protozoos_y_Tardigrados_-_4_Primaria.pdf',
+    accent: 'magenta',
+  },
+  {
+    id: 'pdf-04',
+    badge: '🎞️ Presentación Visual · 4.º Primaria',
+    title: 'Presentación Visual: Tardígrados y Protozoos',
+    description:
+      'Material visual explicativo sobre las características, curiosidades y resistencia extrema de los osos de agua y protozoos.',
+    file: './assets/docs/Presentacion_Visual_Tardigrados_y_Protozoos_-_4_Primaria.pdf',
+    accent: 'gold',
   },
 ];
 
