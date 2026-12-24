@@ -130,9 +130,10 @@
           </a>
 
           <!-- Accesos rápidos en escritorio -->
-          <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Navegación principal">
+          <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600" aria-label="Navegación principal">
             <a href="#inicio" class="hover:text-cyan-700 transition-colors">Inicio</a>
-            <a href="#juegos-recursos" class="font-bold text-slate-900 hover:text-cyan-700 transition-colors">🎮 Juegos y Recursos</a>
+            <a href="#juegos-recursos" class="font-bold text-slate-900 hover:text-cyan-700 transition-colors">🎮 Juegos</a>
+            <a href="#generador-recursos" class="font-bold text-pink-700 hover:text-pink-600 transition-colors">📝 Generador</a>
             <a href="#proyecto-tardigrados" class="hover:text-emerald-700 transition-colors">🔬 Tardígrados</a>
             <a href="#sobre-mi" class="hover:text-cyan-700 transition-colors">Sobre mí</a>
             <a href="#contacto" class="hover:text-cyan-700 transition-colors">Contacto</a>
@@ -196,6 +197,12 @@
                         <a href="#juegos-recursos" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-cyan-800 bg-cyan-50/70 hover:bg-cyan-100/80 transition-colors">
                           <span>🎮 Juegos y Recursos</span>
                           <span class="text-xs text-cyan-600">→</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#generador-recursos" data-close-dropdown class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-bold text-pink-800 bg-pink-50/80 hover:bg-pink-100 transition-colors">
+                          <span>📝 Generador de Recursos</span>
+                          <span class="text-xs text-pink-600">Nuevo</span>
                         </a>
                       </li>
                       <li>
@@ -479,6 +486,156 @@
             <p class="font-body text-sm text-slate-500">
               Prueba con otra palabra clave o selecciona la pestaña “Todos”.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           2B. GENERADOR DE RECURSOS LOMLOE + NEAE (Mates, Lengua, Inglés, Ciencias)
+           =================================================================== -->
+      <section id="generador-recursos" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-reveal class="max-w-3xl mx-auto text-center mb-10">
+            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-pink-700 bg-pink-50 border border-pink-200/80 px-3.5 py-1.5 rounded-full mb-4">
+              📝 Estudio Docente · Saberes Básicos LOMLOE + Inclusión NEAE
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+              Generador de <span class="text-gradient-brand">Fichas y Recursos</span>
+            </h2>
+            <p class="font-body text-base sm:text-lg text-slate-600">
+              Crea en segundos fichas de <strong>Matemáticas, Lengua, Inglés y Ciencias</strong> (de 1 a 6 páginas con solucionario), adaptadas para <strong>TEA no verbal, secuenciado pictografiado, dislexia, TDAH y apoyo visual</strong>. Imprime, guarda en PDF o envíalas a tu correo.
+            </p>
+          </div>
+
+          <div id="resource-generator-app" data-reveal class="glass-card-strong p-5 sm:p-8 lg:p-10">
+            <!-- Selector de Materia (4 pestañas) -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-6" role="tablist" aria-label="Elegir materia del generador">
+              <button type="button" role="tab" aria-selected="true" data-gen-subject="matematicas" class="filter-pill active px-4 py-2.5 rounded-full text-sm font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer">
+                📐 Matemáticas (Cálculo)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-gen-subject="lengua" class="filter-pill px-4 py-2.5 rounded-full text-sm font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer">
+                📖 Lengua Castellana
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-gen-subject="ingles" class="filter-pill px-4 py-2.5 rounded-full text-sm font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer">
+                🇬🇧 Inglés
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-gen-subject="ciencias" class="filter-pill px-4 py-2.5 rounded-full text-sm font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer">
+                🔬 Ciencias
+              </button>
+            </div>
+
+            <!-- Controles de configuración -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+              <div>
+                <label for="gen-cycle" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Nivel / Ciclo Primaria
+                </label>
+                <select id="gen-cycle" class="form-input cursor-pointer">
+                  <option value="1-2">1.º - 2.º Primaria (1.er Ciclo)</option>
+                  <option value="3-4" selected>3.º - 4.º Primaria (2.º Ciclo)</option>
+                  <option value="5-6">5.º - 6.º Primaria (3.er Ciclo)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="gen-pages" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Número de páginas A4
+                </label>
+                <select id="gen-pages" class="form-input cursor-pointer">
+                  <option value="1" selected>1 página</option>
+                  <option value="2">2 páginas</option>
+                  <option value="3">3 páginas</option>
+                  <option value="4">4 páginas</option>
+                  <option value="5">5 páginas</option>
+                  <option value="6">6 páginas</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="gen-neae" class="block text-xs font-extrabold uppercase tracking-wider text-pink-700 mb-1.5">
+                  🧩 Adaptación NEAE / Inclusión (DUA)
+                </label>
+                <select id="gen-neae" class="form-input cursor-pointer">
+                  <option value="estandar">Estándar (Aula ordinaria)</option>
+                  <option value="tea-no-verbal">TEA No Verbal (CAA · Secuenciado Pictografiado)</option>
+                  <option value="tea">TEA (Anticipación y Estructura Visual)</option>
+                  <option value="dislexia">Dislexia / Lectura Fácil</option>
+                  <option value="tdah">TDAH (Micro-retos + Signos en color)</option>
+                  <option value="auditiva">Discapacidad Auditiva (Apoyo Visual)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Opciones específicas de Cálculo (solo visibles en Matemáticas) -->
+            <div id="gen-math-options" class="rounded-2xl bg-cyan-50/70 border border-cyan-200/80 p-4 mb-5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-800 mb-2.5">
+                Operaciones a incluir en la ficha de cálculo:
+              </p>
+              <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-bold text-slate-700">
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="suma_sin" checked class="accent-cyan-600" /> Sumas sin llevadas
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="suma_con" checked class="accent-cyan-600" /> Sumas con llevadas
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="resta_sin" class="accent-cyan-600" /> Restas sin llevadas
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="resta_con" checked class="accent-cyan-600" /> Restas con llevadas
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="mult" checked class="accent-cyan-600" /> Multiplicaciones
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="div_exacta" class="accent-cyan-600" /> Divisiones exactas
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="div_resto" class="accent-cyan-600" /> Divisiones con resto
+                </label>
+                <label class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" name="math-op" value="problemas" checked class="accent-cyan-600" /> Problema LOMLOE
+                </label>
+              </div>
+            </div>
+
+            <!-- Barra de acciones: Solucionario + Generar nueva + Imprimir + PDF + Enviar al Email -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer">
+                  <input id="gen-solutions" type="checkbox" checked class="w-4 h-4 accent-pink-600" />
+                  <span>Incluir hoja de soluciones</span>
+                </label>
+
+                <button id="gen-create-btn" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+                  🎲 Generar nueva ficha
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="gen-print-btn" type="button" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                  🖨️ Imprimir
+                </button>
+                <button id="gen-pdf-btn" type="button" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                  📄 Guardar PDF
+                </button>
+                <div class="flex items-center gap-1.5">
+                  <label for="gen-teacher-email" class="sr-only">Tu correo para recibir la ficha</label>
+                  <input
+                    id="gen-teacher-email"
+                    type="email"
+                    placeholder="tu@email.com (opcional)"
+                    class="form-input py-2 px-3 text-xs w-44 sm:w-48"
+                  />
+                  <button id="gen-email-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                    📧 Email
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vista previa A4 en vivo -->
+            <div id="gen-preview-area" class="max-h-[680px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </section>
@@ -1002,6 +1159,7 @@
           <nav class="flex flex-wrap justify-center gap-5 text-sm font-semibold" aria-label="Navegación de pie de página">
             <a href="#inicio" class="hover:text-cyan-300 transition-colors">Inicio</a>
             <a href="#juegos-recursos" class="hover:text-cyan-300 transition-colors">Juegos y Recursos</a>
+            <a href="#generador-recursos" class="hover:text-pink-300 transition-colors">Generador</a>
             <a href="#proyecto-tardigrados" class="hover:text-cyan-300 transition-colors">Tardígrados</a>
             <a href="#sobre-mi" class="hover:text-cyan-300 transition-colors">Sobre mí</a>
             <a href="#contacto" class="hover:text-cyan-300 transition-colors">Contacto</a>
@@ -1026,22 +1184,8 @@
             Hecho con cuidado, ciencia, curiosidad y una taza de café ☕
           </p>
         </div>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cyan-400/30 text-cyan-200">
-            🌍 Visitas globales: <strong id="global-visits-count" class="text-white">...</strong>
-          </span>
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-pink-400/30 text-pink-200">
-            🎮 Partidas jugadas: <strong id="global-plays-count" class="text-white">...</strong>
-          </span>
-        </div>
       </div>
     </footer>
-    <script>
-      (function () {
-        fetch('https://api.counterapi.dev/v1/profeperdia/visitas/up').then(function(r){return r.json();}).then(function(d){var e=document.getElementById('global-visits-count');if(e&&typeof d.count==='number')e.textContent=d.count.toLocaleString('es-ES');}).catch(function(){});
-        fetch('https://api.counterapi.dev/v1/profeperdia/partidas').then(function(r){return r.json();}).then(function(d){var e=document.getElementById('global-plays-count');if(e&&typeof d.count==='number')e.textContent=d.count.toLocaleString('es-ES');}).catch(function(){var e=document.getElementById('global-plays-count');if(e)e.textContent='0';});
-      })();
-    </script>
 
     <!-- =====================================================================
          ESTUDIO DE PRESENTACIONES INTERACTIVAS (TIPO CANVA + NOTEBOOKLM)
