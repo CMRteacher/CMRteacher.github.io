@@ -7,6 +7,7 @@
 import { SITE_CONFIG } from './data.js';
 import { initLogo3DScene } from './scene3d.js';
 import { initProfeMascot3D } from './mascot3d.js';
+import { initResourceGenerator } from './generator.js';
 import {
   initNavigation,
   initGamesAndResourcesSection,
@@ -67,6 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initTestimonialsCarousel();
   initContactSection();
   initVisitCounter();
+  initResourceGenerator();
 
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
