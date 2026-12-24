@@ -172,6 +172,34 @@ body {
   color: transparent;
 }
 
+/* Títulos holográficos iridiscentes para los juegos */
+.game-title-holo {
+  background: linear-gradient(
+    115deg,
+    #0891b2 0%,
+    #2563eb 22%,
+    #9333ea 45%,
+    #e11d8f 68%,
+    #10b981 86%,
+    #0891b2 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holoTitleShimmer 6.5s linear infinite;
+  filter: drop-shadow(0 2px 10px rgba(6, 182, 212, 0.16));
+}
+
+@keyframes holoTitleShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 240% 50%;
+  }
+}
+
 /* ==========================================================================
    Botones con micro-interacción
    ========================================================================== */
