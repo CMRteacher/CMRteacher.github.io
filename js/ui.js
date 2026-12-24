@@ -377,7 +377,9 @@ export function initGamesAndResourcesSection() {
                 </span>
               </div>
 
-              <h3 class="text-xl font-extrabold text-slate-900 tracking-tight leading-snug mb-2">
+              <h3 class="text-xl sm:text-[1.35rem] font-extrabold tracking-tight leading-snug mb-2 ${
+                isGame ? 'game-title-holo' : 'text-slate-900'
+              }">
                 ${item.title}
               </h3>
 
