@@ -106,116 +106,116 @@ export const STAGE_FILTERS = [
  * Todos filtrables con las 6 pestañas oficiales.
  */
 export const GAMES_AND_RESOURCES = [
-  // ---- JUEGOS INTERACTIVOS YA PUBLICADOS ----
-  {
-    id: 'donanadoku-sudokus',
-    kind: 'juego',
-    title: 'DoñanaDoku y Sudokus',
-    badge: '✨ Nuevo · Lógica y Doñana',
-    emoji: '🧩',
-    accent: 'mint',
-    stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: 'Infantil y Primaria · Lógica Matemática',
-    description:
-      'Aplicación educativa interactiva de lógica matemática e identidad de Huelva y Doñana con dos modos (LinceDoku y Sudoku Clásico), 500 retos por curso desde Infantil hasta sexto de Primaria y duelos locales u online.',
-    highlights: [
-      'LinceDoku y Sudoku Clásico con 500 retos adaptados por curso',
-      'Reto Diario, Duelo Local y Reto Online en Aula Virtual',
-      'Mascotas Lince Doñana y ProfePerdIA para pizarra digital y tablet',
-    ],
-    playUrl: 'https://profeperdia.es/donanadoku-sudokus/',
-    tags: ['Sudoku', 'Lógica', 'Doñana'],
-  },
+  // ---- JUEGOS INTERACTIVOS YA PUBLICADOS EN GITHUB PAGES ----
   {
     id: 'starlight-kart-dx',
     kind: 'juego',
-    title: 'Starlight Kart: Profesiones y Universo',
-    badge: '✨ Nuevo · Carreras Interactivas',
+    title: 'STARLIGHT KART — ProfePerdIA',
+    badge: '✨ NUEVO · SdA Profesiones & Universo',
     emoji: '🏎️',
     accent: 'cyan',
-    stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: 'Infantil y Primaria · Profesiones y El Universo',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º Primaria · Mates, Lengua y Ciencias',
     description:
-      'Juego educativo de carreras con realidad aumentada, cinco circuitos temáticos (Ciudad de las Profesiones y Galaxia del Universo), diez pilotos incluida ProfePerdIA y modo uno o dos jugadores en pantalla dividida.',
+      'Juego de carreras arcade 3D con avatar jugable de La Profe PerdIA, 1 o 2 jugadores en pantalla dividida, 5 circuitos (Ciudad de las Profesiones, Galaxia del Universo, Senda Arcoíris DX...) y 100 preguntas multidisciplinares sin repetición.',
     highlights: [
-      'Modos temáticos de Profesiones, El Universo y recorrido mixto',
-      'Uno o dos jugadores en pantalla dividida con teclado o mando',
-      'Realidad aumentada, diez pilotos y panel para docentes',
+      '1 Jugador o 2 Jugadores en pantalla dividida + mandos Bluetooth',
+      '5 circuitos temáticos con derrapes turbo, cajas de objetos y música arcade',
+      '100 preguntas de Mates, Lengua y Ciencias (Profesiones y Universo) + Panel Profe',
     ],
     playUrl: 'https://profeperdia.es/starlight-kart-dx/',
-    tags: ['Carreras', 'Profesiones', 'Universo'],
+    tags: ['Profesiones', 'Universo', 'Multijugador'],
   },
+{
+  id: 'donanadoku-sudokus',
+  kind: 'juego',
+  title: 'DoñanaDoku & Sudokus — ProfePerdIA',
+  badge: '✨ NUEVO · Lógica 5 años–6.º',
+  emoji: '🐾',
+  accent: 'mint',
+  stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+  stageLabel: 'Infantil (5 años) a 6.º Primaria · Lógica Matemática',
+  description:
+    'Juego educativo interactivo ambientado en Doñana y Huelva con dos modos: LinceDoku (regiones de colores, 4×4 a 10×10) y Sudoku Clásico (iconos de Huelva para 5 años hasta 9×9), 500 niveles únicos por curso, Modo Online, Reto Diario y Registro de Aula LOMLOE.',
+  highlights: [
+    '500 niveles únicos por curso (4.500 tableros) + Reto Diario',
+    'Modo Online con código de sala, Duelo Local y música Fibonacci',
+    'Registro de Aula imprimible/enviable y criterios LOMLOE por CCAA',
+  ],
+  playUrl: 'https://profeperdia.es/donanadoku-sudokus/',
+  tags: ['Lógica', 'Doñana', 'Infantil y Primaria'],
+},
   {
     id: 'tinto-letras-primaria',
     kind: 'juego',
-    title: 'Tinto Letras: Misión Primaria',
-    badge: '✨ Nuevo · Lengua Castellana',
+    title: 'Tinto Letras: ¡Misión Primaria!',
+    badge: '✨ NUEVO · Lengua 1.º–6.º',
     emoji: '🔤',
     accent: 'magenta',
     stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: 'Primaria · Lengua Castellana e Inclusión',
+    stageLabel: '1.º a 6.º Primaria · Lengua Castellana + DUA/NEAE',
     description:
-      'Juego educativo inclusivo de Lengua Castellana con 1.662 retos únicos, cuatro escenarios de Huelva, tres modos (Travesía Solitaria, Soga de las Letras en pizarra digital y Sala Online) y modo de inclusión adaptado.',
+      'Juego educativo inclusivo de Lengua Castellana (LOMLOE) del C.E.I.P. Muelle del Tinto con 1.662 retos únicos, 4 escenarios de Huelva, 3 modos (Travesía Solitaria 3D, Soga de las Letras en PDI y Sala Online) y modo Inclusión NEAE.',
     highlights: [
-      '1.662 retos de Gramática, Ortografía, Vocabulario y Lectura',
-      'Avatares interactivos, Soga de las Letras, Sala Online y PerdIA-Bot',
-      'Cinco perfiles de inclusión y cuaderno de seguimiento para clase',
+      '1.662 retos de Gramática, Ortografía RAE, Vocabulario y Lectura',
+      'Avatares 3D, Soga de las Letras en PDI, Sala Online y PerdIA-Bot',
+      'Modo Inclusión DUA (5 perfiles NEAE) y Cuaderno Docente LOMLOE',
     ],
     playUrl: 'https://cmrteacher.github.io/tinto-letras-primaria/',
-    tags: ['Lengua', 'Inclusión', 'Primaria'],
+    tags: ['Lengua', 'Inclusión DUA', 'Primaria'],
   },
   {
     id: 'infantil-5-anos',
     kind: 'juego',
-    title: 'Exploradores del Cielo',
-    badge: '🎮 Doce Minijuegos de Aves',
+    title: 'Infantil 5 Años — Exploradores del Cielo (12 Juegos)',
+    badge: '🎮 Juego PWA · 12 Minijuegos',
     emoji: '🦅',
     accent: 'gold',
     stages: ['infantil'],
-    stageLabel: 'Infantil cinco años · Pizarra Digital y Familias',
+    stageLabel: 'Infantil (5 años) · PDI, Tablet y Familias',
     description:
-      'Colección educativa interactiva con doce juegos sobre aves voladoras, música orquestal y cantos reales: Super Aventura del Tucán y el Colibrí, Comecocos de laberinto, Sumas y Restas en el Cielo, Memoria Real y ruleta con voz.',
+      'Suite educativa interactiva con 12 juegos sobre aves voladoras, música orquestal y cantos reales: Super Aventura del Tucán y el Colibrí, Comecocos de laberinto, Sumas y Restas en el Cielo, Memoria Real 3D y ruleta con voz.',
     highlights: [
-      'Doce minijuegos de ciencia, sílabas, lectura y cálculo visual',
-      'Treinta y siete aves reales con fotografías y cantos auténticos',
-      'Listo para pizarra digital interactiva, tablet y casa',
+      '12 minijuegos de ciencia, sílabas, lectura y cálculo visual',
+      '37 aves reales con fotografías y cantos auténticos',
+      'Listo para Pizarra Digital Interactiva (PDI) y casa',
     ],
     playUrl: 'https://cmrteacher.github.io/juego-infantil-5-anos/',
-    tags: ['Infantil', 'Aves', 'Música'],
+    tags: ['Infantil 5 años', 'Aves', 'PDI'],
   },
   {
     id: 'ajedrez-3d',
     kind: 'juego',
-    title: 'Club de Ajedrez',
-    badge: '🎮 Ajedrez Interactivo · Multijugador',
+    title: 'Club de Ajedrez 3D — C.E.I.P. Muelle del Tinto',
+    badge: '🎮 Juego 3D · Multijugador',
     emoji: '♟️',
     accent: 'cyan',
     stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: 'Primaria · Club Escolar de Ajedrez',
+    stageLabel: '1.º a 6.º Primaria · Club Escolar',
     description:
-      'Arena interactiva de ajedrez para jugar contra la máquina, retar a un compañero en duelo de dos jugadores, entrar en la Academia ProfePerdIA y subir al Salón de la Fama escolar.',
+      'Arena interactiva de Ajedrez en 3D y 2D creada con Three.js y Firebase: juega contra la máquina, reta a un compañero en duelo 2 jugadores, entra en la Academia ProfePerdIA y sube al Salón de la Fama.',
     highlights: [
-      'Tablero interactivo personalizable y vista clásica clara',
-      'Partidas online desde casa, duelo para dos y reto «Ponme a Prueba»',
-      'Perfil escolar con código personal y Salón de la Fama del colegio',
+      'Tablero 3D personalizable y vista 2D clara',
+      'Online desde casa, Duelo 2P y reto «Ponme a Prueba»',
+      'Perfil escolar con PIN y Salón de la Fama del cole',
     ],
     playUrl: 'https://cmrteacher.github.io/ajedrez-3d-muelledeltinto/',
-    tags: ['Ajedrez', 'Lógica', 'Primaria'],
+    tags: ['Ajedrez 3D', 'Lógica', 'Primaria'],
   },
   {
     id: 'sogatira-donana',
     kind: 'juego',
-    title: 'Sogatira Matemática: Expedición Doñana',
-    badge: '🎮 Cálculo Mental · Huelva',
+    title: 'Sogatira Matemática 3D — Expedición Doñana',
+    badge: '🎮 Matemáticas 3D · Huelva',
     emoji: '🪢',
     accent: 'mint',
     stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
-    stageLabel: 'Primaria · Cálculo Mental en Equipo',
+    stageLabel: '1.º a 6.º Primaria · Pizarra Digital',
     description:
-      'Duelo de cálculo mental y agilidad matemática ambientado en la Expedición Doñana. Perfecto para jugar por equipos en la pizarra digital del aula y disfrutar las matemáticas en grupo.',
+      'Duelo de cálculo mental y agilidad matemática en 3D ambientado en la Expedición Doñana para el C.E.I.P. Muelle del Tinto. Perfecto para jugar por equipos en el aula y disfrutar las mates en grupo.',
     highlights: [
       'Competición cooperativa por equipos en tiempo real',
-      'Ambientación natural inspirada en Doñana y Huelva',
+      'Ambientación natural inspirada en Doñana (Huelva)',
       'Gamificación real del cálculo mental en Primaria',
     ],
     playUrl: 'https://cmrteacher.github.io/sogatiramatematicaHuelva/',
@@ -224,21 +224,21 @@ export const GAMES_AND_RESOURCES = [
   {
     id: 'aves-voladoras-especial',
     kind: 'juego',
-    title: 'Aves Voladoras: Edición Especial',
-    badge: '🎮 Infantil Cinco Años',
+    title: '12 Juegos Aves Voladoras — Edición Especial Infantil',
+    badge: '🎮 Infantil 5 Años',
     emoji: '🦜',
     accent: 'cyan',
     stages: ['infantil'],
-    stageLabel: 'Infantil cinco años · Juegos de Naturaleza',
+    stageLabel: 'Infantil (5 años)',
     description:
-      'Edición especial interactiva de los doce juegos de aves voladoras para Educación Infantil: sílabas, series, intrusos, memoria y curiosidad natural jugando sin descargas.',
+      'Edición especial interactiva de los 12 juegos de aves voladoras para Educación Infantil 5 años: sílabas, series, intrusos, memoria y curiosidad natural jugando sin descargas.',
     highlights: [
-      'Doce retos interactivos adaptados a cinco años',
-      'Diseño luminoso, cercano y muy intuitivo en tablet o pizarra',
+      '12 retos interactivos adaptados a 5 años',
+      'Diseño luminoso, cercano y accesible en tablet o PDI',
       'Ideal para disfrutar también en familia desde casa',
     ],
     playUrl: 'https://cmrteacher.github.io/Juegos-Aves-Voladoras-Iv-n/',
-    tags: ['Infantil', 'Aves', 'Familias'],
+    tags: ['Infantil 5 años', 'Aves', 'Familias'],
   },
 
   // ---- RECURSOS IA Y MATERIALES ABIERTOS DE AULA ----
@@ -361,54 +361,6 @@ export const TARDIGRADOS_PILLARS = [
 ];
 
 /**
- * Galería Fotográfica Real del Proyecto Tardígrados (100 % sin caras — privacidad cuidada)
- */
-export const TARDIGRADOS_PHOTOS = [
-  {
-    id: 'photo-01',
-    src: './assets/images/tardigrados/tardigrados-01-microscopio-tablet.jpg',
-    tag: 'Microscopio + Tablet',
-    title: 'Enfocando la muestra de musgo en directo',
-    caption: 'Ajustando el microscopio Optika junto a la pantalla para localizar microorganismos y tardígrados.',
-  },
-  {
-    id: 'photo-02',
-    src: './assets/images/tardigrados/tardigrados-02-pantalla-muestra.jpg',
-    tag: 'Observación digital',
-    title: 'Explorando la gota de agua en pantalla grande',
-    caption: 'Observación ampliada en tiempo real con el software del microscopio digital en el aula.',
-  },
-  {
-    id: 'photo-03',
-    src: './assets/images/tardigrados/tardigrados-03-analisis-equipo.jpg',
-    tag: 'Trabajo en equipo',
-    title: 'Señalando cada hallazgo en la muestra',
-    caption: 'Analizando juntos restos de musgo, algas y pequeños organismos microscópicos.',
-  },
-  {
-    id: 'photo-04',
-    src: './assets/images/tardigrados/tardigrados-04-primer-plano.jpg',
-    tag: 'Primer plano',
-    title: '¡Un mundo invisible ante nuestros ojos!',
-    caption: 'Detalle cercano de la proyección del microscopio digital durante la sesión de laboratorio.',
-  },
-  {
-    id: 'photo-05',
-    src: './assets/images/tardigrados/tardigrados-05-mesa-musgo.jpg',
-    tag: 'Estación de laboratorio',
-    title: 'Musgo, pipetas y microscopio portátil LCD',
-    caption: 'Preparación manipulativa de muestras con cuentagotas, portaobjetos y musgo hidratado.',
-  },
-  {
-    id: 'photo-06',
-    src: './assets/images/tardigrados/tardigrados-06-laboratorio-cole.jpg',
-    tag: 'Ciencia en el cole',
-    title: 'El aula convertida en laboratorio científico',
-    caption: 'Mesas preparadas con microscopios y material real para investigar en familia y en equipo.',
-  },
-];
-
-/**
  * Galería de Vídeos y Evidencias del Proyecto Tardígrados
  * ----------------------------------------------------------------------------
  * Cómo incrustar tus vídeos reales:
@@ -429,7 +381,7 @@ export const TARDIGRADOS_VIDEOS = [
       'El alumnado recoge pequeños fragmentos de musgo, aprende a hidratarlos en placas de Petri y prepara el laboratorio para iniciar la búsqueda microscópica.',
     type: 'mp4', // 'mp4' | 'youtube' | 'drive'
     src: '', // Ej: './videos/busqueda-musgo.mp4' o URL embed de YouTube/Drive
-    illustration: './assets/images/tardigrados/tardigrados-dibujo-01-musgo.jpg',
+    placeholderHint: './videos/busqueda-musgo.mp4',
     accent: 'mint',
   },
   {
@@ -439,8 +391,8 @@ export const TARDIGRADOS_VIDEOS = [
     description:
       'El momento mágico de la sorpresa: enfocando las muestras y observando en pantalla cómo se mueven los pequeños osos de agua mientras anotamos todo lo que vemos.',
     type: 'mp4',
-    src: '',
-    illustration: './assets/images/tardigrados/tardigrados-dibujo-02-microscopio.jpg',
+    src: '', // Ej: './videos/observacion-tardigrado.mp4'
+    placeholderHint: './videos/observacion-tardigrado.mp4',
     accent: 'cyan',
   },
   {
@@ -450,51 +402,9 @@ export const TARDIGRADOS_VIDEOS = [
     description:
       'Madres, padres y alumnado compartiendo estaciones científicas, microscopios y sonrisas: cuando las familias entran al aula como uno más, el aprendizaje se multiplica.',
     type: 'mp4',
-    src: '',
-    illustration: './assets/images/tardigrados/tardigrados-dibujo-03-familias.jpg',
+    src: '', // Ej: './videos/familias-en-el-aula.mp4'
+    placeholderHint: './videos/familias-en-el-aula.mp4',
     accent: 'magenta',
-  },
-];
-
-/**
- * Materiales PDF reales usados en los talleres de laboratorio del Proyecto Tardígrados
- */
-export const TARDIGRADOS_PDFS = [
-  {
-    id: 'pdf-01',
-    badge: '📓 Cuaderno de Campo · 4.º Primaria',
-    title: 'Cuaderno de Caza Microscópica: Tardígrados y Protozoos',
-    description:
-      'Cuaderno práctico de laboratorio para registrar muestras, dibujos al microscopio y hallazgos de tardígrados y protozoos en clase.',
-    file: './assets/docs/Cuaderno_de_Caza_Microscopica_Tardigrados_y_Protozoos_-_4_Primaria.pdf',
-    accent: 'mint',
-  },
-  {
-    id: 'pdf-02',
-    badge: '📓 Cuaderno + Clasificación · 4.º Primaria',
-    title: 'Cuaderno de Caza Microscópica y Clasificación',
-    description:
-      'Guía de observación y clasificación científica para identificar microorganismos acuáticos encontrados en el musgo hidratado.',
-    file: './assets/docs/Cuaderno_de_Caza_Microscopica_y_Clasificacion_-_4_Primaria.pdf',
-    accent: 'cyan',
-  },
-  {
-    id: 'pdf-03',
-    badge: '🎞️ Presentación Visual · 4.º Primaria',
-    title: 'Presentación Visual: Plancton, Protozoos y Tardígrados',
-    description:
-      'Presentación de apoyo para la Pizarra Digital (PDI) antes de iniciar la observación con lupas y microscopios en el taller.',
-    file: './assets/docs/Presentacion_Visual_Plancton_Protozoos_y_Tardigrados_-_4_Primaria.pdf',
-    accent: 'magenta',
-  },
-  {
-    id: 'pdf-04',
-    badge: '🎞️ Presentación Visual · 4.º Primaria',
-    title: 'Presentación Visual: Tardígrados y Protozoos',
-    description:
-      'Material visual explicativo sobre las características, curiosidades y resistencia extrema de los osos de agua y protozoos.',
-    file: './assets/docs/Presentacion_Visual_Tardigrados_y_Protozoos_-_4_Primaria.pdf',
-    accent: 'gold',
   },
 ];
 
