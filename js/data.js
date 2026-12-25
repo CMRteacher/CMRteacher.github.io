@@ -22,6 +22,7 @@ export const SITE_CONFIG = {
    * Cambia aquí el usuario exacto si lo necesitas en el futuro.
    */
   instagramUrl: 'https://instagram.com/profeperdia',
+  tiktokUrl: 'https://www.tiktok.com/@profeperdIA',
 
   /**
    * Ruta del logo oficial que carga el motor 3D de Three.js automáticamente.
@@ -48,6 +49,12 @@ export const SITE_CONFIG = {
       handle: '@profeperdia',
       url: 'https://instagram.com/profeperdia',
       color: 'hover:text-pink-600 hover:border-pink-300',
+    },
+    {
+      name: 'TikTok',
+      handle: '@profeperdIA',
+      url: 'https://www.tiktok.com/@profeperdIA',
+      color: 'hover:text-slate-900 hover:border-cyan-400',
     },
     {
       name: 'C.E.I.P. Muelle del Tinto',
