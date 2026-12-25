@@ -513,26 +513,26 @@ export const CREDENTIALS = [
   {
     icon: 'map',
     accent: 'gold',
-    title: 'Madrid · Zaragoza · Huelva + Erasmus',
-    subtitle: 'Trayectoria docente',
+    title: 'Madrid · Zaragoza · Huelva + Reino Unido y EE. UU.',
+    subtitle: 'Trayectoria e Inmersiones',
     description:
-      'Plaza obtenida por Lengua Extranjera en la Comunidad de Madrid, experiencia docente en Zaragoza, regreso a Huelva y estancia internacional en un proyecto Erasmus.',
-  },
-  {
-    icon: 'flask',
-    accent: 'mint',
-    title: 'Ciencia y Familias en el Aula',
-    subtitle: 'Observar y compartir',
-    description:
-      'Apasionada de la ciencia manipulativa, los proyectos vivos como el de los Tardígrados y la participación real de las familias como parte activa del aprendizaje.',
+      'Plaza por Lengua Extranjera en Madrid, experiencia en Zaragoza y regreso a Huelva, junto a inmersiones en Reino Unido y EE. UU. y coordinaciones Erasmus.',
   },
   {
     icon: 'sparkles',
     accent: 'magenta',
-    title: 'Gamificación e IA Creativa',
-    subtitle: 'Tecnología con cuidado',
+    title: 'Robótica, Innovación e IA Creativa',
+    subtitle: 'Junta de Andalucía',
     description:
-      'Creación de juegos interactivos propios (de Infantil 5 años a 6.º de Primaria) y uso creativo, humano y responsable de la Inteligencia Artificial.',
+      'Coordinación de proyectos de innovación sobre robótica en la Junta de Andalucía, gamificación y uso creativo de la Inteligencia Artificial en el aula.',
+  },
+  {
+    icon: 'flask',
+    accent: 'mint',
+    title: 'Ciencia, Familias y Ganas de Seguir Creciendo',
+    subtitle: 'Aprender, innovar y viajar',
+    description:
+      'Proyectos vivos como Tardígrados con familias en clase y la ilusión intacta por seguir aprendiendo, innovando, viajando y compartiendo educación.',
   },
 ];
 
