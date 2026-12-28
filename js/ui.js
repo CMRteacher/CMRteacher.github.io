@@ -1041,35 +1041,59 @@ export function initContactSection() {
 }
 
 /**
- * 7. Contador global de visitas en el pie de página (con respaldo local si una red bloquea la API)
+ * 7. Contador GLOBAL real de visitas y partidas (Firebase Realtime Database)
+ *    Cuenta visitas reales desde cualquier dispositivo del mundo (web + clics en juegos).
  */
 export async function initVisitCounter() {
   const valueEl = document.getElementById('visit-counter-value');
   if (!valueEl) return;
 
-  const sessionKey = 'profeperdia_visit_counted';
-  const localKey = 'profeperdia_local_visits';
+  const FB_BASE = 'https://ajedrez-muelledeltinto-default-rtdb.europe-west1.firebasedatabase.app/profeperdia_stats';
+  const totalUrl = `${FB_BASE}/total_visitas.json`;
+  const sessionKey = 'profeperdia_global_counted_v2';
   const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
 
-  const endpoint = alreadyCounted
-    ? 'https://api.counterapi.dev/v1/profeperdia-es/visitas/'
-    : 'https://api.counterapi.dev/v1/profeperdia-es/visitas/up';
+  async function incrementGlobal(delta = 1) {
+    const res = await fetch(totalUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ '.sv': { increment: delta } }),
+    });
+    if (!res.ok) throw new Error('Firebase PUT failed');
+    const val = Number(await res.json());
+    if (!Number.isFinite(val)) throw new Error('Invalid Firebase value');
+    return val;
+  }
+
+  async function readGlobal() {
+    const res = await fetch(totalUrl, { method: 'GET', cache: 'no-store' });
+    if (!res.ok) throw new Error('Firebase GET failed');
+    const val = Number(await res.json());
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  }
 
   try {
-    const res = await fetch(endpoint, { method: 'GET' });
-    if (!res.ok) throw new Error('Counter API unavailable');
-    const data = await res.json();
-    const count = Number(data?.count);
-    if (!Number.isFinite(count)) throw new Error('Invalid count');
-
-    sessionStorage.setItem(sessionKey, '1');
-    localStorage.setItem(localKey, String(count));
+    let count;
+    if (!alreadyCounted) {
+      count = await incrementGlobal(1);
+      sessionStorage.setItem(sessionKey, '1');
+    } else {
+      count = await readGlobal();
+      if (count === 0) count = await incrementGlobal(1);
+    }
     valueEl.textContent = count.toLocaleString('es-ES');
+
+    // También suma al contador global cada vez que alguien entra a jugar a cualquier juego
+    document.addEventListener('click', (e) => {
+      const playLink = e.target.closest('a.btn-play-game');
+      if (!playLink) return;
+      incrementGlobal(1)
+        .then((updated) => {
+          valueEl.textContent = updated.toLocaleString('es-ES');
+        })
+        .catch(() => {});
+    });
   } catch {
-    const prev = Number(localStorage.getItem(localKey) || '0');
-    const next = alreadyCounted ? Math.max(1, prev) : prev + 1;
-    sessionStorage.setItem(sessionKey, '1');
-    localStorage.setItem(localKey, String(next));
-    valueEl.textContent = next.toLocaleString('es-ES');
+    valueEl.textContent = '—';
   }
 }
