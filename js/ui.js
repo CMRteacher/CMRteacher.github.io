@@ -83,7 +83,7 @@ function syncInstagramLinks() {
 }
 
 /**
- * 1. Navegación fija (sticky) + Menú desplegable derecho (Secciones + Etapas)
+ * 1. Navegación fija (sticky) + Router de vistas por menú + Menú desplegable derecho
  */
 export function initNavigation() {
   syncInstagramLinks();
@@ -93,6 +93,52 @@ export function initNavigation() {
   const toggleBtn = document.getElementById('right-dropdown-btn');
   const panel = document.getElementById('right-dropdown-panel');
   const coursesList = document.getElementById('dropdown-courses-list');
+  const views = Array.from(document.querySelectorAll('[data-spa-view]'));
+
+  const validViewIds = new Set(views.map((v) => v.id));
+
+  const showView = (targetId, updateHash = true) => {
+    const id = validViewIds.has(targetId) ? targetId : 'inicio';
+    views.forEach((sec) => {
+      sec.classList.toggle('hidden', sec.id !== id);
+    });
+
+    // Destacar enlace activo en la barra superior
+    header?.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+      const isActive = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('text-cyan-700', isActive);
+      link.classList.toggle('underline', isActive);
+      link.classList.toggle('underline-offset-8', isActive);
+      link.classList.toggle('decoration-2', isActive);
+    });
+
+    if (updateHash && window.location.hash !== `#${id}`) {
+      history.pushState(null, '', `#${id}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Intercepta todos los enlaces internos (#inicio, #juegos-recursos, etc.)
+  document.addEventListener('click', (e) => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const rawHash = anchor.getAttribute('href') || '';
+    const targetId = rawHash.replace(/^#/, '');
+    if (validViewIds.has(targetId)) {
+      e.preventDefault();
+      showView(targetId, true);
+    }
+  });
+
+  // Soporta botones Atrás/Adelante del navegador y enlaces directos con #hash
+  window.addEventListener('hashchange', () => {
+    const hashId = window.location.hash.replace(/^#/, '');
+    showView(hashId || 'inicio', false);
+  });
+
+  // Vista inicial según el #hash de la URL (por defecto #inicio)
+  const initialHash = window.location.hash.replace(/^#/, '');
+  showView(initialHash || 'inicio', false);
 
   const onScroll = () => {
     header?.classList.toggle('scrolled', window.scrollY > 24);
@@ -137,7 +183,7 @@ export function initNavigation() {
         if (applyStageFilterHandler) {
           applyStageFilterHandler(stageId);
         }
-        document.getElementById('juegos-recursos')?.scrollIntoView({ behavior: 'smooth' });
+        showView('juegos-recursos', true);
       });
     });
   }

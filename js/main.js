@@ -40,23 +40,6 @@ function initScrollAnimations() {
     ease: 'power3.out',
     clearProps: 'transform,opacity',
   });
-
-  if (ScrollTrigger) {
-    document.querySelectorAll('[data-reveal]').forEach((el) => {
-      gsap.from(el, {
-        y: 30,
-        opacity: 0,
-        duration: 0.72,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-    });
-  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
