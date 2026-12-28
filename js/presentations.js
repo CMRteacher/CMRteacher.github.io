@@ -120,7 +120,7 @@ export const RESOURCE_PRESENTATIONS = {
           {
             emoji: '💡',
             title: '1. Define una mecánica simple',
-            text: 'Elige un juego conocido (memoria, comecocos, sogatira, ruleta o trivial) y un único objetivo curricular claro de tu aula.',
+            text: 'Elige un juego conocido (memoria, laberinto, sogatira, ruleta o preguntas) y un único objetivo curricular claro de tu aula.',
           },
           {
             emoji: '📝',

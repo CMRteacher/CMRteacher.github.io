@@ -18,6 +18,7 @@ import {
   TESTIMONIOS,
 } from './data.js';
 import { initPresentationStudio } from './presentations.js';
+import { renderGameLogo3D, initGameLogos3D } from './gameLogos3d.js';
 
 /**
  * Iconos SVG nítidos y ligeros
@@ -415,9 +416,13 @@ export function initGamesAndResourcesSection() {
             <div>
               ${coverBanner}
               <div class="flex items-center justify-between gap-3 mb-4">
-                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${colors.iconBg} transition-transform duration-300 group-hover:scale-110">
-                  <span aria-hidden="true">${item.emoji}</span>
-                </div>
+                ${
+                  isGame
+                    ? renderGameLogo3D(item.id, item.title)
+                    : `<div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${colors.iconBg} transition-transform duration-300 group-hover:scale-110">
+                        <span aria-hidden="true">${item.emoji}</span>
+                      </div>`
+                }
                 <span class="text-xs font-bold px-3 py-1 rounded-full border ${colors.badge}">
                   ${item.badge}
                 </span>
@@ -476,6 +481,7 @@ export function initGamesAndResourcesSection() {
     });
 
     attachTiltEffect();
+    initGameLogos3D(grid);
   }
 
   searchInput?.addEventListener('input', (e) => {
