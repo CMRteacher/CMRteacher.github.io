@@ -102,15 +102,12 @@
     <header id="site-header" class="glass-nav fixed top-0 inset-x-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="h-20 flex items-center justify-between gap-3">
-          <!-- Marca (clic lleva directamente a Instagram) -->
+          <!-- Marca (izquierda — vuelve siempre al Inicio) -->
           <a
-            href="https://instagram.com/profeperdia"
-            data-instagram-link
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#inicio"
             class="flex items-center gap-3 group shrink-0"
-            title="Abrir perfil de Instagram de ProfePerdIA"
-            aria-label="ProfePerdIA by Cris Méndez — Ir a Instagram"
+            title="Volver al inicio — ProfePerdIA"
+            aria-label="Volver al inicio — ProfePerdIA by Cris Méndez"
           >
             <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-slate-900 to-pink-500 shadow-md group-hover:scale-105 transition-transform">
               <div class="w-full h-full logo-clean-crop">
@@ -126,7 +123,7 @@
                 ProfePerd<span class="text-pink-600">IA</span>
               </span>
               <span class="block text-[11px] sm:text-xs font-semibold text-slate-500">
-                by Cris Méndez · <span class="text-pink-600">@profeperdia ↗</span>
+                by Cris Méndez · Inicio
               </span>
             </div>
           </a>
@@ -277,7 +274,7 @@
       <!-- ===================================================================
            1. HERO SECTION — Esencia ProfePerdIA (by Cris Méndez) + Logo 3D
            =================================================================== -->
-      <section id="inicio" class="relative pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
+      <section id="inicio" data-spa-view class="relative pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <!-- Columna Izquierda: Presentación y CTAs -->
@@ -431,7 +428,7 @@
            2. GALERÍA PROTAGONISTA: JUEGOS INTERACTIVOS Y RECURSOS IA
               (6 filtros exactos: Todos, Infantil 5 años, 1.º-2.º, 3.º-4.º, 5.º-6.º, Recursos IA)
            =================================================================== -->
-      <section id="juegos-recursos" class="py-16 sm:py-24 relative">
+      <section id="juegos-recursos" data-spa-view class="hidden pt-28 pb-16 sm:pt-32 sm:pb-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div data-reveal class="glass-card-strong p-6 sm:p-10 mb-10 relative overflow-hidden">
             <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
@@ -504,7 +501,7 @@
       <!-- ===================================================================
            2B. GENERADOR DE RECURSOS LOMLOE + NEAE (Mates, Lengua, Inglés, Ciencias)
            =================================================================== -->
-      <section id="generador-recursos" class="py-16 sm:py-24 relative">
+      <section id="generador-recursos" data-spa-view class="hidden pt-28 pb-16 sm:pt-32 sm:pb-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div data-reveal class="max-w-3xl mx-auto text-center mb-10">
             <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-pink-700 bg-pink-50 border border-pink-200/80 px-3.5 py-1.5 rounded-full mb-4">
@@ -654,7 +651,7 @@
       <!-- ===================================================================
            3. NUEVA SECCIÓN DESTACADA: PROYECTO TARDÍGRADOS Y CIENCIA EN FAMILIA
            =================================================================== -->
-      <section id="proyecto-tardigrados" class="py-20 sm:py-28 relative">
+      <section id="proyecto-tardigrados" data-spa-view class="hidden pt-28 pb-20 sm:pt-32 sm:pb-28 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div data-reveal class="max-w-3xl mx-auto text-center mb-14">
             <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full mb-4">
@@ -744,7 +741,7 @@
       <!-- ===================================================================
            4. SOBRE MÍ — CRIS MÉNDEZ (PROFEPERDIA)
            =================================================================== -->
-      <section id="sobre-mi" class="py-20 sm:py-28">
+      <section id="sobre-mi" data-spa-view class="hidden pt-28 pb-20 sm:pt-32 sm:pb-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <!-- Foto / Emblema + Nota adhesiva -->
@@ -858,7 +855,7 @@
       <!-- ===================================================================
            5. VOCES DEL AULA — FAMILIAS Y DOCENTES
            =================================================================== -->
-      <section id="testimonios" class="py-20 sm:py-24">
+      <section id="testimonios" data-spa-view class="hidden pt-28 pb-20 sm:pt-32 sm:pb-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div data-reveal class="text-center max-w-2xl mx-auto mb-12">
             <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200/80 px-3.5 py-1.5 rounded-full mb-4">
@@ -1037,7 +1034,7 @@
       <!-- ===================================================================
            6. CONTACTO DIRECTO Y COLABORACIÓN (Correo + Copiar + Instagram)
            =================================================================== -->
-      <section id="contacto" class="py-20 sm:py-28">
+      <section id="contacto" data-spa-view class="hidden pt-28 pb-20 sm:pt-32 sm:pb-28">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div data-reveal class="glass-card-strong p-7 sm:p-12 lg:p-14 relative overflow-hidden text-center">
             <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
