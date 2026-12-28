@@ -115,6 +115,25 @@ export const STAGE_FILTERS = [
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS ----
   {
+    id: 'oficios-del-sur',
+    kind: 'juego',
+    title: 'Oficios del Sur: Aventura Retro',
+    badge: '✨ Nuevo · Profesiones y 3D',
+    emoji: '🎒',
+    accent: 'gold',
+    stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: 'Infantil (3-5 años) y 1.º a 6.º Primaria',
+    description:
+      'Videojuego retro de profesiones en igualdad por Huelva, Andalucía y España. Adaptado curso a curso con retos de papel y lápiz, gestor de clase (todos en orden o aleatorio), modo duelo PDI, sala online y minijuego 3D por Doñana y el Muelle.',
+    highlights: [
+      '9 cursos individuales (3-5 años y 1.º-6.º) con retos de matemáticas por nivel',
+      'Gestor de clase con turnos en orden o aleatorios sin repetir y panel LOMLOE',
+      'Álbum de cromos, música retro 16-bit y carrera Bonus 3D estilo Crash',
+    ],
+    playUrl: 'https://profeperdia.es/oficios-del-sur/',
+    tags: ['Profesiones', 'Huelva', 'Igualdad', '3D'],
+  },
+  {
     id: 'donanadoku-sudokus',
     kind: 'juego',
     title: 'DoñanaDoku y Sudokus',
