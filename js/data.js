@@ -172,6 +172,25 @@ export const GAMES_AND_RESOURCES = [
     tags: ['Carreras', 'Profesiones', 'Universo'],
   },
   {
+    id: 'starlight-kart-arcade',
+    kind: 'juego',
+    title: 'Starlight Kart Arcade',
+    badge: '🕹️ Nuevo · Arcade 90s · Modo Duelo PDI',
+    emoji: '🏁',
+    accent: 'gold',
+    stages: ['infantil', 'primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: 'Infantil (3-5 años) y Primaria · Todas las Materias y SdA',
+    description:
+      'Juego de carreras estilo arcade de los 90 con modo Duelo PDI para dos equipos, ronda clasificatoria de preguntas por nivel (Mates, Lengua, Ciencias, Inglés y SdA), música sinfónica de aventuras, objetos explosivos y exportación de criterios LOMLOE.',
+    highlights: [
+      'Niveles desde Infantil (imágenes + palabra y voz) hasta 6º de Primaria',
+      'Modo Duelo PDI con 4 flechas táctiles, teclado o mando y app instalable',
+      'Panel Profe con +250 preguntas sin repetir y exportación de criterios LOMLOE',
+    ],
+    playUrl: 'https://profeperdia.es/starlight-kart-arcade/',
+    tags: ['Arcade 90s', 'Duelo PDI', 'LOMLOE'],
+  },
+  {
     id: 'tinto-letras-primaria',
     kind: 'juego',
     title: 'Tinto Letras: Misión Primaria',
