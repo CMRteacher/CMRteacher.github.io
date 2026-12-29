@@ -115,6 +115,26 @@ export const STAGE_FILTERS = [
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS ----
   {
+    id: 'al-andalus-bubble',
+    kind: 'juego',
+    title: 'Al-Ándalus Bubble',
+    badge: '✨ Nuevo · Arcade 90s',
+    emoji: '🫧',
+    logo3d: './assets/images/games/logo-al-andalus-bubble.jpg',
+    accent: 'gold',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º de Primaria',
+    description:
+      'Bubble Shooter educativo con estética de máquina arcade de los años 90 ambientado en Andalucía. Más de 330 preguntas curadas sin repeticiones (Lengua, Conocimiento del Medio e Inglés), cálculo procedural filtrable, Pasaporte Andaluz de las 8 provincias, Ruleta 3D de clase, informe LOMLOE y descarga para jugar offline.',
+    highlights: [
+      'Individual, Dúo PDI multi-touch y Online Reto con tiempo (1, 2, 3 min o ilimitado)',
+      'La Profe PerdIA animada en 5D con dictado por voz, curiosidades y bombas de ayuda',
+      'Gestor de clase, Ruleta 3D, diploma PDF, exportación LOMLOE y contador real offline',
+    ],
+    playUrl: 'https://profeperdia.es/al-andalus-bubble/',
+    tags: ['Arcade 90s', 'Andalucía', 'Mates', 'LOMLOE'],
+  },
+  {
     id: 'donanadoku-sudokus',
     kind: 'juego',
     title: 'DoñanaDoku y Sudokus',
