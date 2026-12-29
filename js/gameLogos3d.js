@@ -7,6 +7,63 @@
  */
 
 const GAME_ARTWORKS = {
+  'al-andalus-bubble': {
+    rimA: '#f59e0b',
+    rimB: '#0f766e',
+    bgA: '#fef3c7',
+    bgB: '#0d9488',
+    svg: `
+      <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+        <defs>
+          <radialGradient id="g-andalus-bg" cx="35%" cy="24%" r="76%">
+            <stop offset="0%" stop-color="#fef3c7"/>
+            <stop offset="48%" stop-color="#14b8a6"/>
+            <stop offset="100%" stop-color="#115e59"/>
+          </radialGradient>
+          <radialGradient id="g-bub-gold" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#fef9c3"/>
+            <stop offset="55%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </radialGradient>
+          <radialGradient id="g-bub-ruby" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#fecdd3"/>
+            <stop offset="55%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </radialGradient>
+          <radialGradient id="g-bub-cyan" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#cffafe"/>
+            <stop offset="55%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#155e75"/>
+          </radialGradient>
+          <radialGradient id="g-bub-mint" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#d1fae5"/>
+            <stop offset="55%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#065f46"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#g-andalus-bg)"/>
+        <!-- Arco de herradura andalusí estilizado en el fondo -->
+        <path d="M24 96 L24 58 A36 36 0 1 1 96 58 L96 96 L82 96 L82 62 A22 22 0 1 0 38 62 L38 96 Z" fill="#fef3c7" opacity="0.28"/>
+        <!-- Racimo de burbujas 3D brillantes -->
+        <circle cx="40" cy="40" r="12" fill="url(#g-bub-ruby)" stroke="#fff1f2" stroke-width="1.2"/>
+        <circle cx="60" cy="36" r="13" fill="url(#g-bub-gold)" stroke="#fef9c3" stroke-width="1.2"/>
+        <circle cx="80" cy="40" r="12" fill="url(#g-bub-cyan)" stroke="#ecfeff" stroke-width="1.2"/>
+        <circle cx="50" cy="56" r="12" fill="url(#g-bub-mint)" stroke="#ecfdf5" stroke-width="1.2"/>
+        <circle cx="71" cy="56" r="12" fill="url(#g-bub-ruby)" stroke="#fff1f2" stroke-width="1.2"/>
+        <!-- Brillos especulares de burbuja -->
+        <ellipse cx="36" cy="35" rx="3.5" ry="2" fill="#ffffff" opacity="0.75" transform="rotate(-30 36 35)"/>
+        <ellipse cx="56" cy="31" rx="4" ry="2.2" fill="#ffffff" opacity="0.8" transform="rotate(-30 56 31)"/>
+        <ellipse cx="76" cy="35" rx="3.5" ry="2" fill="#ffffff" opacity="0.75" transform="rotate(-30 76 35)"/>
+        <ellipse cx="46" cy="51" rx="3.5" ry="2" fill="#ffffff" opacity="0.75" transform="rotate(-30 46 51)"/>
+        <ellipse cx="67" cy="51" rx="3.5" ry="2" fill="#ffffff" opacity="0.75" transform="rotate(-30 67 51)"/>
+        <!-- Lanzador arcade dorado inferior -->
+        <path d="M51 96 L60 72 L69 96 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="60" cy="92" r="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <ellipse cx="42" cy="24" rx="22" ry="9" fill="#ffffff" opacity="0.26" transform="rotate(-24 42 24)"/>
+      </svg>
+    `,
+  },
+
   'donanadoku-sudokus': {
     rimA: '#10b981',
     rimB: '#047857',
@@ -304,8 +361,24 @@ const GAME_ARTWORKS = {
  * Devuelve el HTML de un medallón 3D giratorio (anverso temático + canto 3D + reverso ProfePerdIA)
  */
 export function renderGameLogo3D(gameId, title) {
-  const art = GAME_ARTWORKS[gameId];
-  if (!art) return '';
+  const art = GAME_ARTWORKS[gameId] || {
+    rimA: '#06b6d4',
+    rimB: '#7c3aed',
+    svg: `
+      <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+        <defs>
+          <radialGradient id="g-def-bg" cx="35%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="52%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#4f46e5"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#g-def-bg)"/>
+        <polygon points="60,22 70,46 96,48 76,65 82,91 60,77 38,91 44,65 24,48 50,46" fill="#fef08a" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="42" cy="24" rx="22" ry="9" fill="#ffffff" opacity="0.28" transform="rotate(-24 42 24)"/>
+      </svg>
+    `,
+  };
 
   return `
     <button
