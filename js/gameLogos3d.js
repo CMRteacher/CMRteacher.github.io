@@ -287,6 +287,41 @@ const GAME_ARTWORKS = {
     `,
   },
 
+  'sogatira-profesiones': {
+    rimA: '#0ea5e9',
+    rimB: '#f59e0b',
+    bgA: '#e0f2fe',
+    bgB: '#0d3b66',
+    svg: `
+      <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+        <defs>
+          <radialGradient id="g-sogaprof-bg" cx="35%" cy="22%" r="75%">
+            <stop offset="0%" stop-color="#bae6fd"/>
+            <stop offset="52%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#082f49"/>
+          </radialGradient>
+          <linearGradient id="g-harbor" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#g-sogaprof-bg)"/>
+        <!-- Ría de Huelva y muelle -->
+        <path d="M8 82 Q36 72 60 80 Q86 88 112 76 L112 116 L8 116 Z" fill="url(#g-harbor)"/>
+        <path d="M16 90 Q42 84 68 90 Q90 95 106 88" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Cuerda trenzada 3D con banderín central -->
+        <path d="M14 58 Q60 66 106 58" fill="none" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
+        <path d="M14 58 Q60 66 106 58" fill="none" stroke="#fbbf24" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"/>
+        <polygon points="60,60 53,78 67,78" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+        <!-- Símbolos matemáticos 3D -->
+        <text x="32" y="44" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff" stroke="#0c4a6e" stroke-width="1.5" font-family="system-ui,sans-serif">+</text>
+        <text x="60" y="39" text-anchor="middle" font-size="23" font-weight="900" fill="#fef08a" stroke="#92400e" stroke-width="1.5" font-family="system-ui,sans-serif">×</text>
+        <text x="88" y="45" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff" stroke="#0c4a6e" stroke-width="1.5" font-family="system-ui,sans-serif">=</text>
+        <ellipse cx="42" cy="24" rx="22" ry="9" fill="#ffffff" opacity="0.28" transform="rotate(-24 42 24)"/>
+      </svg>
+    `,
+  },
+
   'sogatira-donana': {
     rimA: '#10b981',
     rimB: '#b45309',
