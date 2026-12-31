@@ -115,6 +115,26 @@ export const STAGE_FILTERS = [
 export const GAMES_AND_RESOURCES = [
   // ---- JUEGOS INTERACTIVOS YA PUBLICADOS ----
   {
+    id: 'sogatira-profesiones',
+    kind: 'juego',
+    title: 'Sogatira Matemática: Profesiones de Huelva',
+    badge: '✨ Nuevo · Profesiones de Huelva',
+    emoji: '⚓',
+    logo3d: './assets/images/games/logo-sogatira-profesiones.jpg',
+    accent: 'cyan',
+    stages: ['primaria-1-2', 'primaria-3-4', 'primaria-5-6'],
+    stageLabel: '1.º a 6.º de Primaria · Cálculo y Problemas',
+    description:
+      'Sogatira matemática interactiva en 3D ambientada en las profesiones y oficios de Huelva: Puerto de Huelva, Campos de Palos, Minas de Riotinto y Plaza de las Monjas. Equipo Puerto vs. Equipo Sierra con Duelo 2J, Sala Online, perfiles NEAE y evaluación LOMLOE.',
+    highlights: [
+      '4 escenarios de oficios de Huelva, música de aventura y curiosidades con La Profe PerdIA',
+      'Modos Clásico 1J, Duelo 2J sin cruce de voces, Sala Online, Torneo de Aula y Retos NEAE',
+      'Pantalla completa adaptativa (PDI, iPad, PC y móvil), PWA instalable e informes LOMLOE',
+    ],
+    playUrl: 'https://profeperdia.es/sogatiraProfesionesHuelva/',
+    tags: ['Matemáticas', 'Profesiones', 'Huelva', 'LOMLOE'],
+  },
+  {
     id: 'al-andalus-bubble',
     kind: 'juego',
     title: 'Al-Ándalus Bubble',
